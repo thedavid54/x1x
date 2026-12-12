@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title data-i18n="appTitle">ToNote — Zamana Mühürlenen Şifreli Notlar.</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --surface: #131a2a;
+      --surface-2: #1a2338;
+      --border: #26324d;
+      --primary: #f59e0b;
+      --primary-hover: #fbbf24;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --success: #10b981;
+      --warn: #fbbf24;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #172036 0%, var(--bg) 65%);
+      color: var(--text);
+      min-height: 100dvh;
+      padding-bottom: 92px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 16px 16px 0;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 12px;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: linear-gradient(145deg, #1d2740, #0f1524);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-logo svg {
+      width: 25px;
+      height: 25px;
+    }
+
+    .brand h1 {
+      font-size: 1.18rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand p {
+      font-size: 0.74rem;
+      color: var(--primary);
+      font-weight: 500;
+    }
+
+    select.lang-select {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .info-box {
+      background: rgba(19, 26, 42, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .info-box summary {
+      cursor: pointer;
+      color: var(--text);
+      font-weight: 700;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .info-box summary::-webkit-details-marker { display: none; }
+
+    .info-content {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .faq-list {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .faq-item {
+      background: #0b0f19;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+    }
+
+    .faq-q {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.78rem;
+      margin-bottom: 3px;
+    }
+
+    .faq-a {
+      color: var(--muted);
+      font-size: 0.77rem;
+      line-height: 1.45;
+    }
+
+    .btn {
+      background: var(--primary);
+      color: #0b0f19;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: 0.18s ease;
+      width: 100%;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn:hover { background: var(--primary-hover); }
+
+    .btn-sm {
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      border-radius: 10px;
+      width: auto;
+    }
+
+    .btn-outline {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--surface-2);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .field { margin-bottom: 14px; }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    input[type="text"],
+    input[type="datetime-local"],
+    textarea {
+      width: 100%;
+      background: #0b0f19;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 12px 13px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    textarea {
+      min-height: 112px;
+      resize: vertical;
+    }
+
+    .quick-times {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .chip {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+
+    .chip:hover, .chip:active {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+      cursor: pointer;
+    }
+
+    .checkbox-row input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+    }
+
+    /* Tam ekran adımlı onay görünümü */
+    .step-screen {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .step-screen.active {
+      display: flex;
+    }
+
+    .step-progress {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .step-pill {
+      flex: 1;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+
+    .step-pill > span {
+      display: block;
+      height: 100%;
+      width: 100%;
+      background: var(--primary);
+      transition: transform 0.22s ease;
+    }
+
+    .step-pill.step-1 > span {
+      transform: translateX(-50%);
+    }
+
+    .step-pill.step-2 > span {
+      transform: translateX(0%);
+    }
+
+    .step-panel {
+      background: #0b0f19;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .must-copy-warn {
+      margin-bottom: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: var(--warn);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .txt-notice-box {
+      margin-bottom: 12px;
+      padding: 11px 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.82rem;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .key-input-copy {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-family: monospace;
+      font-size: 0.82rem;
+      color: var(--primary);
+      margin-bottom: 10px;
+      word-break: break-all;
+    }
+
+    .copy-status {
+      margin-top: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--success);
+      min-height: 20px;
+    }
+
+    .helper-note {
+      background: #0b0f19;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      margin-bottom: 14px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .helper-note p {
+      margin-bottom: 6px;
+    }
+
+    .helper-note p:last-child {
+      margin-bottom: 0;
+    }
+
+    .capsule-item {
+      background: #0b0f19;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .capsule-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .capsule-head h3 {
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+
+    .badge {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-locked {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+    }
+
+    .badge-open {
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+    }
+
+    .meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .countdown {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 6px 0;
+    }
+
+    .decrypted-msg {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border-left: 3px solid var(--success);
+      white-space: pre-wrap;
+      font-size: 0.94rem;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 10px;
+      left: 12px;
+      right: 12px;
+      max-width: 696px;
+      margin: 0 auto;
+      background: rgba(19, 26, 42, 0.94);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 6px;
+      gap: 6px;
+      z-index: 50;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 8px 6px;
+      border-radius: 13px;
+      transition: 0.18s ease;
+    }
+
+    .nav-icon-wrap {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: rgba(26, 35, 56, 0.75);
+      border: 1px solid rgba(38, 50, 77, 0.9);
+      display: grid;
+      place-items: center;
+      transition: 0.18s ease;
+    }
+
+    .nav-icon-wrap svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .nav-btn.active {
+      color: var(--primary);
+      background: linear-gradient(145deg, rgba(245, 158, 11, 0.14), rgba(26, 35, 56, 0.9));
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+
+    .nav-btn.active .nav-icon-wrap {
+      background: linear-gradient(145deg, #1d2740, #0f1524);
+      border-color: rgba(245, 158, 11, 0.55);
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.2);
+    }
+
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="tnGold" x1="4" y1="4" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FDE68A" />
+                <stop offset="55%" stop-color="#F59E0B" />
+                <stop offset="100%" stop-color="#D97706" />
+              </linearGradient>
+            </defs>
+            <circle cx="14" cy="14" r="10.2" stroke="url(#tnGold)" stroke-width="2" stroke-dasharray="48 16" stroke-linecap="round" />
+            <rect x="9.5" y="12.5" width="9" height="7" rx="2" fill="url(#tnGold)" />
+            <path d="M11.3 12.5V10.4C11.3 8.9 12.5 7.8 14 7.8C15.5 7.8 16.7 8.9 16.7 10.4V12.5" stroke="url(#tnGold)" stroke-width="1.9" stroke-linecap="round" />
+            <circle cx="14" cy="16" r="1.2" fill="#0B0F19" />
+          </svg>
+        </div>
+        <div>
+          <h1 data-i18n="brandName">ToNote</h1>
+          <p data-i18n="brandSub">Zamana Mühürlenen Şifreli Notlar.</p>
+        </div>
+      </div>
+      <select id="langSelect" class="lang-select" onchange="setLanguage(this.value)" aria-label="Language">
+        <option value="tr">🇹🇷 Türkçe</option>
+        <option value="en">🇬🇧 English</option>
+        <option value="de">🇩🇪 Deutsch</option>
+        <option value="ar">🇸🇦 العربية</option>
+        <option value="ru">🇷🇺 Русский</option>
+        <option value="zh">🇨🇳 中文</option>
+      </select>
+    </header>
+
+    <details class="info-box">
+      <summary>
+        <span data-i18n="aboutSummary">🕰️ ToNote ne işe yarar? (SSS)</span>
+        <span>▾</span>
+      </summary>
+      <div class="info-content">
+        <p data-i18n="aboutBody">
+          ToNote, notlarını ücretsiz ve AES-256 şifreli biçimde seçtiğin ana kadar zaman kapsülünde saklar. Cüzdan veya sunucu gerektirmez; şifreli kapsül verisi ile kapsül anahtarını ayrı tutar.
+        </p>
+        <div class="faq-list">
+          <div class="faq-item">
+            <div class="faq-q" data-i18n="secQ">🔒 Veriler ve Kapsül Anahtarı Nasıl Korunur?</div>
+            <div class="faq-a" data-i18n="secA">Notun tarayıcıda rastgele üretilen 256-bit AES-GCM kapsül anahtarıyla şifrelenir. Kapsül verisi (kapsul.txt) ile kapsül anahtarı ayrı tutulur; anahtar tek başına şifreli veriyi taşımaz ve kayıt dosyası anahtarı içermez. Süre dolmadan önce açılış zamanı kontrolü uygulanır.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q" data-i18n="faq1Q">S: Ücretli mi veya cüzdan gerekiyor mu?</div>
+            <div class="faq-a" data-i18n="faq1A">C: Hayır, tamamen ücretsizdir. Blockchain veya kripto cüzdan gerekmez.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q" data-i18n="faq2Q">S: Kapsül anahtarını veya kapsul.txt dosyasını kaybedersem ne olur?</div>
+            <div class="faq-a" data-i18n="faq2A">C: Kapsül anahtarı olmadan AES-256 şifreli not açılamaz. Başka cihazdan açmak veya tarayıcı verisi silinirse erişmek için kapsul.txt dosyasını da mutlaka saklamalısın.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q" data-i18n="faq3Q">S: Süre dolmadan önce notu görebilir miyim?</div>
+            <div class="faq-a" data-i18n="faq3A">C: Hayır, belirlenen tarih ve saat gelene kadar not zaman kilitli kalır.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q" data-i18n="faq4Q">S: Başka cihazda nasıl açarım?</div>
+            <div class="faq-a" data-i18n="faq4A">C: Sakladığın kapsul.txt dosyasını diğer cihazda kapsul.txt Yükle ile yükle ve kapsül anahtarıyla çöz.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q" data-i18n="faq5Q">S: Cihaz saati ve yedekleme açısından nelere dikkat etmeliyim?</div>
+            <div class="faq-a" data-i18n="faq5A">C: Veriler sunucuya gönderilmez; cihaz/tarayıcı ortamında işlenir. Cihaz tarih/saatinin doğru olduğundan emin ol ve inen kapsul.txt yedeğini silme.</div>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- SEKME 1: YENİ NOT OLUŞTUR -->
+    <section id="view-create" class="card">
+      <div id="createFormStage">
+        <div class="card-title">
+          <span data-i18n="createTitle">⏳ Yeni ToNote Kapsülü Oluştur</span>
+        </div>
+
+        <div class="field">
+          <label data-i18n="lblTitle">Not Başlığı</label>
+          <input type="text" id="titleInput" data-i18n-placeholder="phTitle" placeholder="Örn: 2028 Yılındaki Kendime Not" />
+        </div>
+
+        <div class="field">
+          <label data-i18n="lblUnlockDate">Açılış Tarihi ve Saati</label>
+          <input type="datetime-local" id="unlockInput" />
+          <div class="quick-times">
+            <button type="button" class="chip" onclick="setQuickTime(5, 'minutes')" data-i18n="q5m">5 Dakika (Test)</button>
+            <button type="button" class="chip" onclick="setQuickTime(1, 'days')" data-i18n="q1d">1 Gün</button>
+            <button type="button" class="chip" onclick="setQuickTime(15, 'days')" data-i18n="q15d">15 Gün</button>
+            <button type="button" class="chip" onclick="setQuickTime(1, 'months')" data-i18n="q1mo">1 Ay</button>
+            <button type="button" class="chip" onclick="setQuickTime(6, 'months')" data-i18n="q6mo">6 Ay</button>
+            <button type="button" class="chip" onclick="setQuickTime(1, 'years')" data-i18n="q1y">1 Yıl</button>
+            <button type="button" class="chip" onclick="setQuickTime(2, 'years')" data-i18n="q2y">2 Yıl</button>
+            <button type="button" class="chip" onclick="setQuickTime(3, 'years')" data-i18n="q3y">3 Yıl</button>
+            <button type="button" class="chip" onclick="setQuickTime(5, 'years')" data-i18n="q5y">5 Yıl</button>
+            <button type="button" class="chip" onclick="setQuickTime(10, 'years')" data-i18n="q10y">10 Yıl</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label data-i18n="lblMessage">Geleceğe Bırakılacak Not</label>
+          <textarea id="messageInput" data-i18n-placeholder="phMessage" placeholder="Tarih gelene kadar AES-256 ile şifrelenmiş olarak kilitli kalacak notunu yaz..."></textarea>
+        </div>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="autoDownloadTxt" checked />
+          <span data-i18n="autoDownloadLabel">Mühürlediğimde kapsul.txt yedeğini otomatik indir</span>
+        </label>
+
+        <button class="btn" onclick="sealMessage()" data-i18n="btnSeal">⏳ Şifrele ve Kapsülü Mühürle</button>
+      </div>
+
+      <!-- OLUŞTURMA SONRASI EKRAN İÇİ ADIMLAR (1. ADIM -> 2. ADIM) -->
+      <div id="createStepsStage" class="step-screen">
+        <div class="card-title" style="margin-bottom:4px;">
+          <span style="color:var(--success);" data-i18n="sealedOk">✅ ToNote Kapsülü Oluşturuldu ve Kilitlendi!</span>
+          <button type="button" class="btn btn-sm btn-outline" onclick="resetCreateFlow()" data-i18n="btnNewNote">✍️ Yeni Not</button>
+        </div>
+
+        <div class="step-progress">
+          <span id="stepIndicatorText">1 / 2</span>
+          <div class="step-pill step-1" id="stepProgressBar"><span></span></div>
+        </div>
+
+        <!-- ADIM 1: KAPSÜL ANAHTARI -->
+        <div id="stepPanel1" class="step-panel">
+          <div class="must-copy-warn" data-i18n="mustCopyWarn">⚠️ 1. ADIM — KAPSÜL ANAHTARINI SAKLA: Bu kapsül anahtarını kopyalayıp güvenli bir yerde sakla. Anahtarsız not açılamaz.</div>
+          <input type="text" readonly class="key-input-copy" id="generatedKeyInput" onclick="this.select()" />
+          <div class="action-row">
+            <button type="button" class="btn btn-outline" onclick="copyKeyOnly()" data-i18n="copyKeyBtn">📋 Kapsül Anahtarını Kopyala</button>
+          </div>
+          <div id="copyStatus" class="copy-status"></div>
+          <div class="action-row" style="margin-top:12px;">
+            <button type="button" class="btn" onclick="goToSealStep(2)" data-i18n="btnNextStep">İleri (2. Adım) →</button>
+          </div>
+        </div>
+
+        <!-- ADIM 2: KAPSUL.TXT -->
+        <div id="stepPanel2" class="step-panel hidden">
+          <div class="txt-notice-box" data-i18n="txtAutoNotice">💾 2. ADIM — kapsul.txt DOSYASI: kapsul.txt otomatik indirildi; tekrar indirmek istersen aşağıdaki butonu kullan. Başka cihazdan açmak veya inen dosya silinirse erişmek için kapsul.txt dosyasını yüklemelisin.</div>
+          <div class="action-row">
+            <button type="button" class="btn btn-outline" onclick="exportTxtDatabase()" data-i18n="btnDownloadNow">💾 kapsul.txt İndir</button>
+          </div>
+          <div style="margin-top:10px;">
+            <small id="sealedUnlockMeta" style="color:var(--muted);"></small>
+          </div>
+          <div class="action-row" style="margin-top:14px;">
+            <button type="button" class="btn btn-sm btn-outline" onclick="goToSealStep(1)" data-i18n="btnPrevStep">← 1. Adım</button>
+            <button type="button" class="btn btn-sm" style="flex:1;" onclick="resetCreateFlow()" data-i18n="btnDoneSeal">Tamamla</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEKME 2: KAPSÜLLERİM -->
+    <section id="view-list" class="card hidden">
+      <div class="card-title">
+        <span><span data-i18n="listTitle">⏳ Kayıtlı ToNote Kapsüller</span> (<span id="capsuleCount">0</span>)</span>
+        <div class="toolbar">
+          <button class="btn btn-sm btn-outline" onclick="exportTxtDatabase()" data-i18n="btnExport">💾 kapsul.txt İndir</button>
+          <button class="btn btn-sm btn-outline" onclick="triggerTxtImport()" data-i18n="btnImport">📂 kapsul.txt Yükle</button>
+        </div>
+      </div>
+      <div id="capsulesContainer"></div>
+    </section>
+
+    <!-- SEKME 3: KAPSÜLÜ ÇÖZ -->
+    <section id="view-unlock" class="card hidden">
+      <div class="card-title">
+        <span data-i18n="unlockTitle">🔑 Kapsülü Çöz</span>
+      </div>
+      <div class="helper-note">
+        <p data-i18n="unlockSameDevice">• Bu cihazda oluşturduysan kapsul.txt veritabanı hazırdır; sadece kapsül anahtarını yapıştır.</p>
+        <p data-i18n="unlockOtherDevice">• Başka cihazda veya tarayıcı verisi silindiyse: önce kapsul.txt Yükle ile kapsul.txt dosyasını seç, sonra kapsül anahtarını yapıştır.</p>
+      </div>
+      <div class="field">
+        <label data-i18n="lblUnlockKey">Kapsül Anahtarı</label>
+        <input type="text" id="manualKeyInput" data-i18n-placeholder="phUnlockKey" placeholder="64 karakterlik kapsül anahtarını gir..." />
+      </div>
+      <div class="action-row">
+        <button class="btn" onclick="manualUnlockByKeyOnly()" data-i18n="btnManualUnlock">🔓 Kapsülü Kontrol Et ve Çöz</button>
+        <button type="button" class="btn btn-outline" onclick="triggerTxtImport()" data-i18n="btnImport">📂 kapsul.txt Yükle</button>
+      </div>
+      <div id="manualResult" style="margin-top:14px;"></div>
+    </section>
+
+    <input type="file" id="txtFileInput" accept=".txt" class="hidden" onchange="importTxtDatabase(event)" />
+  </div>
+
+  <nav class="bottom-nav" aria-label="Primary Navigation">
+    <button class="nav-btn active" onclick="switchView('create', this)">
+      <span class="nav-icon-wrap" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M14.8 4.4L19.6 9.2L9.4 19.4L4.2 20.6L5.4 15.4L14.8 4.4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+          <path d="M13.4 5.8L18.2 10.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+      </span>
+      <span data-i18n="navCreate">Yeni Not</span>
+    </button>
+    <button class="nav-btn" onclick="switchView('list', this)">
+      <span class="nav-icon-wrap" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8" stroke-dasharray="39 13" stroke-linecap="round" />
+          <rect x="8.8" y="10.8" width="6.4" height="5" rx="1.4" fill="currentColor" />
+          <path d="M10.2 10.8V9.2C10.2 8.1 11 7.3 12 7.3C13 7.3 13.8 8.1 13.8 9.2V10.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
+      </span>
+      <span data-i18n="navList">Kapsüllerim</span>
+    </button>
+    <button class="nav-btn" onclick="switchView('unlock', this)">
+      <span class="nav-icon-wrap" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="8.5" cy="12" r="3.5" stroke="currentColor" stroke-width="1.8" />
+          <path d="M12 12H20M17.2 12V15M20 12V14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+      </span>
+      <span data-i18n="navUnlock">Kapsülü Çöz</span>
+    </button>
+  </nav>
+
+  <script>
+    const DB_STORAGE_KEY = "tonote_txt_db_v1";
+    const LANG_STORAGE_KEY = "tonote_lang_v1";
+    let tickerInterval = null;
+    let currentLang = "tr";
+    let latestSealedRecord = null;
+    let currentSealStep = 1;
+
+    const I18N = {
+      tr: {
+        appTitle: "ToNote — Zamana Mühürlenen Şifreli Notlar.",
+        brandName: "ToNote",
+        brandSub: "Zamana Mühürlenen Şifreli Notlar.",
+        btnExport: "💾 kapsul.txt İndir",
+        btnImport: "📂 kapsul.txt Yükle",
+        createTitle: "⏳ Yeni ToNote Kapsülü Oluştur",
+        lblTitle: "Not Başlığı",
+        phTitle: "Örn: 2028 Yılındaki Kendime Not",
+        lblUnlockDate: "Açılış Tarihi ve Saati",
+        q5m: "5 Dakika (Test)",
+        q1d: "1 Gün",
+        q15d: "15 Gün",
+        q1mo: "1 Ay",
+        q6mo: "6 Ay",
+        q1y: "1 Yıl",
+        q2y: "2 Yıl",
+        q3y: "3 Yıl",
+        q5y: "5 Yıl",
+        q10y: "10 Yıl",
+        lblMessage: "Geleceğe Bırakılacak Not",
+        phMessage: "Tarih gelene kadar AES-256 ile şifrelenmiş olarak kilitli kalacak notunu yaz...",
+        autoDownloadLabel: "Mühürlediğimde kapsul.txt yedeğini otomatik indir",
+        btnSeal: "⏳ Şifrele ve Kapsülü Mühürle",
+        listTitle: "⏳ Kayıtlı ToNote Kapsüller",
+        unlockTitle: "🔑 Kapsülü Çöz",
+        unlockSameDevice: "• Bu cihazda oluşturduysan kapsul.txt veritabanı hazırdır; sadece kapsül anahtarını yapıştır.",
+        unlockOtherDevice: "• Başka cihazda veya tarayıcı verisi silindiyse: önce kapsul.txt Yükle ile kapsul.txt dosyasını seç, sonra kapsül anahtarını yapıştır.",
+        lblUnlockKey: "Kapsül Anahtarı",
+        phUnlockKey: "64 karakterlik kapsül anahtarını gir...",
+        btnManualUnlock: "🔓 Kapsülü Kontrol Et ve Çöz",
+        navCreate: "Yeni Not",
+        navList: "Kapsüllerim",
+        navUnlock: "Kapsülü Çöz",
+        aboutSummary: "🕰️ ToNote ne işe yarar? (SSS)",
+        aboutBody: "ToNote, notlarını ücretsiz ve AES-256 şifreli biçimde seçtiğin ana kadar zaman kapsülünde saklar. Cüzdan veya sunucu gerektirmez; şifreli kapsül verisi ile kapsül anahtarını ayrı tutar.",
+        secQ: "🔒 Veriler ve Kapsül Anahtarı Nasıl Korunur?",
+        secA: "Notun tarayıcıda rastgele üretilen 256-bit AES-GCM kapsül anahtarıyla şifrelenir. Kapsül verisi (kapsul.txt) ile kapsül anahtarı ayrı tutulur; anahtar tek başına şifreli veriyi taşımaz ve kayıt dosyası anahtarı içermez. Süre dolmadan önce açılış zamanı kontrolü uygulanır.",
+        faq1Q: "S: Ücretli mi veya cüzdan gerekiyor mu?",
+        faq1A: "C: Hayır, tamamen ücretsizdir. Blockchain veya kripto cüzdan gerekmez.",
+        faq2Q: "S: Kapsül anahtarını veya kapsul.txt dosyasını kaybedersem ne olur?",
+        faq2A: "C: Kapsül anahtarı olmadan AES-256 şifreli not açılamaz. Başka cihazdan açmak veya tarayıcı verisi silinirse erişmek için kapsul.txt dosyasını da mutlaka saklamalısın.",
+        faq3Q: "S: Süre dolmadan önce notu görebilir miyim?",
+        faq3A: "C: Hayır, belirlenen tarih ve saat gelene kadar not zaman kilitli kalır.",
+        faq4Q: "S: Başka cihazda nasıl açarım?",
+        faq4A: "C: Sakladığın kapsul.txt dosyasını diğer cihazda kapsul.txt Yükle ile yükle ve kapsül anahtarıyla çöz.",
+        faq5Q: "S: Cihaz saati ve yedekleme açısından nelere dikkat etmeliyim?",
+        faq5A: "C: Veriler sunucuya gönderilmez; cihaz/tarayıcı ortamında işlenir. Cihaz tarih/saatinin doğru olduğundan emin ol ve inen kapsul.txt yedeğini silme.",
+        sealedOk: "✅ Kapsül Mühürlendi",
+        mustCopyWarn: "⚠️ 1. ADIM — KAPSÜL ANAHTARINI SAKLA: Bu kapsül anahtarını kopyalayıp güvenli bir yerde sakla. Anahtarsız not açılamaz.",
+        txtAutoNotice: "💾 2. ADIM — kapsul.txt DOSYASI: kapsul.txt otomatik indirildi; tekrar indirmek istersen aşağıdaki butonu kullan. Başka cihazdan açmak veya inen dosya silinirse erişmek için kapsul.txt dosyasını yüklemelisin.",
+        btnDownloadNow: "💾 kapsul.txt İndir",
+        txtImportedOk: "✅ kapsul.txt yüklendi. Şimdi kapsül anahtarını girip çözebilirsin.",
+        copyKeyBtn: "📋 Kapsül Anahtarını Kopyala",
+        copiedOk: "✅ Kapsül anahtarı kopyalandı.",
+        copyManualFallback: "⚠️ Otomatik kopyalama izni verilmedi; anahtar seçildi, kopyala.",
+        btnNextStep: "İleri (2. Adım) →",
+        btnPrevStep: "← 1. Adım",
+        btnDoneSeal: "Tamamla",
+        btnNewNote: "✍️ Yeni Not",
+        unlockTimeLabel: "Açılış Zamanı:",
+        emptyCapsules: "Henüz kayıtlı not yok.",
+        statusOpen: "🔓 Süre Doldu",
+        statusLocked: "🔒 Kilitli",
+        openBtn: "📜 Notu Oku",
+        keyReadyHint: "Kapsül anahtarını ve kapsul.txt dosyasını sakla; süre dolduğunda açılabilir.",
+        timeReadyText: "Zaman doldu! Not açılabilir.",
+        remPrefix: "⏳",
+        remSuffix: "kaldı",
+        keyNotFound: "Bu kapsül anahtarı bu cihazda bulunamadı. Başka cihazdaysan veya tarayıcı verisi silindiyse önce kapsul.txt Yükle ile kapsul.txt dosyasını yükle.",
+        stillLocked: "🔒 Bu not henüz zaman kilitli! Açılış tarihi:",
+        badKey: "Girilen kapsül anahtarı geçersiz veya şifre çözülemedi."
+      },
+      en: {
+        appTitle: "ToNote — Encrypted Notes, Sealed for Tomorrow.",
+        brandName: "ToNote",
+        brandSub: "Encrypted Notes, Sealed for Tomorrow.",
+        btnExport: "💾 Download kapsul.txt",
+        btnImport: "📂 Load kapsul.txt",
+        createTitle: "⏳ Create New ToNote Capsule",
+        lblTitle: "Note Title",
+        phTitle: "Ex: Note to Myself in 2028",
+        lblUnlockDate: "Unlock Date & Time",
+        q5m: "5 Minutes (Test)",
+        q1d: "1 Day",
+        q15d: "15 Days",
+        q1mo: "1 Month",
+        q6mo: "6 Months",
+        q1y: "1 Year",
+        q2y: "2 Years",
+        q3y: "3 Years",
+        q5y: "5 Years",
+        q10y: "10 Years",
+        lblMessage: "Note for the Future",
+        phMessage: "Write your note encrypted with AES-256 until the unlock time arrives...",
+        autoDownloadLabel: "Auto-download kapsul.txt backup when sealing",
+        btnSeal: "⏳ Encrypt & Seal Capsule",
+        listTitle: "⏳ Saved ToNote Capsules",
+        unlockTitle: "🔑 Unlock Capsule",
+        unlockSameDevice: "• Created on this device? Your kapsul.txt database is already here—just paste the capsule key.",
+        unlockOtherDevice: "• On another device or after clearing browser data: click Load kapsul.txt first, then paste your capsule key.",
+        lblUnlockKey: "Capsule Key",
+        phUnlockKey: "Enter 64-char capsule key...",
+        btnManualUnlock: "🔓 Check Lock & Unlock Capsule",
+        navCreate: "New Note",
+        navList: "Capsules",
+        navUnlock: "Unlock Capsule",
+        aboutSummary: "🕰️ What is ToNote for? (FAQ)",
+        aboutBody: "ToNote is a free encrypted time capsule that holds your notes until your chosen moment. No wallet or server is needed; encrypted capsule data and the capsule key stay separate.",
+        secQ: "🔒 How Are Notes and Capsule Keys Protected?",
+        secA: "Your note is encrypted locally with a random 256-bit AES-GCM capsule key. Encrypted capsule data (kapsul.txt) and the capsule key are kept separate; the key alone carries no ciphertext, and the record file does not expose the key. Unlock time is checked before decryption.",
+        faq1Q: "Q: Is it free and does it need a wallet?",
+        faq1A: "A: No, it is completely free. No blockchain or crypto wallet is required.",
+        faq2Q: "Q: What happens if I lose the capsule key or kapsul.txt?",
+        faq2A: "A: Without the capsule key, AES-256 notes cannot be decrypted. Keep kapsul.txt safe too so you can access it on another device or if browser data is cleared.",
+        faq3Q: "Q: Can I view the note before the date arrives?",
+        faq3A: "A: No, it stays time-locked until the selected date and time.",
+        faq4Q: "Q: How do I open it on another device?",
+        faq4A: "A: Load your saved kapsul.txt via Load kapsul.txt on the other device and unlock with your capsule key.",
+        faq5Q: "Q: What should I keep in mind about device clock and backups?",
+        faq5A: "A: Data is not sent to a server; it runs in your browser/device environment. Keep accurate device time and keep your downloaded kapsul.txt backup.",
+        sealedOk: "✅ Capsule Sealed",
+        mustCopyWarn: "⚠️ STEP 1 — SAVE CAPSULE KEY: Copy and store this capsule key safely. Without the key, the note cannot be opened.",
+        txtAutoNotice: "💾 STEP 2 — kapsul.txt FILE: kapsul.txt downloaded automatically; use the button below to download again. Load kapsul.txt to open on another device or if your downloaded file is deleted.",
+        btnDownloadNow: "💾 Download kapsul.txt",
+        txtImportedOk: "✅ kapsul.txt loaded. Now enter your capsule key to decrypt.",
+        copyKeyBtn: "📋 Copy Capsule Key",
+        copiedOk: "✅ Capsule key copied.",
+        copyManualFallback: "⚠️ Clipboard permission denied; key is selected, copy it.",
+        btnNextStep: "Next (Step 2) →",
+        btnPrevStep: "← Step 1",
+        btnDoneSeal: "Done",
+        btnNewNote: "✍️ New Note",
+        unlockTimeLabel: "Unlock Time:",
+        emptyCapsules: "No notes yet.",
+        statusOpen: "🔓 Unlocked",
+        statusLocked: "🔒 Locked",
+        openBtn: "📜 Read Note",
+        keyReadyHint: "Keep your capsule key & kapsul.txt safe; opens once time is up.",
+        timeReadyText: "Time is up! Ready to open.",
+        remPrefix: "⏳",
+        remSuffix: "left",
+        keyNotFound: "Capsule key not found on this device. On another device or after data reset, load kapsul.txt first.",
+        stillLocked: "🔒 This note is still time-locked! Unlock date:",
+        badKey: "Invalid capsule key or decryption failed."
+      },
+      de: {
+        appTitle: "ToNote — Verschlüsselte Notizen, für morgen versiegelt.",
+        brandName: "ToNote",
+        brandSub: "Verschlüsselte Notizen, für morgen versiegelt.",
+        btnExport: "💾 kapsul.txt laden",
+        btnImport: "📂 kapsul.txt öffnen",
+        createTitle: "⏳ Neue ToNote-Kapsel erstellen",
+        lblTitle: "Notiztitel",
+        phTitle: "Z. B.: Notiz an mich im Jahr 2028",
+        lblUnlockDate: "Freischaltdatum & Uhrzeit",
+        q5m: "5 Minuten (Test)",
+        q1d: "1 Tag",
+        q15d: "15 Tage",
+        q1mo: "1 Monat",
+        q6mo: "6 Monate",
+        q1y: "1 Jahr",
+        q2y: "2 Jahre",
+        q3y: "3 Jahre",
+        q5y: "5 Jahre",
+        q10y: "10 Jahre",
+        lblMessage: "Notiz für die Zukunft",
+        phMessage: "Schreibe deine Notiz, die bis zum Datum mit AES-256 verschlüsselt bleibt...",
+        autoDownloadLabel: "kapsul.txt-Backup beim Versiegeln automatisch herunterladen",
+        btnSeal: "⏳ Verschlüsseln & Kapsel versiegeln",
+        listTitle: "⏳ Gespeicherte ToNote-Kapseln",
+        unlockTitle: "🔑 Kapsel öffnen",
+        unlockSameDevice: "• Auf diesem Gerät erstellt? kapsul.txt ist bereits hier – nur den Kapselschlüssel einfügen.",
+        unlockOtherDevice: "• Auf einem anderen Gerät oder nach Datenlöschung: zuerst kapsul.txt öffnen laden, dann Kapselschlüssel einfügen.",
+        lblUnlockKey: "Kapselschlüssel",
+        phUnlockKey: "64-Zeichen Kapselschlüssel eingeben...",
+        btnManualUnlock: "🔓 Sperre prüfen & Kapsel öffnen",
+        navCreate: "Neu",
+        navList: "Kapseln",
+        navUnlock: "Kapsel öffnen",
+        aboutSummary: "🕰️ Wozu dient ToNote? (FAQ)",
+        aboutBody: "ToNote ist eine kostenlose, verschlüsselte Zeitkapsel für deine Notizen bis zum gewählten Zeitpunkt. Ohne Wallet oder Server; Kapseldaten und Kapselschlüssel bleiben getrennt.",
+        secQ: "🔒 Wie werden Notizen und Kapselschlüssel geschützt?",
+        secA: "Notizen werden lokal mit einem zufälligen 256-Bit-AES-GCM-Kapselschlüssel verschlüsselt. Kapseldaten (kapsul.txt) und Kapselschlüssel sind getrennt; vor dem Ablauf wird die Freischaltzeit geprüft.",
+        faq1Q: "F: Ist es kostenlos und ohne Wallet?",
+        faq1A: "A: Ja, völlig kostenlos und ohne Krypto-Wallet.",
+        faq2Q: "F: Was passiert bei Verlust von Kapselschlüssel oder kapsul.txt?",
+        faq2A: "A: Ohne Kapselschlüssel keine Entschlüsselung. Bewahre kapsul.txt für andere Geräte oder nach Browser-Löschung auf.",
+        faq3Q: "F: Vor dem Datum sichtbar?",
+        faq3A: "A: Nein, bis zum gewählten Zeitpunkt gesperrt.",
+        faq4Q: "F: Auf anderem Gerät öffnen?",
+        faq4A: "A: kapsul.txt über kapsul.txt öffnen laden und mit dem Kapselschlüssel öffnen.",
+        faq5Q: "F: Gerätezeit und Backups?",
+        faq5A: "A: Läuft lokal ohne Server; auf korrekte Gerätezeit und kapsul.txt-Sicherung achten.",
+        sealedOk: "✅ Kapsel versiegelt",
+        mustCopyWarn: "⚠️ SCHRITT 1 — KAPSELSCHLÜSSEL SICHERN: Diesen Kapselschlüssel kopieren und sicher aufbewahren. Ohne Schlüssel kein Zugriff.",
+        txtAutoNotice: "💾 SCHRITT 2 — kapsul.txt-DATEI: kapsul.txt wurde automatisch heruntergeladen; für erneuten Download den Button unten nutzen. Für andere Geräte oder nach Löschen der Datei kapsul.txt laden.",
+        btnDownloadNow: "💾 kapsul.txt laden",
+        txtImportedOk: "✅ kapsul.txt geladen. Jetzt Kapselschlüssel eingeben und öffnen.",
+        copyKeyBtn: "📋 Kapselschlüssel kopieren",
+        copiedOk: "✅ Kapselschlüssel kopiert.",
+        copyManualFallback: "⚠️ Zwischenablage blockiert; Schlüssel ist markiert, bitte kopieren.",
+        btnNextStep: "Weiter (Schritt 2) →",
+        btnPrevStep: "← Schritt 1",
+        btnDoneSeal: "Fertig",
+        btnNewNote: "✍️ Neu",
+        unlockTimeLabel: "Freischaltzeit:",
+        emptyCapsules: "Noch keine Notizen vorhanden.",
+        statusOpen: "🔓 Offen",
+        statusLocked: "🔒 Gesperrt",
+        openBtn: "📜 Notiz lesen",
+        keyReadyHint: "Kapselschlüssel & kapsul.txt sichern; öffnet nach Ablauf.",
+        timeReadyText: "Zeit abgelaufen! Bereit zum Öffnen.",
+        remPrefix: "⏳",
+        remSuffix: "verbleibend",
+        keyNotFound: "Kapselschlüssel auf diesem Gerät nicht gefunden. Auf anderem Gerät zuerst kapsul.txt laden.",
+        stillLocked: "🔒 Noch zeitgesperrt! Freischaltung am:",
+        badKey: "Ungültiger Kapselschlüssel oder Entschlüsselung fehlgeschlagen."
+      },
+      ar: {
+        appTitle: "ToNote — ملاحظات مشفرة مختومة للغد.",
+        brandName: "ToNote",
+        brandSub: "ملاحظات مشفرة مختومة للغد.",
+        btnExport: "💾 تنزيل kapsul.txt",
+        btnImport: "📂 تحميل kapsul.txt",
+        createTitle: "⏳ إنشاء كبسولة ToNote جديدة",
+        lblTitle: "عنوان الملاحظة",
+        phTitle: "مثال: رسالة إلى نفسي في 2028",
+        lblUnlockDate: "تاريخ ووقت الفتح",
+        q5m: "5 دقائق (تجربة)",
+        q1d: "يوم واحد",
+        q15d: "15 يوماً",
+        q1mo: "شهر واحد",
+        q6mo: "6 أشهر",
+        q1y: "سنة واحدة",
+        q2y: "سنتان",
+        q3y: "3 سنوات",
+        q5y: "5 سنوات",
+        q10y: "10 سنوات",
+        lblMessage: "الملاحظة للمستقبل",
+        phMessage: "اكتب ملاحظتك المشفرة بـ AES-256 حتى يحين موعد الفتح...",
+        autoDownloadLabel: "تنزيل نسخة kapsul.txt تلقائياً عند الختم",
+        btnSeal: "⏳ تشفير وختم الكبسولة",
+        listTitle: "⏳ كبسولات ToNote المحفوظة",
+        unlockTitle: "🔑 فتح الكبسولة",
+        unlockSameDevice: "• إذا أنشأتها على هذا الجهاز فملف kapsul.txt جاهز؛ الصق مفتاح الكبسولة فقط.",
+        unlockOtherDevice: "• على جهاز آخر أو بعد مسح بيانات المتصفح: اختر تحميل kapsul.txt أولاً ثم الصق مفتاح الكبسولة.",
+        lblUnlockKey: "مفتاح الكبسولة",
+        phUnlockKey: "أدخل مفتاح الكبسولة بطول 64 رمزاً...",
+        btnManualUnlock: "🔓 فحص القفل وفتح الكبسولة",
+        navCreate: "ملاحظة جديدة",
+        navList: "كبسولاتي",
+        navUnlock: "فتح الكبسولة",
+        aboutSummary: "🕰️ ما فائدة ToNote؟ (الأسئلة الشائعة)",
+        aboutBody: "ToNote كبسولة زمنية مجانية ومشفرة تحفظ ملاحظاتك حتى الموعد الذي تختاره دون محفظة أو خادم، وتفصل بيانات الكبسولة عن مفتاح الكبسولة.",
+        secQ: "🔒 كيف تتم حماية الملاحظات ومفتاح الكبسولة؟",
+        secA: "يُشفر النص محلياً بمفتاح كبسولة AES-GCM بطول 256-بت، مع فصل بيانات الكبسولة (kapsul.txt) عن مفتاح الكبسولة والتحقق من موعد الفتح قبل فك التشفير.",
+        faq1Q: "س: هل هو مجاني وبدون محفظة؟",
+        faq1A: "ج: نعم، مجاني بالكامل ولا يحتاج محفظة.",
+        faq2Q: "س: ماذا لو فقدت مفتاح الكبسولة أو kapsul.txt؟",
+        faq2A: "ج: بدون مفتاح الكبسولة لا يمكن الفتح، واحتفظ بملف kapsul.txt للفتح من جهاز آخر أو بعد مسح البيانات.",
+        faq3Q: "س: هل يظهر قبل الموعد؟",
+        faq3A: "ج: لا، يبقى مقفلاً حتى الموعد المحدد.",
+        faq4Q: "س: كيف أفتحه على جهاز آخر؟",
+        faq4A: "ج: حمّل kapsul.txt عبر تحميل kapsul.txt في الجهاز الآخر ثم افتحه بمفتاح الكبسولة.",
+        faq5Q: "س: ما المهم بشأن ساعة الجهاز والنسخ الاحتياطي؟",
+        faq5A: "ج: لا تُرسل البيانات لخادم؛ احفظ نسخة kapsul.txt وتأكد من دقة وقت الجهاز.",
+        sealedOk: "✅ تم ختم الكبسولة",
+        mustCopyWarn: "⚠️ الخطوة 1 — احفظ مفتاح الكبسولة: انسخ مفتاح الكبسولة واحفظه بأمان؛ لا يمكن الفتح بدونه.",
+        txtAutoNotice: "💾 الخطوة 2 — ملف kapsul.txt: تم تنزيل kapsul.txt تلقائياً؛ استخدم الزر أدناه لإعادة التنزيل. حمّل kapsul.txt للفتح من جهاز آخر أو إذا حُذف الملف.",
+        btnDownloadNow: "💾 تنزيل kapsul.txt",
+        txtImportedOk: "✅ تم تحميل kapsul.txt؛ أدخل مفتاح الكبسولة الآن.",
+        copyKeyBtn: "📋 نسخ مفتاح الكبسولة",
+        copiedOk: "✅ تم نسخ مفتاح الكبسولة.",
+        copyManualFallback: "⚠️ تعذر النسخ التلقائي؛ المفتاح محدد، انسخه.",
+        btnNextStep: "التالي (الخطوة 2) ←",
+        btnPrevStep: "← الخطوة 1",
+        btnDoneSeal: "تم",
+        btnNewNote: "✍️ ملاحظة جديدة",
+        unlockTimeLabel: "وقت الفتح:",
+        emptyCapsules: "لا توجد ملاحظات بعد.",
+        statusOpen: "🔓 متاح للفتح",
+        statusLocked: "🔒 مقفل",
+        openBtn: "📜 قراءة الملاحظة",
+        keyReadyHint: "احفظ مفتاح الكبسولة وملف kapsul.txt؛ يُفتح عند انتهاء الوقت.",
+        timeReadyText: "انتهى الوقت! جاهز للفتح.",
+        remPrefix: "⏳ متبقي",
+        remSuffix: "",
+        keyNotFound: "مفتاح الكبسولة غير موجود على هذا الجهاز؛ على جهاز آخر حمّل kapsul.txt أولاً.",
+        stillLocked: "🔒 الكبسولة لا تزال مقفلة! موعد الفتح:",
+        badKey: "مفتاح الكبسولة غير صحيح أو تعذر فك التشفير."
+      },
+      ru: {
+        appTitle: "ToNote — Зашифрованные заметки, запечатанные на завтра.",
+        brandName: "ToNote",
+        brandSub: "Зашифрованные заметки, запечатанные на завтра.",
+        btnExport: "💾 Скачать kapsul.txt",
+        btnImport: "📂 Загрузить kapsul.txt",
+        createTitle: "⏳ Создать капсулу ToNote",
+        lblTitle: "Заголовок заметки",
+        phTitle: "Напр.: Заметка себе в 2028 год",
+        lblUnlockDate: "Дата и время открытия",
+        q5m: "5 минут (Тест)",
+        q1d: "1 день",
+        q15d: "15 дней",
+        q1mo: "1 месяц",
+        q6mo: "6 месяцев",
+        q1y: "1 год",
+        q2y: "2 года",
+        q3y: "3 года",
+        q5y: "5 лет",
+        q10y: "10 лет",
+        lblMessage: "Заметка в будущее",
+        phMessage: "Введите заметку, зашифрованную AES-256 до наступления даты...",
+        autoDownloadLabel: "Автоматически скачать kapsul.txt при сохранении",
+        btnSeal: "⏳ Зашифровать и запечатать",
+        listTitle: "⏳ Сохранённые капсулы ToNote",
+        unlockTitle: "🔑 Открыть капсулу",
+        unlockSameDevice: "• Создано на этом устройстве? Файл kapsul.txt уже здесь — просто вставьте ключ капсулы.",
+        unlockOtherDevice: "• На другом устройстве или после очистки данных: нажмите «Загрузить kapsul.txt», затем вставьте ключ капсулы.",
+        lblUnlockKey: "Ключ капсулы",
+        phUnlockKey: "Введите 64-символьный ключ капсулы...",
+        btnManualUnlock: "🔓 Проверить и открыть капсулу",
+        navCreate: "Создать",
+        navList: "Капсулы",
+        navUnlock: "Открыть капсулу",
+        aboutSummary: "🕰️ Зачем нужен ToNote? (FAQ)",
+        aboutBody: "ToNote — бесплатная зашифрованная капсула времени для ваших заметок до выбранного момента. Без кошелька и сервера; данные и ключ капсулы разделены.",
+        secQ: "🔒 Как защищены заметки и ключ капсулы?",
+        secA: "Заметка шифруется локально ключом капсулы AES-GCM 256 бит; kapsul.txt и ключ капсулы разделены, а дата открытия проверяется до расшифровки.",
+        faq1Q: "В: Бесплатно и без кошелька?",
+        faq1A: "О: Да, полностью бесплатно и без криптокошелька.",
+        faq2Q: "В: Что если потерять ключ капсулы или kapsul.txt?",
+        faq2A: "О: Без ключа капсулы открыть нельзя; сохраните kapsul.txt для других устройств или после очистки браузера.",
+        faq3Q: "В: Видно до даты?",
+        faq3A: "О: Нет, до указанного времени закрыто.",
+        faq4Q: "В: Как открыть на другом устройстве?",
+        faq4A: "О: Загрузите kapsul.txt через «Загрузить kapsul.txt» и откройте ключом капсулы.",
+        faq5Q: "В: Время устройства и бэкапы?",
+        faq5A: "О: Работает локально без сервера; следите за точным временем устройства и храните kapsul.txt.",
+        sealedOk: "✅ Капсула запечатана",
+        mustCopyWarn: "⚠️ ШАГ 1 — СОХРАНИТЕ КЛЮЧ КАПСУЛЫ: Скопируйте и надёжно сохраните ключ капсулы. Без него заметку не открыть.",
+        txtAutoNotice: "💾 ШАГ 2 — ФАЙЛ kapsul.txt: kapsul.txt скачан автоматически; для повторного скачивания нажмите кнопку ниже. Загрузите kapsul.txt для открытия на другом устройстве или если файл удалён.",
+        btnDownloadNow: "💾 Скачать kapsul.txt",
+        txtImportedOk: "✅ kapsul.txt загружен. Теперь введите ключ капсулы для расшифровки.",
+        copyKeyBtn: "📋 Скопировать ключ капсулы",
+        copiedOk: "✅ Ключ капсулы скопирован.",
+        copyManualFallback: "⚠️ Буфер недоступен; ключ выделен, скопируйте.",
+        btnNextStep: "Далее (Шаг 2) →",
+        btnPrevStep: "← Шаг 1",
+        btnDoneSeal: "Готово",
+        btnNewNote: "✍️ Новая",
+        unlockTimeLabel: "Время открытия:",
+        emptyCapsules: "Заметок пока нет.",
+        statusOpen: "🔓 Открыто",
+        statusLocked: "🔒 Закрыто",
+        openBtn: "📜 Прочитать",
+        keyReadyHint: "Сохраните ключ капсулы и kapsul.txt; откроется после срока.",
+        timeReadyText: "Время вышло! Можно открыть.",
+        remPrefix: "⏳ Осталось",
+        remSuffix: "",
+        keyNotFound: "Ключ капсулы не найден на этом устройстве. На другом устройстве сначала загрузите kapsul.txt.",
+        stillLocked: "🔒 Капсула ещё закрыта! Откроется:",
+        badKey: "Неверный ключ капсулы или ошибка расшифровки."
+      },
+      zh: {
+        appTitle: "ToNote — 封存于时间中的加密留言。",
+        brandName: "ToNote",
+        brandSub: "封存于时间中的加密留言。",
+        btnExport: "💾 下载 kapsul.txt",
+        btnImport: "📂 加载 kapsul.txt",
+        createTitle: "⏳ 创建新的 ToNote 胶囊",
+        lblTitle: "便签标题",
+        phTitle: "例如：写给2028年自己的信",
+        lblUnlockDate: "解锁日期与时间",
+        q5m: "5分钟（测试）",
+        q1d: "1天",
+        q15d: "15天",
+        q1mo: "1个月",
+        q6mo: "6个月",
+        q1y: "1年",
+        q2y: "2年",
+        q3y: "3年",
+        q5y: "5年",
+        q10y: "10年",
+        lblMessage: "写给未来的便签",
+        phMessage: "在解锁时间到达前，内容将使用 AES-256 加密锁定...",
+        autoDownloadLabel: "封存时自动下载 kapsul.txt 备份",
+        btnSeal: "⏳ 加密并封存胶囊",
+        listTitle: "⏳ 已保存的 ToNote 胶囊",
+        unlockTitle: "🔑 解锁胶囊",
+        unlockSameDevice: "• 在本设备创建？kapsul.txt 已就绪，直接粘贴胶囊密钥即可。",
+        unlockOtherDevice: "• 在其他设备或清除浏览器数据后：先点“加载 kapsul.txt”，再粘贴胶囊密钥。",
+        lblUnlockKey: "胶囊密钥",
+        phUnlockKey: "输入 64 位胶囊密钥...",
+        btnManualUnlock: "🔓 检查锁定并解锁胶囊",
+        navCreate: "新建便签",
+        navList: "我的胶囊",
+        navUnlock: "解锁胶囊",
+        aboutSummary: "🕰️ ToNote 有什么用？（常见问题）",
+        aboutBody: "ToNote 是免费的时间胶囊，用 AES-256 将便签锁定到指定日期。无需钱包或服务器，加密胶囊数据与胶囊密钥相互分离。",
+        secQ: "🔒 便签与胶囊密钥如何受到保护？",
+        secA: "便签在本地使用随机生成的 256 位 AES-GCM 胶囊密钥加密，kapsul.txt 与胶囊密钥分离保存，并在解密前检查解锁时间。",
+        faq1Q: "问：是否免费？需要钱包吗？",
+        faq1A: "答：完全免费，无需加密钱包。",
+        faq2Q: "问：丢失胶囊密钥或 kapsul.txt 会怎样？",
+        faq2A: "答：没有胶囊密钥无法解密；请妥善保存 kapsul.txt，以便在其他设备或清除数据后使用。",
+        faq3Q: "问：到期前能看到吗？",
+        faq3A: "答：不能，到达指定日期和时间前处于锁定状态。",
+        faq4Q: "问：如何在其他设备上打开？",
+        faq4A: "答：在其他设备通过“加载 kapsul.txt”载入文件，再用胶囊密钥解密。",
+        faq5Q: "问：设备时间和备份需要注意什么？",
+        faq5A: "答：数据不上传服务器，在本地运行；请保持设备时间准确并保留下载的 kapsul.txt 备份。",
+        sealedOk: "✅ 胶囊已封存",
+        mustCopyWarn: "⚠️ 第 1 步 — 保存胶囊密钥：请复制并妥善保存此胶囊密钥，无密钥无法打开便签。",
+        txtAutoNotice: "💾 第 2 步 — kapsul.txt 文件：已自动下载 kapsul.txt；如需再次下载请点下方按钮。在其他设备打开或文件被删时需加载 kapsul.txt。",
+        btnDownloadNow: "💾 下载 kapsul.txt",
+        txtImportedOk: "✅ kapsul.txt 已加载，请输入胶囊密钥解密。",
+        copyKeyBtn: "📋 复制胶囊密钥",
+        copiedOk: "✅ 已复制胶囊密钥。",
+        copyManualFallback: "⚠️ 无法自动复制；密钥已选中，请复制。",
+        btnNextStep: "下一步（第 2 步）→",
+        btnPrevStep: "← 第 1 步",
+        btnDoneSeal: "完成",
+        btnNewNote: "✍️ 新建",
+        unlockTimeLabel: "解锁时间：",
+        emptyCapsules: "还没有已保存的便签。",
+        statusOpen: "🔓 已到期",
+        statusLocked: "🔒 已锁定",
+        openBtn: "📜 读取便签",
+        keyReadyHint: "请保存胶囊密钥与 kapsul.txt；到期后可打开。",
+        timeReadyText: "时间已到！可以打开便签。",
+        remPrefix: "⏳ 剩余",
+        remSuffix: "",
+        keyNotFound: "本机未找到该胶囊密钥；在其他设备或清除数据后请先加载 kapsul.txt。",
+        stillLocked: "🔒 该胶囊仍在时间锁定中！解锁时间：",
+        badKey: "胶囊密钥无效或解密失败。"
+      }
+    };
+
+    function t(key) {
+      return (I18N[currentLang] && I18N[currentLang][key]) || I18N.tr[key] || key;
+    }
+
+    function detectBrowserLanguage() {
+      const saved = localStorage.getItem(LANG_STORAGE_KEY);
+      if (saved && I18N[saved]) return saved;
+
+      const navLang = (navigator.language || "tr").slice(0, 2).toLowerCase();
+      return I18N[navLang] ? navLang : "tr";
+    }
+
+    function updateStepHeader() {
+      const textEl = document.getElementById("stepIndicatorText");
+      const barEl = document.getElementById("stepProgressBar");
+      if (!textEl || !barEl) return;
+      textEl.textContent = currentSealStep === 1 ? "1 / 2" : "2 / 2";
+      barEl.className = "step-pill " + (currentSealStep === 1 ? "step-1" : "step-2");
+    }
+
+    function goToSealStep(step) {
+      currentSealStep = step === 2 ? 2 : 1;
+      document.getElementById("stepPanel1").classList.toggle("hidden", currentSealStep !== 1);
+      document.getElementById("stepPanel2").classList.toggle("hidden", currentSealStep !== 2);
+      updateStepHeader();
+    }
+
+    function resetCreateFlow() {
+      latestSealedRecord = null;
+      currentSealStep = 1;
+      document.getElementById("copyStatus").textContent = "";
+      document.getElementById("createStepsStage").classList.remove("active");
+      document.getElementById("createFormStage").classList.remove("hidden");
+    }
+
+    function setLanguage(lang) {
+      currentLang = I18N[lang] ? lang : "tr";
+      localStorage.setItem(LANG_STORAGE_KEY, currentLang);
+      document.documentElement.lang = currentLang === "zh" ? "zh-CN" : currentLang;
+      document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
+      document.getElementById("langSelect").value = currentLang;
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        el.textContent = t(el.dataset.i18n);
+      });
+      document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+        el.placeholder = t(el.dataset.i18nPlaceholder);
+      });
+
+      if (latestSealedRecord) {
+        document.getElementById("sealedUnlockMeta").textContent =
+          `${t("unlockTimeLabel")} ${new Date(latestSealedRecord.unlockAt).toLocaleString(currentLang)}`;
+      }
+
+      if (!document.getElementById("view-list").classList.contains("hidden")) {
+        renderCapsules();
+      }
+    }
+
+    function triggerTxtImport() {
+      document.getElementById("txtFileInput").click();
+    }
+
+    function getDatabase() {
+      try {
+        return JSON.parse(localStorage.getItem(DB_STORAGE_KEY)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveDatabase(records) {
+      localStorage.setItem(DB_STORAGE_KEY, JSON.stringify(records));
+    }
+
+    function setQuickTime(amount, unit) {
+      const now = new Date();
+      if (unit === "minutes") now.setMinutes(now.getMinutes() + amount);
+      if (unit === "days") now.setDate(now.getDate() + amount);
+      if (unit === "months") now.setMonth(now.getMonth() + amount);
+      if (unit === "years") now.setFullYear(now.getFullYear() + amount);
+
+      const offset = now.getTimezoneOffset() * 60000;
+      const localISO = new Date(now.getTime() - offset).toISOString().slice(0, 16);
+      document.getElementById("unlockInput").value = localISO;
+    }
+
+    function switchView(viewName, btn) {
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+
+      ["create", "list", "unlock"].forEach(v => {
+        document.getElementById("view-" + v).classList.toggle("hidden", v !== viewName);
+      });
+
+      if (viewName === "create" && !latestSealedRecord) {
+        resetCreateFlow();
+      }
+      if (viewName === "list") renderCapsules();
+    }
+
+    async function encryptMessage(plainText) {
+      const rawKey = crypto.getRandomValues(new Uint8Array(32));
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const cryptoKey = await crypto.subtle.importKey("raw", rawKey, "AES-GCM", false, ["encrypt"]);
+      const encoded = new TextEncoder().encode(plainText);
+      const encryptedBuffer = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, cryptoKey, encoded);
+
+      const combined = new Uint8Array(iv.length + encryptedBuffer.byteLength);
+      combined.set(iv, 0);
+      combined.set(new Uint8Array(encryptedBuffer), iv.length);
+
+      const cipherBase64 = btoa(String.fromCharCode(...combined));
+      const unlockKeyHex = Array.from(rawKey).map(b => b.toString(16).padStart(2, "0")).join("");
+      return { cipherBase64, unlockKeyHex };
+    }
+
+    async function decryptMessage(cipherBase64, unlockKeyHex) {
+      const cleanHex = (unlockKeyHex || "").trim();
+      if (!/^[0-9a-fA-F]{64}$/.test(cleanHex)) throw new Error("Invalid key");
+      const rawKey = new Uint8Array(cleanHex.match(/.{1,2}/g).map(h => parseInt(h, 16)));
+      const combined = Uint8Array.from(atob(cipherBase64), c => c.charCodeAt(0));
+      const iv = combined.slice(0, 12);
+      const data = combined.slice(12);
+      const cryptoKey = await crypto.subtle.importKey("raw", rawKey, "AES-GCM", false, ["decrypt"]);
+      const decryptedBuffer = await crypto.subtle.decrypt({ name: "AES-GCM", iv }, cryptoKey, data);
+      return new TextDecoder().decode(decryptedBuffer);
+    }
+
+    function writeToClipboardFallback(text) {
+      const inputEl = document.getElementById("generatedKeyInput");
+      if (inputEl) {
+        inputEl.value = text;
+        inputEl.focus();
+        inputEl.select();
+        inputEl.setSelectionRange(0, text.length);
+      }
+      try {
+        return !!document.execCommand("copy");
+      } catch {
+        return false;
+      }
+    }
+
+    async function copyKeyOnly() {
+      if (!latestSealedRecord) return;
+      const keyHex = latestSealedRecord.unlockKey;
+      const statusEl = document.getElementById("copyStatus");
+
+      let copied = false;
+      try {
+        if (navigator.clipboard && window.isSecureContext && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(keyHex);
+          copied = true;
+        }
+      } catch {
+        copied = false;
+      }
+
+      if (!copied) {
+        copied = writeToClipboardFallback(keyHex);
+      }
+
+      if (copied) {
+        statusEl.style.color = "var(--success)";
+        statusEl.textContent = t("copiedOk");
+      } else {
+        statusEl.style.color = "var(--warn)";
+        statusEl.textContent = t("copyManualFallback");
+      }
+    }
+
+    async function sealMessage() {
+      const title = document.getElementById("titleInput").value.trim();
+      const unlockStr = document.getElementById("unlockInput").value;
+      const body = document.getElementById("messageInput").value.trim();
+      const autoDownload = document.getElementById("autoDownloadTxt").checked;
+
+      if (!title || !unlockStr || !body) {
+        alert("!");
+        return;
+      }
+
+      const unlockTime = new Date(unlockStr).getTime();
+      if (isNaN(unlockTime) || unlockTime <= Date.now()) {
+        alert("!");
+        return;
+      }
+
+      const { cipherBase64, unlockKeyHex } = await encryptMessage(body);
+      const id = "KPS-" + Date.now().toString(36).toUpperCase();
+
+      const record = {
+        id,
+        title,
+        createdAt: Date.now(),
+        unlockAt: unlockTime,
+        unlockKey: unlockKeyHex,
+        cipherText: cipherBase64
+      };
+
+      latestSealedRecord = record;
+
+      const db = getDatabase();
+      db.unshift(record);
+      saveDatabase(db);
+
+      document.getElementById("generatedKeyInput").value = unlockKeyHex;
+      document.getElementById("copyStatus").textContent = "";
+      document.getElementById("sealedUnlockMeta").textContent =
+        `${t("unlockTimeLabel")} ${new Date(unlockTime).toLocaleString(currentLang)}`;
+
+      document.getElementById("createFormStage").classList.add("hidden");
+      document.getElementById("createStepsStage").classList.add("active");
+      goToSealStep(1);
+      window.scrollTo({ top: 0, behavior: "instant" });
+
+      document.getElementById("titleInput").value = "";
+      document.getElementById("messageInput").value = "";
+
+      if (autoDownload) {
+        exportTxtDatabase();
+      }
+    }
+
+    function exportTxtDatabase() {
+      const db = getDatabase();
+      if (!db.length) return;
+
+      const lines = [
+        "============================================================",
+        "TONOTE - SIFRELI ZAMAN KAPSULU KAPSUL.TXT VERITABANI",
+        "Created: " + new Date().toISOString(),
+        "Total: " + db.length,
+        "============================================================",
+        ""
+      ];
+
+      db.forEach((item, index) => {
+        lines.push(`--- KAYIT #${index + 1} ---`);
+        lines.push(`ID: ${item.id}`);
+        lines.push(`BASLIK: ${item.title}`);
+        lines.push(`OLUSTURMA_TS: ${item.createdAt}`);
+        lines.push(`ACILIS_TS: ${item.unlockAt}`);
+        lines.push(`ACILIS_TARIHI: ${new Date(item.unlockAt).toISOString()}`);
+        lines.push(`KAPSUL_ANAHTARI: ${item.unlockKey}`);
+        lines.push(`SIFRELI_VERI: ${item.cipherText}`);
+        lines.push("");
+      });
+
+      const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "kapsul.txt";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function importTxtDatabase(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const content = e.target.result || "";
+        const blocks = content.split(/--- KAYIT #\d+ ---/).slice(1);
+        if (!blocks.length) return;
+
+        const db = getDatabase();
+
+        blocks.forEach(block => {
+          const getField = (name) => {
+            const match = block.match(new RegExp(`^${name}:\\s*(.+)$`, "m"));
+            return match ? match[1].trim() : "";
+          };
+
+          const id = getField("ID");
+          const title = getField("BASLIK");
+          const createdAt = Number(getField("OLUSTURMA_TS")) || Date.now();
+          const unlockAt = Number(getField("ACILIS_TS"));
+          const unlockKey = getField("KAPSUL_ANAHTARI") || getField("ACMA_ANAHTARI");
+          const cipherText = getField("SIFRELI_VERI");
+
+          if (id && unlockAt && unlockKey && cipherText) {
+            if (!db.some(x => x.id === id)) {
+              db.push({ id, title: title || "Capsule", createdAt, unlockAt, unlockKey, cipherText });
+            }
+          }
+        });
+
+        saveDatabase(db);
+        renderCapsules();
+
+        if (!document.getElementById("view-unlock").classList.contains("hidden")) {
+          document.getElementById("manualResult").innerHTML =
+            `<p style="color:var(--success); font-size:0.84rem; font-weight:600;">${t("txtImportedOk")}</p>`;
+        }
+      };
+      reader.readAsText(file, "utf-8");
+      event.target.value = "";
+    }
+
+    function renderCapsules() {
+      const db = getDatabase();
+      const container = document.getElementById("capsulesContainer");
+      document.getElementById("capsuleCount").textContent = db.length;
+
+      if (!db.length) {
+        container.innerHTML = `<p style="color:var(--muted); font-size:0.88rem;">${t("emptyCapsules")}</p>`;
+        return;
+      }
+
+      container.innerHTML = db.map(item => {
+        const isUnlocked = Date.now() >= item.unlockAt;
+        return `
+          <div class="capsule-item" id="item-${item.id}">
+            <div class="capsule-head">
+              <h3>${escapeHtml(item.title)}</h3>
+              <span class="badge ${isUnlocked ? "badge-open" : "badge-locked"}">
+                ${isUnlocked ? t("statusOpen") : t("statusLocked")}
+              </span>
+            </div>
+            <div class="meta">
+              ${new Date(item.unlockAt).toLocaleString(currentLang)}
+            </div>
+            <div class="countdown" id="cd-${item.id}"></div>
+            <div id="body-${item.id}">
+              ${isUnlocked
+                ? `<button class="btn btn-sm" onclick="openCapsuleInList('${item.id}')">${t("openBtn")}</button>`
+                : `<small style="color:var(--muted);">${t("keyReadyHint")}</small>`
+              }
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      if (tickerInterval) clearInterval(tickerInterval);
+      const updateTickers = () => {
+        const now = Date.now();
+        db.forEach(item => {
+          const el = document.getElementById("cd-" + item.id);
+          if (!el) return;
+          const diff = Math.floor((item.unlockAt - now) / 1000);
+          if (diff <= 0) {
+            if (el.dataset.done !== "1") {
+              el.dataset.done = "1";
+              el.textContent = t("timeReadyText");
+              const bodyDiv = document.getElementById("body-" + item.id);
+              if (bodyDiv && !bodyDiv.querySelector(".decrypted-msg")) {
+                bodyDiv.innerHTML = `<button class="btn btn-sm" onclick="openCapsuleInList('${item.id}')">${t("openBtn")}</button>`;
+              }
+            }
+          } else {
+            const d = Math.floor(diff / 86400);
+            const h = Math.floor((diff % 86400) / 3600);
+            const m = Math.floor((diff % 3600) / 60);
+            const s = diff % 60;
+            el.textContent = `${t("remPrefix")} ${d}d ${h}h ${m}m ${s}s ${t("remSuffix")}`.trim();
+          }
+        });
+      };
+      updateTickers();
+      tickerInterval = setInterval(updateTickers, 1000);
+    }
+
+    async function openCapsuleInList(id) {
+      const db = getDatabase();
+      const item = db.find(x => x.id === id);
+      if (!item || Date.now() < item.unlockAt) return;
+
+      try {
+        const plain = await decryptMessage(item.cipherText, item.unlockKey);
+        document.getElementById("body-" + id).innerHTML = `
+          <div class="decrypted-msg">${escapeHtml(plain)}</div>
+        `;
+      } catch {
+        alert(t("badKey"));
+      }
+    }
+
+    async function manualUnlockByKeyOnly() {
+      const keyInput = document.getElementById("manualKeyInput").value.trim().toLowerCase();
+      const out = document.getElementById("manualResult");
+
+      if (!keyInput) {
+        out.innerHTML = `<p style="color:#fca5a5;">${t("badKey")}</p>`;
+        return;
+      }
+
+      const db = getDatabase();
+      const item = db.find(x => (x.unlockKey || "").toLowerCase() === keyInput);
+
+      if (!item) {
+        out.innerHTML = `<p style="color:#fca5a5;">${t("keyNotFound")}</p>`;
+        return;
+      }
+
+      if (Date.now() < item.unlockAt) {
+        out.innerHTML = `<p style="color:#fca5a5;">${t("stillLocked")} ${new Date(item.unlockAt).toLocaleString(currentLang)}</p>`;
+        return;
+      }
+
+      try {
+        const plain = await decryptMessage(item.cipherText, item.unlockKey);
+        out.innerHTML = `
+          <div class="decrypted-msg">
+            <strong>${escapeHtml(item.title)}</strong><br><br>
+            ${escapeHtml(plain)}
+          </div>
+        `;
+      } catch {
+        out.innerHTML = `<p style="color:#fca5a5;">${t("badKey")}</p>`;
+      }
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[m]);
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      setQuickTime(5, "minutes");
+      setLanguage(detectBrowserLanguage());
+    });
+  </script>
+</body>
+</html>
