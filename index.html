@@ -1405,7 +1405,7 @@
       border-radius: 18px;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       padding: 6px;
       gap: 6px;
       z-index: 50;
@@ -1466,6 +1466,260 @@
     }
 
     .hidden { display: none; }
+
+    .dashboard {
+      max-width: 720px;
+    }
+
+    .dashboard-head,
+    .dashboard-tools,
+    .metric-head,
+    .chart-head,
+    .activity-row,
+    .status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .dashboard-head {
+      align-items: flex-start;
+      margin-bottom: 14px;
+    }
+
+    .dashboard-kicker {
+      color: var(--primary);
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 3px;
+    }
+
+    .dashboard-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+
+    .dashboard-tools {
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .period-select {
+      background: #0b0f19;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.78rem;
+      color-scheme: dark;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .metric-card,
+    .analytics-card {
+      background: rgba(11, 15, 25, 0.82);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px;
+    }
+
+    .metric-head {
+      color: var(--muted);
+      font-size: 0.75rem;
+      margin-bottom: 7px;
+    }
+
+    .metric-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      background: rgba(245, 158, 11, 0.12);
+      color: var(--primary);
+      border: 1px solid rgba(245, 158, 11, 0.25);
+    }
+
+    .metric-value {
+      font-size: 1.55rem;
+      line-height: 1;
+      font-weight: 850;
+      letter-spacing: -0.03em;
+    }
+
+    .metric-trend {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .analytics-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(180px, 0.55fr);
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .chart-head {
+      font-size: 0.82rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .chart-subtle {
+      color: var(--muted);
+      font-size: 0.7rem;
+      font-weight: 500;
+    }
+
+    .bar-chart {
+      height: 150px;
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      align-items: end;
+      gap: 7px;
+      border-bottom: 1px solid var(--border);
+      padding: 8px 4px 0;
+      background:
+        linear-gradient(to bottom, transparent 24%, rgba(38, 50, 77, 0.32) 25%, transparent 26%),
+        linear-gradient(to bottom, transparent 49%, rgba(38, 50, 77, 0.32) 50%, transparent 51%),
+        linear-gradient(to bottom, transparent 74%, rgba(38, 50, 77, 0.32) 75%, transparent 76%);
+    }
+
+    .bar-column {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .bar {
+      width: 100%;
+      max-width: 34px;
+      min-height: 3px;
+      border-radius: 6px 6px 2px 2px;
+      background: linear-gradient(180deg, #fbbf24, #d97706);
+      box-shadow: 0 5px 14px rgba(245, 158, 11, 0.12);
+    }
+
+    .bar-label {
+      color: var(--muted);
+      font-size: 0.64rem;
+      white-space: nowrap;
+      margin-bottom: -20px;
+    }
+
+    .status-card {
+      display: grid;
+      place-items: center;
+    }
+
+    .status-donut {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      margin: 6px auto 12px;
+      background: conic-gradient(var(--primary) 0 0%, var(--border) 0 100%);
+      position: relative;
+    }
+
+    .status-donut::after {
+      content: "";
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: #0b0f19;
+      border: 1px solid var(--border);
+      position: absolute;
+    }
+
+    .donut-center {
+      z-index: 1;
+      text-align: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+
+    .donut-center span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.62rem;
+      font-weight: 600;
+    }
+
+    .status-row {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .status-name {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+
+    .status-dot.locked { background: var(--danger); }
+
+    .activity-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .activity-row {
+      background: rgba(11, 15, 25, 0.62);
+      border: 1px solid rgba(38, 50, 77, 0.72);
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-size: 0.76rem;
+    }
+
+    .activity-name {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .activity-time {
+      color: var(--muted);
+      font-size: 0.68rem;
+      white-space: nowrap;
+    }
+
+    .empty-dashboard {
+      color: var(--muted);
+      font-size: 0.78rem;
+      text-align: center;
+      padding: 16px 8px;
+    }
+
+    @media (max-width: 560px) {
+      .analytics-grid {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 <body class="home-active">
@@ -1842,6 +2096,97 @@
       <div id="capsulesContainer"></div>
     </section>
 
+    <!-- YEREL ANALİTİK YÖNETİM PANELİ -->
+    <section id="view-dashboard" class="card hidden dashboard">
+      <div class="dashboard-head">
+        <div>
+          <div class="dashboard-kicker">Yerel Analitik</div>
+          <div class="dashboard-title">Yönetim Paneli</div>
+        </div>
+        <button type="button" class="btn btn-sm btn-outline" onclick="resetDashboardAnalytics()">Verileri sıfırla</button>
+      </div>
+
+      <div class="dashboard-tools">
+        <select id="dashboardPeriod" class="period-select" onchange="renderDashboard()" aria-label="Analiz dönemi">
+          <option value="7">Son 7 gün</option>
+          <option value="30">Son 30 gün</option>
+          <option value="90">Son 90 gün</option>
+        </select>
+      </div>
+
+      <div class="metrics-grid">
+        <article class="metric-card">
+          <div class="metric-head">
+            <span>Toplam kapsül</span>
+            <span class="metric-icon" aria-hidden="true">◆</span>
+          </div>
+          <div id="dashTotalCapsules" class="metric-value">0</div>
+          <div id="dashCreatedPeriod" class="metric-trend">Bu dönemde 0 yeni kapsül</div>
+        </article>
+        <article class="metric-card">
+          <div class="metric-head">
+            <span>Kilitli kapsül</span>
+            <span class="metric-icon" aria-hidden="true">⌑</span>
+          </div>
+          <div id="dashLockedCapsules" class="metric-value">0</div>
+          <div id="dashLockRate" class="metric-trend">%0 oranında kilitli</div>
+        </article>
+        <article class="metric-card">
+          <div class="metric-head">
+            <span>Açılan kapsül</span>
+            <span class="metric-icon" aria-hidden="true">↗</span>
+          </div>
+          <div id="dashOpenedCapsules" class="metric-value">0</div>
+          <div id="dashOpenTrend" class="metric-trend">Seçili dönemde 0 işlem</div>
+        </article>
+        <article class="metric-card">
+          <div class="metric-head">
+            <span>Yerel depolama</span>
+            <span class="metric-icon" aria-hidden="true">▦</span>
+          </div>
+          <div id="dashStorageSize" class="metric-value">0 KB</div>
+          <div class="metric-trend">Bu tarayıcıda saklanıyor</div>
+        </article>
+      </div>
+
+      <div class="analytics-grid">
+        <article class="analytics-card">
+          <div class="chart-head">
+            <span>Kapsül oluşturma</span>
+            <span id="dashChartLabel" class="chart-subtle">Son 7 gün</span>
+          </div>
+          <div id="dashBarChart" class="bar-chart" aria-label="Kapsül oluşturma grafiği"></div>
+        </article>
+
+        <article class="analytics-card status-card">
+          <div class="chart-head" style="width:100%;">
+            <span>Kapsül durumu</span>
+          </div>
+          <div id="dashStatusDonut" class="status-donut">
+            <div id="dashDonutCenter" class="donut-center">0<span>toplam</span></div>
+          </div>
+          <div style="width:100%;">
+            <div class="status-row">
+              <span class="status-name"><span class="status-dot"></span>Açılabilir</span>
+              <strong id="dashUnlockedCount">0</strong>
+            </div>
+            <div class="status-row">
+              <span class="status-name"><span class="status-dot locked"></span>Kilitli</span>
+              <strong id="dashLockedCount">0</strong>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <article class="analytics-card">
+        <div class="chart-head">
+          <span>Son işlemler</span>
+          <span id="dashPrivacyLabel" class="chart-subtle">Sadece bu cihaz</span>
+        </div>
+        <div id="dashActivityList" class="activity-list"></div>
+      </article>
+    </section>
+
     <!-- AÇILIR İPUCU POPOVER'LARI -->
     <div
       id="titleInfoPopover"
@@ -1890,10 +2235,20 @@
       </span>
       <span data-i18n="navList">Kapsüllerim</span>
     </button>
+    <button class="nav-btn" data-nav="dashboard" onclick="switchViewByName('dashboard')">
+      <span class="nav-icon-wrap" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 19V11M10 19V5M16 19V8M22 19V2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          <path d="M3 19H23" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+      </span>
+      <span>Panel</span>
+    </button>
   </nav>
 
   <script>
     const DB_STORAGE_KEY = "tonote_txt_db_v1";
+    const ANALYTICS_STORAGE_KEY = "tonote_local_analytics_v1";
     const LANG_STORAGE_KEY = "tonote_lang_v1";
     const SHARE_HOME_URL = "https://tonote.org/";
     const MAX_IMPORT_BYTES = 5 * 1024 * 1024;
@@ -3368,8 +3723,130 @@
       localStorage.setItem(DB_STORAGE_KEY, JSON.stringify(sanitized));
     }
 
+    function getDashboardEvents() {
+      try {
+        const events = JSON.parse(localStorage.getItem(ANALYTICS_STORAGE_KEY));
+        return Array.isArray(events) ? events : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function trackDashboardEvent(type, detail = "") {
+      const events = getDashboardEvents();
+      events.unshift({ type, detail, at: Date.now() });
+      localStorage.setItem(ANALYTICS_STORAGE_KEY, JSON.stringify(events.slice(0, 500)));
+      if (!document.getElementById("view-dashboard").classList.contains("hidden")) {
+        renderDashboard();
+      }
+    }
+
+    function getSavedCapsules() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(DB_STORAGE_KEY));
+        return Array.isArray(saved) ? saved : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function resetDashboardAnalytics() {
+      if (!confirm("Yerel panel verileri sıfırlansın mı? Kapsüllerinize dokunulmaz.")) return;
+      localStorage.removeItem(ANALYTICS_STORAGE_KEY);
+      renderDashboard();
+    }
+
+    function renderDashboard() {
+      const period = Number(document.getElementById("dashboardPeriod")?.value || 7);
+      const periodMs = period * 24 * 60 * 60 * 1000;
+      const cutoff = Date.now() - periodMs;
+      const capsules = getSavedCapsules();
+      const events = getDashboardEvents();
+      const verifiedNow = getVerifiedNowMs();
+
+      let locked = 0;
+      capsules.forEach(item => {
+        if (verifiedNow === null || Number(item.unlockAt) > verifiedNow) locked++;
+      });
+      const unlocked = capsules.length - locked;
+      const createdInPeriod = capsules.filter(item => Number(item.createdAt) >= cutoff).length;
+      const openedInPeriod = events.filter(item => item.type === "unlock" && Number(item.at) >= cutoff).length;
+
+      document.getElementById("dashTotalCapsules").textContent = String(capsules.length);
+      document.getElementById("dashCreatedPeriod").textContent = `Bu dönemde ${createdInPeriod} yeni kapsül`;
+      document.getElementById("dashLockedCapsules").textContent = String(locked);
+      document.getElementById("dashLockRate").textContent = capsules.length
+        ? `%${Math.round((locked / capsules.length) * 100)} oranında kilitli`
+        : "%0 oranında kilitli";
+      document.getElementById("dashOpenedCapsules").textContent = String(openedInPeriod);
+      document.getElementById("dashOpenTrend").textContent = `Seçili dönemde ${openedInPeriod} açma işlemi`;
+
+      const dbSize = new Blob([localStorage.getItem(DB_STORAGE_KEY) || ""]).size;
+      const analyticsSize = new Blob([localStorage.getItem(ANALYTICS_STORAGE_KEY) || ""]).size;
+      const sizeKb = (dbSize + analyticsSize) / 1024;
+      document.getElementById("dashStorageSize").textContent = sizeKb < 1024
+        ? `${Math.max(0, sizeKb).toFixed(1)} KB`
+        : `${(sizeKb / 1024).toFixed(1)} MB`;
+
+      const unlockedPercent = capsules.length ? (unlocked / capsules.length) * 100 : 0;
+      const lockedPercent = capsules.length ? (locked / capsules.length) * 100 : 0;
+      document.getElementById("dashStatusDonut").style.background =
+        `conic-gradient(var(--primary) 0 ${unlockedPercent}%, var(--danger) ${unlockedPercent}% ${unlockedPercent + lockedPercent}%, var(--border) ${unlockedPercent + lockedPercent}% 100%)`;
+      document.getElementById("dashDonutCenter").innerHTML = `${capsules.length}<span>toplam</span>`;
+      document.getElementById("dashUnlockedCount").textContent = String(unlocked);
+      document.getElementById("dashLockedCount").textContent = String(locked);
+      document.getElementById("dashChartLabel").textContent = `Son ${period} gün`;
+
+      const chartDays = period <= 7 ? 7 : period <= 30 ? 10 : 12;
+      const chartStart = Date.now() - chartDays * 24 * 60 * 60 * 1000;
+      const bucketMs = (Date.now() - chartStart) / chartDays;
+      const counts = Array(chartDays).fill(0);
+      capsules.forEach(item => {
+        const createdAt = Number(item.createdAt);
+        if (createdAt >= chartStart) {
+          const index = Math.min(chartDays - 1, Math.floor((createdAt - chartStart) / bucketMs));
+          counts[index]++;
+        }
+      });
+      const maxCount = Math.max(1, ...counts);
+      const chart = document.getElementById("dashBarChart");
+      chart.style.gridTemplateColumns = `repeat(${chartDays}, minmax(0, 1fr))`;
+      chart.innerHTML = counts.map((count, index) => {
+        const date = new Date(chartStart + bucketMs * (index + 0.5));
+        const label = date.toLocaleDateString(currentLang === "tr" ? "tr-TR" : "en-US", { day: "numeric", month: "short" });
+        const height = count ? Math.max(8, Math.round((count / maxCount) * 118)) : 3;
+        return `<div class="bar-column" title="${count} kapsül">
+          <div class="bar" style="height:${height}px"></div>
+          <span class="bar-label">${escapeHtml(label)}</span>
+        </div>`;
+      }).join("");
+
+      const labels = {
+        create: "Kapsül oluşturuldu",
+        unlock: "Kapsül açıldı",
+        delete: "Kapsül silindi",
+        import: "Yedek yüklendi",
+        export: "Yedek indirildi",
+        page: "Panel görüntülendi"
+      };
+      const recentEvents = events.filter(item => Number(item.at) >= cutoff).slice(0, 6);
+      const activity = document.getElementById("dashActivityList");
+      activity.innerHTML = recentEvents.length
+        ? recentEvents.map(item => {
+            const date = new Date(Number(item.at));
+            const time = date.toLocaleString(currentLang === "tr" ? "tr-TR" : "en-US", {
+              day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit"
+            });
+            return `<div class="activity-row">
+              <span class="activity-name">${labels[item.type] || escapeHtml(item.type)}</span>
+              <span class="activity-time">${escapeHtml(time)}</span>
+            </div>`;
+          }).join("")
+        : `<div class="empty-dashboard">Seçili dönemde işlem bulunmuyor.</div>`;
+    }
+
     function switchViewByName(viewName) {
-      if (location.hash !== "#" + viewName && viewName === "home") {
+      if (location.hash !== "#" + viewName) {
         history.replaceState(null, "", "#" + viewName);
       }
       const targetBtn = document.querySelector(`.nav-btn[data-nav="${viewName}"]`);
@@ -3387,7 +3864,7 @@
         btn.classList.add("active");
       }
 
-      ["home", "create", "list"].forEach(v => {
+      ["home", "create", "list", "dashboard"].forEach(v => {
         const el = document.getElementById("view-" + v);
         if (el) el.classList.toggle("hidden", v !== viewName);
       });
@@ -3399,6 +3876,9 @@
         bindCapsuleDelegation();
         renderCapsules();
         syncTrustedTime(false);
+      } else if (viewName === "dashboard") {
+        renderDashboard();
+        trackDashboardEvent("page");
       } else if (tickerInterval) {
         clearInterval(tickerInterval);
         tickerInterval = null;
@@ -3701,6 +4181,7 @@
       const db = getDatabase();
       db.unshift(record);
       saveDatabase(db);
+      trackDashboardEvent("create", record.title);
 
       document.body.classList.remove("composer-focused");
       document.getElementById("generatedKeyInput").value = unlockKeyHex;
@@ -3760,6 +4241,7 @@
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
+      trackDashboardEvent("export");
       return true;
     }
 
@@ -3845,6 +4327,7 @@
 
         saveDatabase(db);
         renderCapsules();
+        trackDashboardEvent("import");
         let summaryMsg = formatTemplate(t("txtImportSummary"), { added, updated });
         if (dateChangedCount > 0) {
           summaryMsg += ` ${formatTemplate(t("txtImportDateNote"), { count: dateChangedCount })}`;
@@ -3893,6 +4376,7 @@
       delete cardNoticeMap[id];
       const db = getDatabase().filter(item => item.id !== id);
       saveDatabase(db);
+      trackDashboardEvent("delete");
       renderCapsules();
       showListBanner(t("capsuleDeletedMsg"), false, false, true);
     }
@@ -4165,6 +4649,7 @@
         delete inlinePromptOpenMap[id];
         delete cardNoticeMap[id];
         decryptedCacheMap[id] = plain;
+        trackDashboardEvent("unlock", item.title);
         renderCapsules();
       } catch {
         if (errEl) {
@@ -4293,8 +4778,9 @@
     });
 
     window.addEventListener("hashchange", () => {
-      if (location.hash === "#home") {
-        switchViewByName("home");
+      const viewName = location.hash.replace("#", "");
+      if (["home", "create", "list", "dashboard"].includes(viewName)) {
+        switchViewByName(viewName);
       }
     });
 
@@ -4304,6 +4790,11 @@
       bindComposerFocusMode();
       bindCapsuleDelegation();
       syncBottomNavVisibility();
+
+      const initialView = location.hash.replace("#", "");
+      if (["create", "list", "dashboard"].includes(initialView)) {
+        switchViewByName(initialView);
+      }
 
       await syncTrustedTime(false);
       updateSelectedDateSummary();
