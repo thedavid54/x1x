@@ -3,7 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob:; connect-src 'self' https://timeapi.io https://gateway.timeapi.world https://api.drand.sh; img-src 'self' data: blob:;" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob:; connect-src 'self' https://timeapi.io https://gateway.timeapi.world https://api.drand.sh https://worldtimeapi.org; img-src 'self' data: blob:;" />
+  <meta name="theme-color" content="#0b0f19" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
+  <link rel="apple-touch-icon" href="icon.svg" />
   <title data-i18n="appTitle">ToNote — Zamana Mühürlenen Şifreli Notlar.</title>
   <meta id="metaDescription" name="description" content="Seçtiğin tarihe kadar kilitli kalan, sunucuya gönderilmeden cihazında AES-256 ile şifrelenen ücretsiz kişisel zaman kapsülleri oluştur." />
   <meta id="ogTitle" property="og:title" content="ToNote — Zamana Mühürlenen Şifreli Notlar." />
@@ -31,6 +36,28 @@
       padding: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", Helvetica, Arial, sans-serif;
       -webkit-tap-highlight-color: transparent;
+    }
+
+    :focus-visible {
+      outline: 3px solid rgba(251, 191, 36, 0.95);
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: fixed;
+      left: 12px;
+      top: -60px;
+      z-index: 200;
+      background: #fde68a;
+      color: #0b0f19;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-weight: 800;
+      transition: top 0.15s ease;
+    }
+
+    .skip-link:focus {
+      top: 12px;
     }
 
     body {
@@ -109,6 +136,17 @@
       flex-direction: column;
       align-items: flex-end;
       gap: 4px;
+    }
+
+    .install-app-btn {
+      background: rgba(245, 158, 11, 0.12);
+      color: #fde68a;
+      border: 1px solid rgba(245, 158, 11, 0.38);
+      border-radius: 9px;
+      padding: 5px 8px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
     }
 
     .tz-pill {
@@ -1465,11 +1503,77 @@
       opacity: 0.92;
     }
 
+    .onboarding-card,
+    .import-preview {
+      background: linear-gradient(145deg, rgba(245, 158, 11, 0.08), rgba(19, 26, 42, 0.96));
+      border: 1px solid rgba(245, 158, 11, 0.34);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .onboarding-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #fde68a;
+      margin-bottom: 8px;
+    }
+
+    .onboarding-steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      list-style: none;
+    }
+
+    .onboarding-steps li {
+      min-width: 0;
+      color: var(--muted);
+      font-size: 0.72rem;
+      line-height: 1.35;
+    }
+
+    .onboarding-steps strong {
+      display: grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #0b0f19;
+      margin-bottom: 5px;
+    }
+
+    .import-preview-title {
+      font-size: 0.86rem;
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+
+    .import-preview-meta {
+      color: var(--muted);
+      font-size: 0.78rem;
+      margin-bottom: 10px;
+    }
+
+    .import-preview-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 520px) {
+      .onboarding-steps {
+        grid-template-columns: 1fr;
+      }
+    }
+
     .hidden { display: none; }
   </style>
 </head>
 <body class="home-active">
-  <div class="container">
+  <a class="skip-link" href="#mainContent">İçeriğe geç</a>
+  <div class="container" id="mainContent" tabindex="-1">
     <header>
       <div class="brand" onclick="switchViewByName('home')" title="Ana Sayfa">
         <div class="brand-logo" aria-hidden="true">
@@ -1493,6 +1597,7 @@
         </div>
       </div>
       <div class="header-controls">
+        <button id="installAppBtn" type="button" class="install-app-btn hidden" aria-label="Uygulamayı yükle">⬇ Uygulamayı yükle</button>
         <select id="langSelect" class="lang-select" onchange="setLanguage(this.value)" aria-label="Language">
           <option value="tr">🇹🇷 Türkçe</option>
           <option value="en">🇬🇧 English</option>
@@ -1644,6 +1749,15 @@
         <div class="card-title">
           <span data-i18n="createTitle">⏳ Yeni ToNote Kapsülü Oluştur</span>
         </div>
+
+        <aside class="onboarding-card" aria-label="Kapsül oluşturma adımları">
+          <div class="onboarding-title" data-i18n="onboardingTitle">3 adımda güvenli kapsül oluştur</div>
+          <ol class="onboarding-steps">
+            <li><strong>1</strong><span data-i18n="onboardingStep1">Notunu ve açılış tarihini belirle.</span></li>
+            <li><strong>2</strong><span data-i18n="onboardingStep2">64 karakterlik anahtarı ayrı bir yerde sakla.</span></li>
+            <li><strong>3</strong><span data-i18n="onboardingStep3">kapsul.txt yedeğini güvenli bir yerde tut.</span></li>
+          </ol>
+        </aside>
 
         <div id="createFormNotice" class="form-notice hidden" role="alert"></div>
 
@@ -1827,6 +1941,15 @@
         <button type="button" class="btn-3d btn-3d-slate" onclick="triggerTxtImport()" data-i18n="btnImport">📂 Kapsülleri Yükle</button>
       </div>
 
+      <div id="importPreview" class="import-preview hidden" role="region" aria-live="polite">
+        <div id="importPreviewTitle" class="import-preview-title"></div>
+        <div id="importPreviewMeta" class="import-preview-meta"></div>
+        <div class="import-preview-actions">
+          <button type="button" class="btn btn-sm" onclick="confirmTxtImport()" data-i18n="btnConfirmImport">Yüklemeyi onayla</button>
+          <button type="button" class="btn btn-sm btn-outline" onclick="cancelTxtImport()" data-i18n="btnCancelImport">İptal</button>
+        </div>
+      </div>
+
       <div class="list-controls">
         <div class="filter-tabs" role="tablist">
           <button type="button" class="chip active" data-filter="all" onclick="setCapsuleFilter('all', this)" data-i18n="filterAll">Tümü</button>
@@ -1895,7 +2018,10 @@
   <script>
     const DB_STORAGE_KEY = "tonote_txt_db_v1";
     const LANG_STORAGE_KEY = "tonote_lang_v1";
+    const TRUSTED_TIME_CACHE_KEY = "tonote_trusted_time_v1";
     const SHARE_HOME_URL = "https://tonote.org/";
+    let pendingTxtImport = null;
+    let deferredInstallPrompt = null;
     const MAX_IMPORT_BYTES = 5 * 1024 * 1024;
     const MAX_CAPSULES_COUNT = 500;
     const MAX_FUTURE_YEARS = 100;
@@ -2099,6 +2225,13 @@
           }
         ),
         () => fetchWithTimeout(
+          "https://worldtimeapi.org/api/timezone/Etc/UTC",
+          async (r) => {
+            const j = await r.json();
+            return j && typeof j.unixtime === "number" ? j.unixtime * 1000 : NaN;
+          }
+        ),
+        () => fetchWithTimeout(
           `https://api.drand.sh/${DRAND_DEFAULT_CHAIN_HASH}/public/latest`,
           async (r) => {
             const j = await r.json();
@@ -2124,6 +2257,30 @@
       return null;
     }
 
+    function readTrustedTimeCache() {
+      try {
+        const cached = JSON.parse(localStorage.getItem(TRUSTED_TIME_CACHE_KEY));
+        if (!cached || !Number.isFinite(cached.epochMs) || !Number.isFinite(cached.savedAt)) return null;
+        const ageMs = Date.now() - cached.savedAt;
+        if (ageMs < 0 || ageMs > 24 * 60 * 60 * 1000) return null;
+        return cached;
+      } catch {
+        return null;
+      }
+    }
+
+    function writeTrustedTimeCache(epochMs) {
+      try {
+        localStorage.setItem(TRUSTED_TIME_CACHE_KEY, JSON.stringify({
+          epochMs,
+          savedAt: Date.now(),
+          perfMs: performance.now()
+        }));
+      } catch {
+        // Güvenli zaman yine çalışan sağlayıcıdan alınabilir.
+      }
+    }
+
     async function syncTrustedTime(showFeedback = false) {
       if (timeSyncInFlight) return timeSyncInFlight;
 
@@ -2136,6 +2293,24 @@
           const rttHalf = Math.max(0, (afterPerf - beforePerf) / 2);
           trustedBaseEpochMs = serverMs + rttHalf;
           trustedBasePerfMs = afterPerf;
+          writeTrustedTimeCache(trustedBaseEpochMs);
+          lastTimeSyncError = false;
+          if (showFeedback) {
+            showListBanner(t("timeSyncOk"), false, false, true);
+          } else {
+            hideListBanner();
+          }
+          if (!document.getElementById("view-list").classList.contains("hidden")) {
+            renderCapsules();
+          }
+          return getVerifiedNowMs();
+        }
+
+        const cached = readTrustedTimeCache();
+        if (cached) {
+          const elapsedMs = Math.max(0, Date.now() - cached.savedAt);
+          trustedBaseEpochMs = cached.epochMs + elapsedMs;
+          trustedBasePerfMs = performance.now();
           lastTimeSyncError = false;
           if (showFeedback) {
             showListBanner(t("timeSyncOk"), false, false, true);
@@ -2179,6 +2354,14 @@
         heroTitleAccent: "Kapsülle Mühürle",
         heroSubtitle: "Seçtiğin tarihe kadar kilitli kalan, sunucuya gönderilmeden cihazında şifrelenen kişisel zaman kapsülleri oluştur.",
         btnGoApp: "🚀 Uygulamaya Git",
+        onboardingTitle: "3 adımda güvenli kapsül oluştur",
+        onboardingStep1: "Notunu ve açılış tarihini belirle.",
+        onboardingStep2: "64 karakterlik anahtarı ayrı bir yerde sakla.",
+        onboardingStep3: "kapsul.txt yedeğini güvenli bir yerde tut.",
+        btnConfirmImport: "Yüklemeyi onayla",
+        btnCancelImport: "İptal",
+        importPreviewTitle: "Yedek dosyası önizleme",
+        importPreviewMeta: "{valid} geçerli, {invalid} geçersiz kapsül kaydı bulundu.",
         btnSyncTime: "🔄 Zamanı Güncelle",
         btnExport: "💾 Kapsülleri İndir",
         btnImport: "📂 Kapsülleri Yükle",
@@ -2325,6 +2508,14 @@
         heroTitleAccent: "Into Time",
         heroSubtitle: "Create personal time capsules encrypted locally on your device without servers until the exact moment you choose.",
         btnGoApp: "🚀 Go to App",
+        onboardingTitle: "Create a capsule safely in 3 steps",
+        onboardingStep1: "Choose your note and unlock date.",
+        onboardingStep2: "Store the 64-character key in a separate place.",
+        onboardingStep3: "Keep the kapsul.txt backup in a secure place.",
+        btnConfirmImport: "Confirm import",
+        btnCancelImport: "Cancel",
+        importPreviewTitle: "Backup file preview",
+        importPreviewMeta: "{valid} valid and {invalid} invalid capsule records found.",
         btnSyncTime: "🔄 Update Time",
         btnExport: "💾 Download Capsules",
         btnImport: "📂 Load Capsules",
@@ -3786,11 +3977,8 @@
           return;
         }
 
-        const db = getDatabase();
-        let added = 0;
-        let updated = 0;
-        let dateChangedCount = 0;
-
+        const records = [];
+        let invalid = 0;
         blocks.forEach(block => {
           const getField = (name) => {
             const match = block.match(new RegExp(`^${name}:\\s*(.+)$`, "m"));
@@ -3809,39 +3997,65 @@
           const validBase64 = isValidCipherBase64(cipherText);
 
           if (id && !isNaN(unlockAt) && validBase64) {
-            const existingIndex = db.findIndex(x => x.id === id);
-            if (existingIndex === -1) {
-              if (db.length < MAX_CAPSULES_COUNT) {
-                db.push({
-                  id,
-                  title: title || "Capsule",
-                  createdAt,
-                  unlockAt,
-                  unlockKey: "",
-                  cipherText
-                });
-                added++;
-              }
-            } else {
-              const prevUnlock = db[existingIndex].unlockAt;
-              const cipherChanged = db[existingIndex].cipherText !== cipherText;
-              db[existingIndex].cipherText = cipherText;
-              db[existingIndex].unlockAt = unlockAt;
-              db[existingIndex].unlockKey = "";
-              if (title) db[existingIndex].title = title;
-              if (cipherChanged) {
-                delete decryptedCacheMap[id];
-              }
-              if (prevUnlock !== unlockAt) dateChangedCount++;
-              updated++;
-            }
+            records.push({ id, title: title || "Capsule", createdAt, unlockAt, unlockKey: "", cipherText });
+          } else {
+            invalid++;
           }
         });
 
-        if (!added && !updated) {
+        if (!records.length) {
           showListBanner(t("txtImportInvalid"), true, false, false);
           return;
         }
+
+        pendingTxtImport = records;
+        document.getElementById("importPreviewTitle").textContent = t("importPreviewTitle");
+        document.getElementById("importPreviewMeta").textContent =
+          formatTemplate(t("importPreviewMeta"), { valid: records.length, invalid });
+        document.getElementById("importPreview").classList.remove("hidden");
+        document.getElementById("importPreview").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      };
+      reader.readAsText(file, "utf-8");
+    }
+
+    function cancelTxtImport() {
+      pendingTxtImport = null;
+      document.getElementById("importPreview").classList.add("hidden");
+    }
+
+    function confirmTxtImport() {
+      if (!pendingTxtImport) return;
+      const db = getDatabase();
+      let added = 0;
+      let updated = 0;
+      let dateChangedCount = 0;
+
+      pendingTxtImport.forEach(record => {
+        const existingIndex = db.findIndex(x => x.id === record.id);
+        if (existingIndex === -1) {
+          if (db.length < MAX_CAPSULES_COUNT) {
+            db.push(record);
+            added++;
+          }
+        } else {
+          const prevUnlock = db[existingIndex].unlockAt;
+          const cipherChanged = db[existingIndex].cipherText !== record.cipherText;
+          db[existingIndex].cipherText = record.cipherText;
+          db[existingIndex].unlockAt = record.unlockAt;
+          db[existingIndex].unlockKey = "";
+          if (record.title) db[existingIndex].title = record.title;
+          if (cipherChanged) delete decryptedCacheMap[record.id];
+          if (prevUnlock !== record.unlockAt) dateChangedCount++;
+          updated++;
+        }
+      });
+
+      pendingTxtImport = null;
+      document.getElementById("importPreview").classList.add("hidden");
+      if (!added && !updated) {
+        showListBanner(t("txtImportInvalid"), true, false, false);
+        return;
+      }
 
         saveDatabase(db);
         renderCapsules();
@@ -3850,8 +4064,6 @@
           summaryMsg += ` ${formatTemplate(t("txtImportDateNote"), { count: dateChangedCount })}`;
         }
         showListBanner(summaryMsg, false, false, true);
-      };
-      reader.readAsText(file, "utf-8");
     }
 
     function handleSearchInput() {
@@ -4292,6 +4504,24 @@
       }
     });
 
+    window.addEventListener("beforeinstallprompt", event => {
+      event.preventDefault();
+      deferredInstallPrompt = event;
+      document.getElementById("installAppBtn")?.classList.remove("hidden");
+    });
+
+    document.getElementById("installAppBtn")?.addEventListener("click", async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      document.getElementById("installAppBtn").classList.add("hidden");
+    });
+
+    window.addEventListener("appinstalled", () => {
+      document.getElementById("installAppBtn")?.classList.add("hidden");
+    });
+
     window.addEventListener("hashchange", () => {
       if (location.hash === "#home") {
         switchViewByName("home");
@@ -4304,6 +4534,10 @@
       bindComposerFocusMode();
       bindCapsuleDelegation();
       syncBottomNavVisibility();
+
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      }
 
       await syncTrustedTime(false);
       updateSelectedDateSummary();
