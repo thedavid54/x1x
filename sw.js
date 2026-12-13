@@ -1,11 +1,12 @@
-const CACHE_NAME = "tonote-v2";
+const CACHE_NAME = "tonote-v3";
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./manifest.json",
   "./icon.svg",
   "./tonote-hero.jpg",
-  "./tonote-seal-card.jpg"
+  "./tonote-seal-card.jpg",
+  "./tonote-preview.gif"
 ];
 
 self.addEventListener("install", event => {
