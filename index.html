@@ -363,6 +363,12 @@
       color: var(--primary);
     }
 
+    .contact-tg-row a {
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
     .donation-card {
       background: linear-gradient(145deg, rgba(245, 158, 11, 0.08), rgba(11, 15, 25, 0.95));
       border: 1px solid rgba(245, 158, 11, 0.32);
@@ -1704,8 +1710,9 @@
               <p data-i18n="contactNoPanelText">
                 Projemizin hiçbir yönetim paneli ve kayıt veri tutan fonksiyonu yoktur ve bu sebeple harici iletişim bilgilerimizi yazıyoruz. Güvenlikte öyle üst düzeydeyiz ki sıfır veri kanıtı: hiçbir veri toplamıyoruz — veritabanımıza bakan boş bir oda ve cırcır böcekleri görür!
               </p>
-              <div class="contact-tg-row" data-i18n="contactTelegramLabel">
-                Telegram adres: @Buz_ice
+              <div class="contact-tg-row">
+                <span data-i18n="contactTelegramLabel">Telegram adres:</span>
+                <a href="https://t.me/Buz_ice" target="_blank" rel="noopener noreferrer">t.me/Buz_ice</a>
               </div>
             </div>
 
@@ -2472,7 +2479,7 @@
         faq5A: "C: Tarihler cihazının zaman dilimine göre gösterilir; kilit kontrolü dış zaman kaynağıyla yapılır, bu nedenle cihaz saatini ileri-geri almak süreyi bozmaz.",
         contactBtnTitle: "📬 İletişim",
         contactNoPanelText: "Projemizin hiçbir yönetim paneli ve kayıt veri tutan fonksiyonu yoktur ve bu sebeple harici iletişim bilgilerimizi yazıyoruz. Güvenlikte öyle üst düzeydeyiz ki sıfır veri kanıtı: hiçbir veri toplamıyoruz — sunucularımızda tuttuğumuz tek şey saf kriptografi ve iyi dilekler!",
-        contactTelegramLabel: "Telegram adres: @Buz_ice",
+        contactTelegramLabel: "Telegram adres:",
         donationTitle: "💛 Geleceğe Bırakılan Notlar Hiç Solmasın",
         donationIntro: "ToNote'u ücretsiz, cüzdansız ve reklamsız yaşatmak için kimseye zorunluluk yüklemiyoruz; ama bu fikri sevenlerin küçük bir katkısı, yarın açılacak nice kapsülün ışığını açık tutar. Bugün ektiğin iyilik tohumu, gelecekte kendi notunu okurken gülümsemeni sağlar.",
         donationPerk1: "Ücretsiz ve cüzdansız kullanımın herkes için açık kalmasına destek olursun.",
@@ -2630,7 +2637,7 @@
         faq5A: "A: Dates are shown in your device's time zone while lock status uses external verified time, preventing clock manipulation.",
         contactBtnTitle: "📬 Contact",
         contactNoPanelText: "Our project has no admin panel or data-logging function, which is why we share external contact details here. Our security is so top-tier it's zero-knowledge data proof: we collect zero data — even our database is just an empty room echoing crickets!",
-        contactTelegramLabel: "Telegram address: @Buz_ice",
+        contactTelegramLabel: "Telegram address:",
         donationTitle: "💛 Keep Future Notes Shining Free",
         donationIntro: "Donating is never required, yet a small gesture from someone who values time keeps ToNote wallet-free, ad-free, and open for everyone. Plant a good seed today so your future capsules stay just as reliable tomorrow.",
         donationPerk1: "Helps keep free, no-wallet time capsules alive for everyone.",
@@ -2788,7 +2795,7 @@
         faq5A: "A: Anzeige erfolgt in der Gerätezeitzone, die Sperre nutzt geprüfte externe Zeit gegen Manipulation.",
         contactBtnTitle: "📬 Kontakt",
         contactNoPanelText: "Unser Projekt hat kein Admin-Panel und keine Funktion zum Speichern von Nutzerdaten — deshalb nennen wir hier externe Kontaktwege. Bei der Sicherheit gilt der Null-Daten-Beweis: Wir sammeln null Daten, nicht einmal eine Datenbank existiert!",
-        contactTelegramLabel: "Telegram-Adresse: @Buz_ice",
+        contactTelegramLabel: "Telegram-Adresse:",
         donationTitle: "💛 Zukunftskapseln kostenlos & frei halten",
         donationIntro: "Eine Spende ist freiwillig, doch wer Zeit schätzt, hilft mit einem kleinen Beitrag dabei, ToNote dauerhaft kostenlos und ohne Wallet anzubieten — eine gute Geste für deine Notizen von morgen.",
         donationPerk1: "Hält kostenlose Zeitkapseln ohne Wallet für alle offen.",
@@ -2946,7 +2953,7 @@
         faq5A: "ج: تُعرض الأوقات حسب المنطقة الزمنية لجهازك بينما يعتمد الفتح على وقت خارجي موثق.",
         contactBtnTitle: "📬 تواصل معنا",
         contactNoPanelText: "لا يملك مشروعنا أي لوحة إدارة أو وظيفة لتسجيل البيانات، ولهذا نضع معلومات التواصل الخارجية هنا؛ وأماننا عالٍ لدرجة إثبات انعدام البيانات: لا نجمع أي بيانات إطلاقاً!",
-        contactTelegramLabel: "معرف تيليجرام: @Buz_ice",
+        contactTelegramLabel: "معرف تيليجرام:",
         donationTitle: "💛 أبقِ كبسولات المستقبل مجانية للجميع",
         donationIntro: "التبرع غير إلزامي، لكن لمسة كرم بسيطة من محبّي قيمة الوقت تساعد في بقاء ToNote مجانياً ودون محفظة؛ ازرع أثراً طيباً اليوم لتفتح رسائلك غداً براحة بال.",
         donationPerk1: "يساعد على بقاء الخدمة مجانية ومتاحة للجميع بلا محفظة.",
@@ -3104,7 +3111,7 @@
         faq5A: "О: Даты показаны в часовом поясе устройства, а блокировка опирается на проверенное внешнее время.",
         contactBtnTitle: "📬 Контакты",
         contactNoPanelText: "У нашего проекта нет админ-панели и функций хранения данных пользователей — поэтому здесь указаны внешние контакты. Безопасность настолько высока, что это доказательство нулевых данных: мы не собираем никаких данных вообще!",
-        contactTelegramLabel: "Telegram-адрес: @Buz_ice",
+        contactTelegramLabel: "Telegram-адрес:",
         donationTitle: "💛 Поддержите бесплатные капсулы будущего",
         donationIntro: "Донат необязателен, но небольшой вклад тех, кто ценит время, помогает сохранять ToNote бесплатным и без кошельков — доброе дело для ваших будущих заметок.",
         donationPerk1: "Помогает оставлять капсулы бесплатными для всех.",
@@ -3262,7 +3269,7 @@
         faq5A: "答：时间按设备时区显示，锁定状态依据外部校验时间，防止调时绕过。",
         contactBtnTitle: "📬 联系我们",
         contactNoPanelText: "本项目没有任何管理后台或存储记录数据的功能，因此在此提供外部联系方式；我们的安全级别堪比“零数据证明”：我们不收集任何数据！",
-        contactTelegramLabel: "Telegram 地址：@Buz_ice",
+        contactTelegramLabel: "Telegram 地址：",
         donationTitle: "💛 让未来胶囊保持免费与纯粹",
         donationIntro: "捐赠完全自愿，但一份小小的支持能让 ToNote 持续免钱包、无广告地陪伴更多人；今天种下一份善意，未来打开胶囊时更安心。",
         donationPerk1: "助力免费、免钱包的时间胶囊持续可用。",
