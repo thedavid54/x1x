@@ -2022,6 +2022,7 @@
     const SHARE_HOME_URL = "https://tonote.org/";
     let pendingTxtImport = null;
     let deferredInstallPrompt = null;
+    let donationToastKey = "";
     const MAX_IMPORT_BYTES = 5 * 1024 * 1024;
     const MAX_CAPSULES_COUNT = 500;
     const MAX_FUTURE_YEARS = 100;
@@ -2480,7 +2481,7 @@
         evmWalletLabel: "BNB-ETH (EVM) blokzinciri cüzdan adresim:",
         solWalletLabel: "Solana cüzdan adresim:",
         btnCopyWallet: "📋 Kopyala",
-        donationCopiedMsg: "adres kopyalandı cömert olan çok kazanır :)",
+        donationCopiedMsg: "Cüzdan adresi kopyalandı — Desteğin için teşekkür ederiz! 💛",
         sealedOk: "✅ Kapsül Mühürlendi",
         mustCopyWarn: "⚠️ 1. ADIM — KAPSÜL ANAHTARINI SAKLA: Bu kapsül anahtarını kopyalayıp güvenli bir yerde sakla. Anahtarsız not açılamaz ve kaybedersen bir daha asla erişemezsin.",
         txtAutoNotice: "⚠️ 2. ADIM — KAPSÜLLERİ YEDEKLE: Kapsülleri içeren kapsul.txt yedeğini güvenli yerde tut. Başka cihazdan açmak veya tarayıcı verisi silinirse erişmek için Kapsülleri Yükle ile geri yüklemelisin.",
@@ -2638,7 +2639,7 @@
         evmWalletLabel: "BNB-ETH (EVM) blockchain wallet address:",
         solWalletLabel: "Solana wallet address:",
         btnCopyWallet: "📋 Copy",
-        donationCopiedMsg: "adres kopyalandı cömert olan çok kazanır :)",
+        donationCopiedMsg: "Wallet address copied — Thank you for your kind support! 💛",
         sealedOk: "✅ Capsule Sealed",
         mustCopyWarn: "⚠️ STEP 1 — SAVE CAPSULE KEY: Copy and store this capsule key safely. Without it, the note cannot be opened and cannot be recovered if lost.",
         txtAutoNotice: "⚠️ STEP 2 — BACK UP CAPSULES: Keep your kapsul.txt backup safe. Use Load Capsules to open on another device or if browser data is cleared.",
@@ -2796,7 +2797,7 @@
         evmWalletLabel: "BNB-ETH (EVM) Blockchain-Wallet-Adresse:",
         solWalletLabel: "Solana-Wallet-Adresse:",
         btnCopyWallet: "📋 Kopieren",
-        donationCopiedMsg: "adres kopyalandı cömert olan çok kazanır :)",
+        donationCopiedMsg: "Wallet-Adresse kopiert — Herzlichen Dank für deine großartige Unterstützung! 💛",
         sealedOk: "✅ Kapsel versiegelt",
         mustCopyWarn: "⚠️ SCHRITT 1 — KAPSELSCHLÜSSEL SICHERN: Diesen Kapselschlüssel kopieren und sicher aufbewahren. Ohne Schlüssel kein Zugriff und bei Verlust keine Wiederherstellung.",
         txtAutoNotice: "⚠️ SCHRITT 2 — KAPSELN SICHERN: Bewahre kapsul.txt sicher auf. Über Kapseln öffnen für andere Geräte oder nach Browser-Löschung laden.",
@@ -2954,7 +2955,7 @@
         evmWalletLabel: "عنوان محفظة BNB-ETH (EVM):",
         solWalletLabel: "عنوان محفظة Solana:",
         btnCopyWallet: "📋 نسخ",
-        donationCopiedMsg: "adres kopyalandı cömert olan çok kazanır :)",
+        donationCopiedMsg: "تم نسخ عنوان المحفظة — شكرًا لك على دعمك الكريم! 💛",
         sealedOk: "✅ تم ختم الكبسولة",
         mustCopyWarn: "⚠️ الخطوة 1 — احفظ مفتاح الكبسولة: انسخ مفتاح الكبسولة واحفظه بأمان؛ لا يمكن الفتح بدونه ولا يمكن استعادته عند الفقدان.",
         txtAutoNotice: "⚠️ الخطوة 2 — احفظ الكبسولات: احتفظ بنسخة kapsul.txt في مكان آمن للفتح من جهاز آخر أو после مسح بيانات المتصفح.",
@@ -3112,7 +3113,7 @@
         evmWalletLabel: "Адрес кошелька BNB-ETH (EVM):",
         solWalletLabel: "Адрес кошелька Solana:",
         btnCopyWallet: "📋 Копировать",
-        donationCopiedMsg: "adres kopyalandı cömert olan çok kazanır :)",
+        donationCopiedMsg: "Адрес кошелька скопирован — спасибо за вашу добрую поддержку! 💛",
         sealedOk: "✅ Капсула запечатана",
         mustCopyWarn: "⚠️ ШАГ 1 — СОХРАНИТЕ КЛЮЧ КАПСУЛЫ: Скопируйте и надёжно сохраните ключ капсулы. Без него не открыть, при потере не восстановить.",
         txtAutoNotice: "⚠️ ШАГ 2 — СОХРАНИТЕ КАПСУЛЫ: Храните kapsul.txt в надёжном месте для открытия на другом устройстве или после очистки браузера.",
@@ -3270,7 +3271,7 @@
         evmWalletLabel: "BNB-ETH (EVM) 区块链钱包地址：",
         solWalletLabel: "Solana 钱包地址：",
         btnCopyWallet: "📋 复制",
-        donationCopiedMsg: "adres kopyalandı cömert olan çok kazanır :)",
+        donationCopiedMsg: "钱包地址已复制 — 感谢你的慷慨支持！💛",
         sealedOk: "✅ 胶囊已封存",
         mustCopyWarn: "⚠️ 第 1 步 — 保存胶囊密钥：请复制并妥善保存此胶囊密钥；无密钥无法打开，丢失后无法恢复。",
         txtAutoNotice: "⚠️ 第 2 步 — 保存胶囊：请妥善保存 kapsul.txt 备份，以便在其他设备打开或清除浏览器数据后恢复。",
@@ -3574,6 +3575,11 @@
       updateMessageCounter();
       updateSelectedDateSummary();
 
+      if (donationToastKey) {
+        const donationStatusEl = document.getElementById("donationCopyStatus");
+        if (donationStatusEl) donationStatusEl.textContent = t(donationToastKey);
+      }
+
       if (latestSealedRecord) {
         document.getElementById("sealedUnlockMeta").textContent =
           `${t("unlockTimeLabel")} ${formatDateTimeInDeviceTz(latestSealedRecord.unlockAt, currentLang)}`;
@@ -3722,9 +3728,11 @@
       if (!statusEl) return;
       if (ok) {
         statusEl.style.color = "var(--success)";
+        donationToastKey = "donationCopiedMsg";
         statusEl.textContent = t("donationCopiedMsg");
       } else {
         statusEl.style.color = "var(--warn)";
+        donationToastKey = "copyManualFallback";
         statusEl.textContent = t("copyManualFallback");
       }
     }
