@@ -1572,7 +1572,7 @@
   </style>
 </head>
 <body class="home-active">
-  <a class="skip-link" href="#mainContent">İçeriğe geç</a>
+  <a class="skip-link" href="#mainContent" data-i18n="skipToContent">İçeriğe geç</a>
   <div class="container" id="mainContent" tabindex="-1">
     <header>
       <div class="brand" onclick="switchViewByName('home')" title="Ana Sayfa">
@@ -1597,7 +1597,7 @@
         </div>
       </div>
       <div class="header-controls">
-        <button id="installAppBtn" type="button" class="install-app-btn hidden" aria-label="Uygulamayı yükle">⬇ Uygulamayı yükle</button>
+        <button id="installAppBtn" type="button" class="install-app-btn hidden" data-i18n="installApp" data-i18n-aria="installAppAria" aria-label="Uygulamayı yükle">⬇ Uygulamayı yükle</button>
         <select id="langSelect" class="lang-select" onchange="setLanguage(this.value)" aria-label="Language">
           <option value="tr">🇹🇷 Türkçe</option>
           <option value="en">🇬🇧 English</option>
@@ -1750,7 +1750,7 @@
           <span data-i18n="createTitle">⏳ Yeni ToNote Kapsülü Oluştur</span>
         </div>
 
-        <aside class="onboarding-card" aria-label="Kapsül oluşturma adımları">
+        <aside class="onboarding-card" data-i18n-aria="onboardingAria" aria-label="Kapsül oluşturma adımları">
           <div class="onboarding-title" data-i18n="onboardingTitle">3 adımda güvenli kapsül oluştur</div>
           <ol class="onboarding-steps">
             <li><strong>1</strong><span data-i18n="onboardingStep1">Notunu ve açılış tarihini belirle.</span></li>
@@ -2354,7 +2354,11 @@
         heroTitleAccent: "Kapsülle Mühürle",
         heroSubtitle: "Seçtiğin tarihe kadar kilitli kalan, sunucuya gönderilmeden cihazında şifrelenen kişisel zaman kapsülleri oluştur.",
         btnGoApp: "🚀 Uygulamaya Git",
+        skipToContent: "İçeriğe geç",
+        installApp: "⬇ Uygulamayı yükle",
+        installAppAria: "ToNote uygulamasını yükle",
         onboardingTitle: "3 adımda güvenli kapsül oluştur",
+        onboardingAria: "Kapsül oluşturma adımları",
         onboardingStep1: "Notunu ve açılış tarihini belirle.",
         onboardingStep2: "64 karakterlik anahtarı ayrı bir yerde sakla.",
         onboardingStep3: "kapsul.txt yedeğini güvenli bir yerde tut.",
@@ -2508,7 +2512,11 @@
         heroTitleAccent: "Into Time",
         heroSubtitle: "Create personal time capsules encrypted locally on your device without servers until the exact moment you choose.",
         btnGoApp: "🚀 Go to App",
+        skipToContent: "Skip to content",
+        installApp: "⬇ Install app",
+        installAppAria: "Install the ToNote app",
         onboardingTitle: "Create a capsule safely in 3 steps",
+        onboardingAria: "Capsule creation steps",
         onboardingStep1: "Choose your note and unlock date.",
         onboardingStep2: "Store the 64-character key in a separate place.",
         onboardingStep3: "Keep the kapsul.txt backup in a secure place.",
@@ -2662,6 +2670,18 @@
         heroTitleAccent: "Versiegeln",
         heroSubtitle: "Erstelle persönliche Zeitkapseln, die lokal auf deinem Gerät ohne Server bis zum gewählten Zeitpunkt verschlüsselt bleiben.",
         btnGoApp: "🚀 Zur App",
+        skipToContent: "Zum Inhalt springen",
+        installApp: "⬇ App installieren",
+        installAppAria: "Die ToNote-App installieren",
+        onboardingTitle: "Erstelle sicher in 3 Schritten eine Kapsel",
+        onboardingAria: "Schritte zur Erstellung einer Kapsel",
+        onboardingStep1: "Wähle deine Notiz und das Freischaltdatum.",
+        onboardingStep2: "Bewahre den 64-Zeichen-Schlüssel getrennt auf.",
+        onboardingStep3: "Bewahre die kapsul.txt-Sicherung an einem sicheren Ort auf.",
+        btnConfirmImport: "Import bestätigen",
+        btnCancelImport: "Abbrechen",
+        importPreviewTitle: "Sicherungsdatei-Vorschau",
+        importPreviewMeta: "{valid} gültige und {invalid} ungültige Kapseldaten gefunden.",
         btnSyncTime: "🔄 Zeit aktualisieren",
         btnExport: "💾 Kapseln laden",
         btnImport: "📂 Kapseln öffnen",
@@ -2808,6 +2828,18 @@
         heroTitleAccent: "في الزمن",
         heroSubtitle: "أنشئ كبسولات زمنية شخصية مشفرة محلياً على جهازك دون خوادم حتى الموعد الذي تختاره.",
         btnGoApp: "🚀 الانتقال للتطبيق",
+        skipToContent: "الانتقال إلى المحتوى",
+        installApp: "⬇ تثبيت التطبيق",
+        installAppAria: "تثبيت تطبيق ToNote",
+        onboardingTitle: "أنشئ كبسولة بأمان في 3 خطوات",
+        onboardingAria: "خطوات إنشاء الكبسولة",
+        onboardingStep1: "اختر ملاحظتك وتاريخ فتحها.",
+        onboardingStep2: "احفظ المفتاح المكوّن من 64 رمزاً في مكان منفصل.",
+        onboardingStep3: "احتفظ بنسخة kapsul.txt في مكان آمن.",
+        btnConfirmImport: "تأكيد التحميل",
+        btnCancelImport: "إلغاء",
+        importPreviewTitle: "معاينة ملف النسخة الاحتياطية",
+        importPreviewMeta: "تم العثور على {valid} سجل كبسولة صالح و{invalid} سجل غير صالح.",
         btnSyncTime: "🔄 تحديث الوقت",
         btnExport: "💾 تنزيل الكبسولات",
         btnImport: "📂 تحميل الكبسولات",
@@ -2954,6 +2986,18 @@
         heroTitleAccent: "во времени",
         heroSubtitle: "Создавайте личные капсулы времени с локальным шифрованием на устройстве без серверов до выбранного момента.",
         btnGoApp: "🚀 В приложение",
+        skipToContent: "Перейти к содержимому",
+        installApp: "⬇ Установить приложение",
+        installAppAria: "Установить приложение ToNote",
+        onboardingTitle: "Создайте капсулу безопасно за 3 шага",
+        onboardingAria: "Шаги создания капсулы",
+        onboardingStep1: "Выберите заметку и дату открытия.",
+        onboardingStep2: "Сохраните 64-символьный ключ отдельно.",
+        onboardingStep3: "Храните резервную копию kapsul.txt в надёжном месте.",
+        btnConfirmImport: "Подтвердить загрузку",
+        btnCancelImport: "Отмена",
+        importPreviewTitle: "Предпросмотр резервной копии",
+        importPreviewMeta: "Найдено корректных записей: {valid}; некорректных: {invalid}.",
         btnSyncTime: "🔄 Обновить время",
         btnExport: "💾 Скачать капсулы",
         btnImport: "📂 Загрузить капсулы",
@@ -3100,6 +3144,18 @@
         heroTitleAccent: "时间胶囊",
         heroSubtitle: "无需服务器，直接在本地设备加密创建个人时间胶囊，锁定至你设定的时刻。",
         btnGoApp: "🚀 进入应用",
+        skipToContent: "跳到主要内容",
+        installApp: "⬇ 安装应用",
+        installAppAria: "安装 ToNote 应用",
+        onboardingTitle: "分 3 步安全创建胶囊",
+        onboardingAria: "创建胶囊的步骤",
+        onboardingStep1: "选择便签和解锁日期。",
+        onboardingStep2: "将 64 位密钥保存在其他安全位置。",
+        onboardingStep3: "将 kapsul.txt 备份保存在安全位置。",
+        btnConfirmImport: "确认加载",
+        btnCancelImport: "取消",
+        importPreviewTitle: "备份文件预览",
+        importPreviewMeta: "找到 {valid} 条有效记录和 {invalid} 条无效胶囊记录。",
         btnSyncTime: "🔄 更新时间",
         btnExport: "💾 下载胶囊",
         btnImport: "📂 加载胶囊",
