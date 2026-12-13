@@ -1,7 +1,8 @@
-const CACHE_NAME = "tonote-v3";
+const CACHE_NAME = "tonote-v5";
 const CORE_ASSETS = [
   "./",
   "./index.html",
+  "./tlock.bundle.js",
   "./manifest.json",
   "./icon.svg",
   "./tonote-hero.jpg",

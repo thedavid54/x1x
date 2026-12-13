@@ -1653,7 +1653,7 @@
           </summary>
           <div class="info-content">
             <p data-i18n="aboutBody">
-              ToNote, notlarını ücretsiz ve AES-256 şifreli biçimde seçtiğin ana kadar zaman kapsülünde saklar. Cüzdan veya sunucu gerektirmez; açılış için 64 karakterlik kapsül anahtarı zorunludur.
+              ToNote, notlarını cihazında şifreler ve AES anahtarını seçilen drand turuna kilitler. Not veya anahtar uygulama sunucusuna gönderilmez.
             </p>
             <div class="faq-list">
               <div class="faq-item">
@@ -1674,11 +1674,11 @@
               </div>
               <div class="faq-item">
                 <div class="faq-q" data-i18n="faq4Q">S: Başka cihazda nasıl açarım?</div>
-                <div class="faq-a" data-i18n="faq4A">C: Sakladığın kapsul.txt dosyasını diğer cihazda Kapsülleri Yükle ile yükle, süre dolduktan sonra ilgili kapsül kartından 64 karakterlik kapsül anahtarını girerek çöz.</div>
+                <div class="faq-a" data-i18n="faq4A">C: Sakladığın kapsul.txt yedeğini başka cihazda yükle. drand hedef turu yayımlandığında kapsülü açabilirsin.</div>
               </div>
               <div class="faq-item">
                 <div class="faq-q" data-i18n="faq5Q">S: Zaman dilimi ve saat değiştirme açısından nelere dikkat etmeliyim?</div>
-                <div class="faq-a" data-i18n="faq5A">C: Tarihler cihazının zaman dilimine göre gösterilir; kilit kontrolü dış zaman kaynağıyla yapılır, bu nedenle cihaz saatini ileri-geri almak süreyi bozmaz.</div>
+                <div class="faq-a" data-i18n="faq5A">C: Kilit, cihaz saatine değil drand'ın hedef beacon turuna bağlıdır. Beacon gecikirse açılma da gecikebilir.</div>
               </div>
             </div>
           </div>
@@ -1692,15 +1692,15 @@
           <div class="info-content">
             <div class="sec-lead" data-i18n="superSecLead">Kimse Göremez — Tek Erişim Senin Elinde</div>
             <p data-i18n="superSecIntro">
-              Notunun ve mesajının bizim veya başka birinin görmesi teknik olarak imkânsızdır. Şifreleme doğrudan cihazında çalışır, şifreli metin sunucuya gönderilmez ve kapsül anahtarı sistemde saklanmaz.
+              Notun ve AES anahtarın uygulama sunucusuna gönderilmez. Kriptografik kilit drand beacon ağına bağlıdır; beacon yayımlandığında kapsül yedeğine erişen herkes açabilir.
             </p>
             <ul class="sec-list">
               <li><strong data-i18n="secAesTitle">AES-256-GCM Teknik Verileri:</strong> <span data-i18n="secAesBody">Web Crypto API (`crypto.subtle`) ile 256-bit (32 bayt) rastgele anahtar ve 96-bit (12 bayt) rastgele IV üretilir; AES-GCM kimlik doğrulamalı şifreleme ile metin şifrelenir. Şifreli veri ile 64 hex karakterlik anahtar birbirinden ayrıdır ve `kapsul.txt` anahtar içermez.</span></li>
-              <li><strong data-i18n="secB1Title">Bizim veya Başkasının Görmesi İmkânsız:</strong> <span data-i18n="secB1Body">Düz metin notun ve 256-bit kapsül anahtarın hiçbir sunucuya iletilmez veya kaydedilmez; elinde hem şifreli kayıt hem de 64 karakterlik anahtar olmayan hiç kimse içeriği okuyamaz.</span></li>
-              <li><strong data-i18n="secStrictKeyTitle">Her Kapsülde Anahtar Zorunlu:</strong> <span data-i18n="secStrictKeyBody">Anahtarsız açma özelliği yoktur; süre dolsa bile 64 karakterlik kapsül anahtarı girilmeden hiçbir kapsül çözülmez.</span></li>
+              <li><strong data-i18n="secB1Title">Uygulama sunucusu not içeriğini almaz:</strong> <span data-i18n="secB1Body">Düz metin ve açık AES anahtarı uygulama sunucusuna gönderilmez. drand hedef turu yayımlandıktan sonra kapsül yedeğine erişen herkes anahtarı çözebilir.</span></li>
+              <li><strong data-i18n="secStrictKeyTitle">Anahtar Kilidi:</strong> <span data-i18n="secStrictKeyBody">AES anahtarı, drand'ın hedef turuna şifrelenir. Tur yayımlandığında anahtar ağın herkese açık imzasıyla çözülebilir.</span></li>
               <li><strong data-i18n="secLossTitle">Kayıp Halinde Geri Dönüş Yoktur:</strong> <span data-i18n="secLossBody">Tek ulaşım kendi elindedir. Kapsül anahtarını kaybedersen şifreli notlara bir daha asla erişemezsin; `kapsul.txt` dosyasını kaybedersen başka cihazda veya tarayıcı verisi silindiğinde kaydı geri getiremezsin.</span></li>
-              <li><strong data-i18n="secTimeSyncTitle">Dış Zaman Doğrulaması:</strong> <span data-i18n="secTimeSyncBody">Kilit durumu dış zaman kaynağı ve monotoni sayacıyla birlikte kontrol edilir; dış zaman doğrulanmadan kilit açılmaz ve cihaz saatini ileri-geri almak süreyi kısaltmaz.</span></li>
-              <li><strong data-i18n="secCryptoBoundTitle">Kriptografik Sınır (İstemci Taraflı Kilit):</strong> <span data-i18n="secCryptoBoundBody">Tarayıcı içi zaman kilidi istemci tarafında çalışır ve kriptografik time-lock puzzle değildir; asıl gizlilik, 64 karakterlik anahtarın yalnızca sende kalmasıyla sağlanır.</span></li>
+              <li><strong data-i18n="secTimeSyncTitle">drand Zaman Kilidi:</strong> <span data-i18n="secTimeSyncBody">AES anahtarı drand Quicknet'in hedef turuna kilitlenir; cihaz saati açma yetkisi vermez. Beacon gecikmesi açılmayı geciktirebilir.</span></li>
+              <li><strong data-i18n="secCryptoBoundTitle">Güvenlik Sınırı:</strong> <span data-i18n="secCryptoBoundBody">Açılma kesin bir duvar saati garantisi değildir; drand gecikmesi erteleyebilir. Hedef tur yayımlandıktan sonra yedeğe erişen herkes açabilir.</span></li>
             </ul>
             <div class="sec-note" data-i18n="secFooterNote">
               Kapsül anahtarını ve kapsul.txt yedeğini güvenli ayrı yerlerde sakla; kaybedersen verilere bir daha asla erişemezsin.
@@ -1772,7 +1772,7 @@
           <div class="onboarding-title" data-i18n="onboardingTitle">3 adımda güvenli kapsül oluştur</div>
           <ol class="onboarding-steps">
             <li><strong>1</strong><span data-i18n="onboardingStep1">Notunu ve açılış tarihini belirle.</span></li>
-            <li><strong>2</strong><span data-i18n="onboardingStep2">64 karakterlik anahtarı ayrı bir yerde sakla.</span></li>
+            <li><strong>2</strong><span data-i18n="onboardingStep2">Şifreli kapsül yedeğini güvenli bir yerde sakla.</span></li>
             <li><strong>3</strong><span data-i18n="onboardingStep3">kapsul.txt yedeğini güvenli bir yerde tut.</span></li>
           </ol>
         </aside>
@@ -1830,21 +1830,9 @@
           <div class="step-pill step-1" id="stepProgressBar"><span></span></div>
         </div>
 
-        <!-- 1. ADIM: KAPSÜL ANAHTARI -->
+        <!-- 1. ADIM: KRIPTOGRAFIK KILIT -->
         <div id="stepPanel1" class="step-panel">
-          <div class="must-copy-warn" data-i18n="mustCopyWarn">⚠️ 1. ADIM — KAPSÜL ANAHTARINI SAKLA: Bu kapsül anahtarını kopyalayıp güvenli bir yerde sakla. Anahtarsız not açılamaz ve kaybedersen bir daha asla erişemezsin.</div>
-          <input type="text" readonly class="key-input-copy ltr-force" id="generatedKeyInput" onclick="this.select()" />
-          <div class="action-row">
-            <button type="button" class="btn btn-outline" onclick="copyKeyOnly()" data-i18n="copyKeyBtn">📋 Kapsül Anahtarını Kopyala</button>
-          </div>
-          <div id="copyStatus" class="copy-status"></div>
-          <div id="step1Reminder" class="step-reminder hidden" data-i18n="step1NotCopiedReminder">⚠️ Anahtarı henüz kopyalamadın veya onaylamadın; güvenli bir yere kaydettiğinden emin ol.</div>
-          <div class="ack-row">
-            <label class="checkbox-row">
-              <input type="checkbox" id="ackKeySavedCheckbox" onchange="handleAckCheckboxChange()" />
-              <span data-i18n="ackKeySavedLabel">Kapsül anahtarını güvenli bir yere kaydettiğimi onaylıyorum.</span>
-            </label>
-          </div>
+          <div class="must-copy-warn" data-i18n="mustCopyWarn">🔐 Anahtar cihazında rastgele oluşturulur ve seçilen drand turuna kriptografik olarak kilitlenir. Anahtar kapsül yedeğinin dışında saklanmaz; yedeğini güvenli bir yerde tut.</div>
           <div class="action-row" style="margin-top:12px;">
             <button type="button" class="btn" onclick="goToSealStep(2)" data-i18n="btnNextStep2">İleri (2. Adım: Kapsülleri Yedekle) →</button>
           </div>
@@ -2003,9 +1991,9 @@
       onmouseleave="scheduleCloseGenericPopover('listInfoPopover')"
       data-i18n="listHelperNote"
     >
-      • Notunu ve mesajını bizim veya başkasının görmesi teknik olarak imkânsızdır: cihazında Web Crypto API ile rastgele 256-bit (32 bayt) AES-GCM anahtarı ve 96-bit (12 bayt) IV üretilir; metin sunucuya gönderilmez, kapsül anahtarı sistemde veya kapsul.txt içinde tutulmaz.
-      • Her kapsül süre dolsa bile yalnızca 64 karakterlik kapsül anahtarıyla açılır.
-      • Tek ulaşım kendi elindedir: anahtarı veya kapsul.txt dosyasını kaybedersen bilgilere bir daha asla erişemezsin.
+      • Not cihazında AES-GCM ile şifrelenir. AES anahtarının drand turuna kilitlenmiş şifreli biçimi kapsul.txt içinde bulunur; sunucu düz metni veya anahtarı almaz.
+      • Hedef drand turu yayımlandığında kapsül yedeğine erişen herkes notu açabilir.
+      • kapsul.txt dosyasını güvenli şekilde yedekle; kaybedersen kayıtları geri yükleyemezsin.
     </div>
 
     <input type="file" id="txtFileInput" accept=".txt" class="hidden" onchange="importTxtDatabase(event)" />
@@ -2033,10 +2021,10 @@
     </button>
   </nav>
 
+  <script src="./tlock.bundle.js"></script>
   <script>
     const DB_STORAGE_KEY = "tonote_txt_db_v1";
     const LANG_STORAGE_KEY = "tonote_lang_v1";
-    const TRUSTED_TIME_CACHE_KEY = "tonote_trusted_time_v1";
     const SHARE_HOME_URL = "https://tonote.org/";
     let pendingTxtImport = null;
     let deferredInstallPrompt = null;
@@ -2045,9 +2033,8 @@
     const MAX_CAPSULES_COUNT = 500;
     const MAX_FUTURE_YEARS = 100;
     const AUTO_DISMISS_MS = 5000;
-    const DRAND_DEFAULT_CHAIN_HASH = "8990e7a9aaed2ffed39dbd705bb176b58c43e1399a71a072393979b83830994f";
-    const DRAND_GENESIS_SEC = 1595431050;
-    const DRAND_PERIOD_SEC = 3;
+    const DRAND_CHAIN_INFO = Tlock.defaultChainInfo;
+    const drandClient = Tlock.mainnetClient();
 
     const EVM_DONATION_ADDR = "0x367B7817ADD59F00ba13De05085cf490B046E829";
     const SOL_DONATION_ADDR = "4g94YhqjY5MfHbD1qqZ9mDBdjtPUTVecJnPPkRz9XvmU";
@@ -2057,21 +2044,15 @@
     let currentLang = "tr";
     let latestSealedRecord = null;
     let currentSealStep = 1;
-    let keyWasCopiedInFlow = false;
     let txtExportedInFlow = false;
     let currentFilter = "all";
     const popoverCloseTimers = {};
     let activePopoverPair = null;
     let listBannerAutoHideTimer = null;
-    const inlinePromptOpenMap = {};
     const deleteConfirmOpenMap = {};
     const decryptedCacheMap = {};
     const cardNoticeMap = {};
 
-    let trustedBaseEpochMs = null;
-    let trustedBasePerfMs = null;
-    let timeSyncInFlight = null;
-    let lastTimeSyncError = false;
 
     function positionGenericPopover(btnId, popId) {
       const btn = document.getElementById(btnId);
@@ -2198,168 +2179,23 @@
       el.textContent = `${offset} • ${tz}`;
     }
 
-    function parseHttpDateHeader(res) {
-      const hdr = res.headers && res.headers.get("date");
-      if (!hdr) return null;
-      const ms = Date.parse(hdr);
-      return Number.isFinite(ms) ? ms : null;
+    function getDrandRoundForTime(epochMs) {
+      let round = Tlock.roundAt(epochMs, DRAND_CHAIN_INFO);
+      if (Tlock.roundTime(DRAND_CHAIN_INFO, round) < epochMs) round++;
+      return round;
     }
 
-    async function fetchWithTimeout(url, parser, timeoutMs = 4500) {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), timeoutMs);
-      try {
-        const res = await fetch(url, {
-          cache: "no-store",
-          signal: controller.signal
-        });
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        const parsed = await parser(res);
-        if (typeof parsed === "number" && Number.isFinite(parsed) && parsed > 1700000000000) {
-          return parsed;
-        }
-        const headerMs = parseHttpDateHeader(res);
-        if (headerMs) return headerMs;
-        throw new Error("Invalid time payload");
-      } finally {
-        clearTimeout(timer);
-      }
+    function encodeTextBase64(value) {
+      const bytes = new TextEncoder().encode(value);
+      let binary = "";
+      bytes.forEach(byte => { binary += String.fromCharCode(byte); });
+      return btoa(binary);
     }
 
-    async function fetchTrustedEpochMs() {
-      const providers = [
-        () => fetchWithTimeout(
-          "https://timeapi.io/api/time/current/zone?timeZone=UTC",
-          async (r) => {
-            const j = await r.json();
-            return j && j.dateTime ? Date.parse(j.dateTime.endsWith("Z") ? j.dateTime : j.dateTime + "Z") : NaN;
-          }
-        ),
-        () => fetchWithTimeout(
-          "https://gateway.timeapi.world/timezone/UTC",
-          async (r) => {
-            const j = await r.json();
-            if (typeof j.unixtime === "number") return j.unixtime * 1000;
-            return j && j.utc_datetime ? Date.parse(j.utc_datetime) : NaN;
-          }
-        ),
-        () => fetchWithTimeout(
-          "https://worldtimeapi.org/api/timezone/Etc/UTC",
-          async (r) => {
-            const j = await r.json();
-            return j && typeof j.unixtime === "number" ? j.unixtime * 1000 : NaN;
-          }
-        ),
-        () => fetchWithTimeout(
-          `https://api.drand.sh/${DRAND_DEFAULT_CHAIN_HASH}/public/latest`,
-          async (r) => {
-            const j = await r.json();
-            if (j && typeof j.round === "number" && j.round > 0) {
-              const estSec = DRAND_GENESIS_SEC + (j.round - 1) * DRAND_PERIOD_SEC;
-              return estSec * 1000;
-            }
-            return NaN;
-          }
-        )
-      ];
-
-      for (const fn of providers) {
-        try {
-          const ms = await fn();
-          if (Number.isFinite(ms) && ms > 1700000000000) {
-            return ms;
-          }
-        } catch {
-          // Sonraki kaynağa geç
-        }
-      }
-      return null;
-    }
-
-    function readTrustedTimeCache() {
-      try {
-        const cached = JSON.parse(localStorage.getItem(TRUSTED_TIME_CACHE_KEY));
-        if (!cached || !Number.isFinite(cached.epochMs) || !Number.isFinite(cached.savedAt)) return null;
-        const ageMs = Date.now() - cached.savedAt;
-        if (ageMs < 0 || ageMs > 24 * 60 * 60 * 1000) return null;
-        return cached;
-      } catch {
-        return null;
-      }
-    }
-
-    function writeTrustedTimeCache(epochMs) {
-      try {
-        localStorage.setItem(TRUSTED_TIME_CACHE_KEY, JSON.stringify({
-          epochMs,
-          savedAt: Date.now(),
-          perfMs: performance.now()
-        }));
-      } catch {
-        // Güvenli zaman yine çalışan sağlayıcıdan alınabilir.
-      }
-    }
-
-    async function syncTrustedTime(showFeedback = false) {
-      if (timeSyncInFlight) return timeSyncInFlight;
-
-      timeSyncInFlight = (async () => {
-        const beforePerf = performance.now();
-        const serverMs = await fetchTrustedEpochMs();
-        const afterPerf = performance.now();
-
-        if (serverMs !== null) {
-          const rttHalf = Math.max(0, (afterPerf - beforePerf) / 2);
-          trustedBaseEpochMs = serverMs + rttHalf;
-          trustedBasePerfMs = afterPerf;
-          writeTrustedTimeCache(trustedBaseEpochMs);
-          lastTimeSyncError = false;
-          if (showFeedback) {
-            showListBanner(t("timeSyncOk"), false, false, true);
-          } else {
-            hideListBanner();
-          }
-          if (!document.getElementById("view-list").classList.contains("hidden")) {
-            renderCapsules();
-          }
-          return getVerifiedNowMs();
-        }
-
-        const cached = readTrustedTimeCache();
-        if (cached) {
-          const elapsedMs = Math.max(0, Date.now() - cached.savedAt);
-          trustedBaseEpochMs = cached.epochMs + elapsedMs;
-          trustedBasePerfMs = performance.now();
-          lastTimeSyncError = false;
-          if (showFeedback) {
-            showListBanner(t("timeSyncOk"), false, false, true);
-          } else {
-            hideListBanner();
-          }
-          if (!document.getElementById("view-list").classList.contains("hidden")) {
-            renderCapsules();
-          }
-          return getVerifiedNowMs();
-        }
-
-        lastTimeSyncError = true;
-        if (showFeedback || !document.getElementById("view-list").classList.contains("hidden")) {
-          showListBanner(t("timeSyncErr"), true, true, false);
-        }
-        return null;
-      })().finally(() => {
-        timeSyncInFlight = null;
-      });
-
-      return timeSyncInFlight;
-    }
-
-    function getVerifiedNowMs() {
-      if (trustedBaseEpochMs === null || trustedBasePerfMs === null) {
-        return null;
-      }
-      const elapsedPerf = Math.max(0, performance.now() - trustedBasePerfMs);
-      return Math.round(trustedBaseEpochMs + elapsedPerf);
+    function decodeTextBase64(value) {
+      if (!/^[A-Za-z0-9+/]+={0,2}$/.test(value)) throw new Error("Invalid time-lock payload");
+      const bytes = Uint8Array.from(atob(value), char => char.charCodeAt(0));
+      return new TextDecoder().decode(bytes);
     }
 
     const I18N = {
@@ -2379,7 +2215,7 @@
         onboardingTitle: "3 adımda güvenli kapsül oluştur",
         onboardingAria: "Kapsül oluşturma adımları",
         onboardingStep1: "Notunu ve açılış tarihini belirle.",
-        onboardingStep2: "64 karakterlik anahtarı ayrı bir yerde sakla.",
+        onboardingStep2: "Şifreli kapsül yedeğini güvenli bir yerde sakla.",
         onboardingStep3: "kapsul.txt yedeğini güvenli bir yerde tut.",
         btnConfirmImport: "Yüklemeyi onayla",
         btnCancelImport: "İptal",
@@ -2393,8 +2229,8 @@
         btnHideNote: "🙈 Notu Gizle",
         sealBrokenBanner: "🔓 Mühür Açıldı — Geleceğe Bırakılan Not",
         btnSealAnotherAfterOpen: "✍️ Yeni Gelecek Notu Bırak",
-        timeSyncOk: "✅ Güncellendi: Dış zaman kaynağı doğrulandı; saat ileri-geri alma koruması aktif.",
-        timeSyncErr: "⚠️ Güvenilir dış zaman alınamadı; kilit açma güvenliği için bağlantını kontrol et.",
+        timeSyncOk: "✅ Güncellendi: Birden fazla dış zaman kaynağı uyuştu; saat ileri-geri alma koruması aktif.",
+        timeSyncErr: "⚠️ Drand turu alınamadı. Tur henüz yayımlanmamış veya bağlantı kullanılamıyor; not şifreli kalıyor.",
         timeUnverifiedBadge: "🕒 Zaman Doğrulanıyor",
         timeUnverifiedText: "Dış zaman doğrulanmadan kilit açılmaz. Bağlantıyı kontrol edip Zamanı Güncelle butonuna bas.",
         createTitle: "⏳ Yeni ToNote Kapsülü Oluştur",
@@ -2422,8 +2258,8 @@
         sealAnimSub: "Tüm mühürleme ve kayıt adımları tamamlandı.",
         confirmBannerTitle: "🎉 Mühürleme İşlemleri Tamamlandı — Sonuç Özeti",
         sumStepEncrypt: "Web Crypto AES-256-GCM (256-bit anahtar + 96-bit IV) ile cihazda şifrelendi.",
-        sumStepKeyCopied: "64 karakterlik kapsül anahtarı kopyalandı veya kaydedildiği onaylandı.",
-        sumStepKeyNotCopied: "Uyarı: 64 karakterlik kapsül anahtarı henüz kopyalanmadı veya onaylanmadı.",
+        sumStepKeyCopied: "AES anahtarı seçilen drand turuna kriptografik olarak kilitlendi.",
+        sumStepKeyNotCopied: "AES anahtarı drand'ın seçilen gelecekteki turuna kilitlendi.",
         sumStepTxtManual: "Kapsüllerin kapsul.txt yedeği indirildi.",
         sumStepTxtPending: "Uyarı: Kapsüllerin kapsul.txt yedeği henüz indirilmedi.",
         capsuleUnlockTitleLabel: "Kapsül Açılış Zamanı",
@@ -2434,7 +2270,7 @@
         summarySharedOk: "✅ Paylaşım penceresi açıldı.",
         summaryCopiedOk: "✅ Mühür kartı metni panoya kopyalandı.",
         listTitle: "⏳ Kayıtlı ToNote Kapsüller",
-        listHelperNote: "• Notunu ve mesajını bizim veya başkasının görmesi teknik olarak imkânsızdır: cihazında Web Crypto API ile rastgele 256-bit (32 bayt) AES-GCM anahtarı ve 96-bit (12 bayt) IV üretilir; metin sunucuya gönderilmez, kapsül anahtarı sistemde veya kapsul.txt içinde tutulmaz.\n• Her kapsül süre dolsa bile yalnızca 64 karakterlik kapsül anahtarıyla açılır.\n• Tek ulaşım kendi elindedir: anahtarı veya kapsul.txt dosyasını kaybedersen bilgilere bir daha asla erişemezsin.",
+        listHelperNote: "• Not cihazında AES-GCM ile şifrelenir. AES anahtarının drand turuna kilitlenmiş şifreli biçimi kapsul.txt içinde bulunur; sunucu düz metni veya anahtarı almaz.\n• Hedef drand turu yayımlandığında kapsül yedeğine erişen herkes notu açabilir.\n• kapsul.txt dosyasını güvenli şekilde yedekle; kaybedersen kayıtları geri yükleyemezsin.",
         filterAll: "Tümü",
         filterLocked: "Kilitli",
         filterUnlocked: "Süresi Dolan",
@@ -2459,35 +2295,35 @@
         navCreate: "Yeni Not",
         navList: "Kapsüllerim",
         aboutSummary: "🕰️ ToNote ne işe yarar? (SSS)",
-        aboutBody: "ToNote, notlarını ücretsiz ve AES-256 şifreli biçimde seçtiğin ana kadar zaman kapsülünde saklar. Cüzdan veya sunucu gerektirmez; açılış için 64 karakterlik kapsül anahtarı zorunludur.",
+        aboutBody: "ToNote notlarını cihazında şifreler ve AES anahtarını drand'ın seçilen gelecekteki turuna kilitler. Not veya anahtar uygulama sunucusuna gönderilmez.",
         superSecSummary: "🛡️ Süper Güvenlik",
-        superSecLead: "Kimse Göremez — Tek Erişim Senin Elinde",
-        superSecIntro: "Notunun ve mesajının bizim veya başka birinin görmesi teknik olarak imkânsızdır. Şifreleme doğrudan cihazında çalışır, şifreli metin sunucuya gönderilmez ve kapsül anahtarı sistemde saklanmaz.",
+        superSecLead: "Şifreleme cihazında yapılır",
+        superSecIntro: "Notun ve AES anahtarın uygulama sunucusuna gönderilmez. Kriptografik kilit drand beacon ağına bağlıdır; beacon yayımlandığında kapsül yedeğine erişen herkes açabilir.",
         secAesTitle: "AES-256-GCM Teknik Verileri:",
-        secAesBody: "Web Crypto API (`crypto.subtle`) ile 256-bit (32 bayt) rastgele anahtar ve 96-bit (12 bayt) rastgele IV üretilir; AES-GCM kimlik doğrulamalı şifreleme ile metin şifrelenir. Şifreli veri ile 64 hex karakterlik anahtar birbirinden ayrıdır ve `kapsul.txt` anahtar içermez.",
-        secB1Title: "Bizim veya Başkasının Görmesi İmkânsız:",
-        secB1Body: "Düz metin notun ve 256-bit kapsül anahtarın hiçbir sunucuya iletilmez veya kaydedilmez; elinde hem şifreli kayıt hem de 64 karakterlik anahtar olmayan hiç kimse içeriği okuyamaz.",
-        secStrictKeyTitle: "Her Kapsülde Anahtar Zorunlu:",
-        secStrictKeyBody: "Anahtarsız açma özelliği yoktur; süre dolsa bile 64 karakterlik kapsül anahtarı girilmeden hiçbir kapsül çözülmez.",
+        secAesBody: "Web Crypto API ile rastgele 256-bit AES-GCM anahtarı ve 96-bit IV üretilir. Not cihazda şifrelenir; anahtar drand tlock ile seçilen tura kilitlenip şifreli kapsül yedeğine eklenir.",
+        secB1Title: "Sunucu içeriği görmez:",
+        secB1Body: "Düz metin ve açık AES anahtarı uygulama sunucusuna gönderilmez. drand beacon imzası yayımlandıktan sonra kapsül yedeğine erişen herkes anahtarı çözebilir.",
+        secStrictKeyTitle: "drand Turuna Kilitli Anahtar:",
+        secStrictKeyBody: "AES anahtarını çözmek için tlock içindeki gelecekteki drand turunun beacon imzası gerekir.",
         secLossTitle: "Kayıp Halinde Geri Dönüş Yoktur:",
-        secLossBody: "Tek ulaşım kendi elindedir. Kapsül anahtarını kaybedersen şifreli notlara bir daha asla erişemezsin; `kapsul.txt` dosyasını kaybedersen başka cihazda veya tarayıcı verisi silindiğinde kaydı geri getiremezsin.",
+        secLossBody: "`kapsul.txt` yedeğini kaybedersen başka cihazda veya tarayıcı verisi silindiğinde kaydı geri yükleyemezsin.",
         secTimeSyncTitle: "Dış Zaman Doğrulaması:",
-        secTimeSyncBody: "Kilit durumu dış zaman kaynağı ve monotoni sayacıyla birlikte kontrol edilir; dış zaman doğrulanmadan kilit açılmaz ve cihaz saatini ileri-geri almak süreyi kısaltmaz.",
+        secTimeSyncBody: "AES anahtarı drand Quicknet'in hedef turuna kilitlenir; cihaz saati açma yetkisi vermez. Beacon gecikmesi açılmayı geciktirebilir.",
         secCryptoBoundTitle: "Kriptografik Sınır (İstemci Taraflı Kilit):",
-        secCryptoBoundBody: "Tarayıcı içi zaman kilidi istemci tarafında çalışır ve kriptografik time-lock puzzle değildir; asıl gizlilik, 64 karakterlik anahtarın yalnızca sende kalmasıyla sağlanır.",
-        secFooterNote: "Kapsül anahtarını ve kapsul.txt yedeğini güvenli ayrı yerlerde sakla; kaybedersen verilere bir daha asla erişemezsin.",
-        secQ: "🔒 Veriler ve Kapsül Anahtarı Nasıl Korunur?",
-        secA: "Notun tarayıcıda Web Crypto API ile rastgele üretilen 256-bit (32 bayt) AES-GCM anahtarı ve 96-bit (12 bayt) rastgele IV ile şifrelenir. Anahtar ne sunucuya gönderilir ne de kapsul.txt içinde tutulur; kapsül anahtarı olmadan şifre çözülemez.",
+        secCryptoBoundBody: "Şifreleme tarayıcıda yapılır; sunucu notu veya anahtarı almaz. Hedef tur yayımlandığında kapsül yedeğine erişen herkes anahtarı çözebilir; bu mutlak erişim kontrolü değildir.",
+        secFooterNote: "Kapsül yedeğini güvenli bir yerde sakla. drand hedef turu yayımlandıktan sonra yedeğe erişen herkes notu açabilir.",
+        secQ: "🔒 Notlar ve drand zaman kilidi nasıl korunur?",
+        secA: "Not cihazında Web Crypto API ile AES-GCM kullanılarak şifrelenir; AES anahtarı drand tlock ile seçilen gelecekteki tura kilitlenir. Düz metin ve açık anahtar uygulama sunucusuna gönderilmez.",
         faq1Q: "S: Ücretli mi veya cüzdan gerekiyor mu?",
         faq1A: "C: Hayır, tamamen ücretsizdir. Blockchain veya kripto cüzdan gerekmez.",
-        faq2Q: "S: Kapsül anahtarını veya kapsul.txt dosyasını kaybedersem ne olur?",
-        faq2A: "C: Tek ulaşım senin elindedir. Kapsül anahtarını kaybedersen 256-bit AES-GCM şifreli nota bir daha asla erişemezsin; kapsul.txt dosyasını kaybedersen başka cihazda veya tarayıcı verisi silindiğinde kaydı geri yükleyemezsin.",
+        faq2Q: "S: kapsul.txt dosyasını kaybedersem ne olur?",
+        faq2A: "C: kapsul.txt dosyasını kaybedersen başka cihazda veya tarayıcı verisi silindiğinde kaydı geri yükleyemezsin.",
         faq3Q: "S: Süre dolmadan önce notu görebilir miyim?",
-        faq3A: "C: Hayır, belirlenen tarih ve saat gelene kadar not zaman kilitli kalır ve süre dolsa bile kapsül anahtarı olmadan açılmaz.",
+        faq3A: "C: AES anahtarı drand'ın hedef beacon turuna kilitlenir; bilgisayar saatini değiştirmek anahtarı açmaz. Beacon gecikebilir.",
         faq4Q: "S: Başka cihazda nasıl açarım?",
-        faq4A: "C: Sakladığın kapsul.txt dosyasını diğer cihazda Kapsülleri Yükle ile yükle, süre dolduktan sonra ilgili kapsül kartından 64 karakterlik kapsül anahtarını girerek çöz.",
+        faq4A: "C: Sakladığın kapsul.txt yedeğini diğer cihazda Kapsülleri Yükle ile yükle. drand hedef turu yayımlandığında kapsülü açabilirsin.",
         faq5Q: "S: Zaman dilimi ve saat değiştirme açısından nelere dikkat etmeliyim?",
-        faq5A: "C: Tarihler cihazının zaman dilimine göre gösterilir; kilit kontrolü dış zaman kaynağıyla yapılır, bu nedenle cihaz saatini ileri-geri almak süreyi bozmaz.",
+        faq5A: "C: Tarihler cihazının zaman diliminde gösterilir; kilit cihaz saatine değil drand'ın hedef turuna bağlıdır.",
         contactBtnTitle: "📬 İletişim",
         contactNoPanelText: "Projemizin hiçbir yönetim paneli ve kayıt veri tutan fonksiyonu yoktur ve bu sebeple harici iletişim bilgilerimizi yazıyoruz. Güvenlikte öyle üst düzeydeyiz ki sıfır veri kanıtı: hiçbir veri toplamıyoruz — sunucularımızda tuttuğumuz tek şey saf kriptografi ve iyi dilekler!",
         contactTelegramLabel: "Telegram adres:",
@@ -2501,7 +2337,7 @@
         btnCopyWallet: "📋 Kopyala",
         donationCopiedMsg: "Cüzdan adresi kopyalandı — Desteğin için teşekkür ederiz! 💛",
         sealedOk: "✅ Kapsül Mühürlendi",
-        mustCopyWarn: "⚠️ 1. ADIM — KAPSÜL ANAHTARINI SAKLA: Bu kapsül anahtarını kopyalayıp güvenli bir yerde sakla. Anahtarsız not açılamaz ve kaybedersen bir daha asla erişemezsin.",
+        mustCopyWarn: "🔐 AES anahtarı cihazında oluşturulur ve seçilen drand turuna kilitlenir. Anahtar kapsül yedeğinin dışında saklanmaz; yedeğini güvenli bir yerde tut.",
         txtAutoNotice: "⚠️ 2. ADIM — KAPSÜLLERİ YEDEKLE: Kapsülleri içeren kapsul.txt yedeğini güvenli yerde tut. Başka cihazdan açmak veya tarayıcı verisi silinirse erişmek için Kapsülleri Yükle ile geri yüklemelisin.",
         btnDownloadNow: "💾 Kapsülleri İndir",
         copyKeyBtn: "📋 Kapsül Anahtarını Kopyala",
@@ -2516,7 +2352,8 @@
         statusOpen: "🔓 Süre Doldu",
         statusLocked: "🔒 Kilitli",
         openBtn: "📜 Notu Oku",
-        timeReadyText: "Zaman doldu! Anahtarla açılabilir.",
+        timeReadyText: "Hedef drand turu zamanı geçti. Beacon yayımlandığında kapsül açılabilir.",
+        legacyCapsuleNotice: "Bu eski kapsülde drand kilidi yok; saat kontrolü güvenli değildir. Güvenli yeni kapsül için orijinal notu yeniden mühürle.",
         remPrefix: "⏳",
         remSuffix: "kaldı",
         badKey: "Girilen kapsül anahtarı geçersiz veya şifre çözülemedi."
@@ -2537,7 +2374,7 @@
         onboardingTitle: "Create a capsule safely in 3 steps",
         onboardingAria: "Capsule creation steps",
         onboardingStep1: "Choose your note and unlock date.",
-        onboardingStep2: "Store the 64-character key in a separate place.",
+        onboardingStep2: "Keep the encrypted capsule backup in a safe place.",
         onboardingStep3: "Keep the kapsul.txt backup in a secure place.",
         btnConfirmImport: "Confirm import",
         btnCancelImport: "Cancel",
@@ -2551,8 +2388,8 @@
         btnHideNote: "🙈 Hide Note",
         sealBrokenBanner: "🔓 Seal Opened — Message From the Past",
         btnSealAnotherAfterOpen: "✍️ Seal Another Future Note",
-        timeSyncOk: "✅ Updated: External time source verified; clock tampering protection active.",
-        timeSyncErr: "⚠️ Could not verify external time; check your connection for safe unlock checks.",
+        timeSyncOk: "✅ Updated: Multiple external time sources agreed; clock tampering protection active.",
+        timeSyncErr: "⚠️ Could not retrieve the drand round. It may not be published yet or the network is unavailable; the note remains encrypted.",
         timeUnverifiedBadge: "🕒 Verifying Time",
         timeUnverifiedText: "Lock cannot open before external time is verified. Check connection and press Update Time.",
         createTitle: "⏳ Create New ToNote Capsule",
@@ -2580,8 +2417,8 @@
         sealAnimSub: "All sealing and save steps are complete.",
         confirmBannerTitle: "🎉 Sealing Complete — Result Summary",
         sumStepEncrypt: "Encrypted locally with Web Crypto AES-256-GCM (256-bit key + 96-bit IV).",
-        sumStepKeyCopied: "64-character capsule key copied or confirmed saved.",
-        sumStepKeyNotCopied: "Warning: 64-character capsule key not copied or confirmed yet.",
+        sumStepKeyCopied: "The AES key is cryptographically locked to the selected drand round.",
+        sumStepKeyNotCopied: "The AES key is locked to the selected future drand round.",
         sumStepTxtManual: "Capsules backup (kapsul.txt) downloaded.",
         sumStepTxtPending: "Warning: Capsules backup (kapsul.txt) has not been downloaded yet.",
         capsuleUnlockTitleLabel: "Capsule Unlock Time",
@@ -2592,7 +2429,7 @@
         summarySharedOk: "✅ Share menu opened.",
         summaryCopiedOk: "✅ Seal card text copied to clipboard.",
         listTitle: "⏳ Saved ToNote Capsules",
-        listHelperNote: "• Neither we nor anyone else can view your note or message: Web Crypto API generates a random 256-bit (32-byte) AES-GCM key and 96-bit (12-byte) IV locally; text is never sent to a server and the key is never stored in the app or kapsul.txt.\n• Every capsule requires the 64-character capsule key to decrypt.\n• Access is solely in your hands: if you lose the key or kapsul.txt, you can never recover the data.",
+        listHelperNote: "• The note is encrypted on your device. kapsul.txt contains the AES key sealed to a future drand round; the app server receives neither plaintext nor the key.\n• Anyone with the capsule backup can decrypt it after the target drand round is published.\n• Keep kapsul.txt backed up; losing it prevents restoring the record.",
         filterAll: "All",
         filterLocked: "Locked",
         filterUnlocked: "Unlocked",
@@ -2617,35 +2454,35 @@
         navCreate: "New Note",
         navList: "Capsules",
         aboutSummary: "🕰️ What is ToNote for? (FAQ)",
-        aboutBody: "ToNote is a free encrypted time capsule that holds your notes until your chosen moment. No wallet or server is needed; the 64-character capsule key is always required.",
+        aboutBody: "ToNote encrypts notes on your device and seals the AES key to a selected future drand round. The note and plaintext key are never sent to the app server.",
         superSecSummary: "🛡️ Super Security",
-        superSecLead: "Nobody Else Can View It — Access Is Solely Yours",
-        superSecIntro: "It is technically impossible for us or anyone else to see your note or message. Encryption runs locally on your device, ciphertext is not uploaded, and the capsule key is never stored.",
+        superSecLead: "Encryption happens on your device",
+        superSecIntro: "Your note and plaintext AES key are not sent to the app server. The cryptographic lock depends on drand; anyone with the capsule backup can open it after the beacon is published.",
         secAesTitle: "AES-256-GCM Technical Details:",
-        secAesBody: "Web Crypto API (`crypto.subtle`) generates a random 256-bit (32-byte) key and 96-bit (12-byte) IV; AES-GCM ciphertext is encoded in Base64 inside kapsul.txt while the 64-hex-character key is kept outside kapsul.txt.",
-        secB1Title: "Impossible for Us or Others to View:",
-        secB1Body: "Plaintext notes and 256-bit keys are never sent to or stored on a server; without both the ciphertext record and the 64-character key, nobody can read the content.",
-        secStrictKeyTitle: "Key Always Required:",
-        secStrictKeyBody: "There is no keyless unlock; even after time is up, no capsule opens without entering its 64-character capsule key.",
+        secAesBody: "Web Crypto API creates a random 256-bit AES-GCM key and 96-bit IV. The note is encrypted locally and the key is sealed to a future drand round in the encrypted capsule backup.",
+        secB1Title: "The app server does not receive note contents:",
+        secB1Body: "Plaintext and the plaintext AES key are not sent to the app server. Once drand publishes the target beacon, anyone with the capsule backup can recover the key.",
+        secStrictKeyTitle: "Key sealed to a drand round:",
+        secStrictKeyBody: "Decrypting the AES key requires the public beacon signature for the future drand round embedded in the tlock payload.",
         secLossTitle: "No Recovery If Lost:",
-        secLossBody: "Access is solely in your hands. Losing the capsule key means permanent loss of access to encrypted notes; losing kapsul.txt means you cannot restore records on another device or after clearing browser data.",
+        secLossBody: "If you lose kapsul.txt, you cannot restore the record on another device or after clearing browser data.",
         secTimeSyncTitle: "External Time Verification:",
-        secTimeSyncBody: "Lock status is checked with an external time source and monotonic timer; clock changes cannot unlock early.",
+        secTimeSyncBody: "The AES key is locked to a target drand Quicknet round; changing the device clock does not release it. Beacon delays can delay opening.",
         secCryptoBoundTitle: "Cryptographic Boundary (Client-Side Lock):",
-        secCryptoBoundBody: "In-browser time locking runs on the client and is not a cryptographic time-lock puzzle; core confidentiality depends on keeping your 64-character key secret.",
-        secFooterNote: "Keep your capsule key and kapsul.txt backup in safe separate places; if lost, access cannot be recovered.",
-        secQ: "🔒 How Are Notes and Capsule Keys Protected?",
-        secA: "Notes are encrypted locally via Web Crypto using a random 256-bit (32-byte) AES-GCM key and 96-bit (12-byte) IV. The key is never sent to a server or stored in kapsul.txt, and decryption is impossible without it.",
+        secCryptoBoundBody: "Encryption happens in the browser; the server receives neither note nor key. Once the target round is published, anyone with the capsule backup can decrypt it; this is not absolute access control.",
+        secFooterNote: "Keep your capsule backup safe. After the target drand round is published, anyone with the backup can open the note.",
+        secQ: "🔒 How Are Notes and the drand Time Lock Protected?",
+        secA: "Notes are encrypted on your device using Web Crypto AES-GCM; the AES key is sealed to a future drand round with tlock. Neither plaintext nor the plaintext key is sent to the app server.",
         faq1Q: "Q: Is it free and does it need a wallet?",
         faq1A: "A: No, it is completely free. No blockchain or crypto wallet is required.",
-        faq2Q: "Q: What happens if I lose the capsule key or kapsul.txt?",
-        faq2A: "A: Access is solely in your hands. If you lose the capsule key, you can never decrypt the note; if you lose kapsul.txt, you cannot reload records on another device or after clearing browser data.",
+        faq2Q: "Q: What happens if I lose kapsul.txt?",
+        faq2A: "A: If you lose kapsul.txt, you cannot restore records on another device or after clearing browser data.",
         faq3Q: "Q: Can I view the note before the date arrives?",
-        faq3A: "A: No, it stays time-locked until the selected date and time, and still requires the capsule key.",
+        faq3A: "A: The AES key is sealed to a target drand beacon round. Changing your computer clock does not release it; beacon delays can postpone opening.",
         faq4Q: "Q: How do I open it on another device?",
-        faq4A: "A: Load kapsul.txt via Load Capsules on the other device, then enter the 64-character capsule key on its card once time is up.",
+        faq4A: "A: Load the kapsul.txt backup on the other device. Open the capsule after drand publishes the target round.",
         faq5Q: "Q: How do time zones and clock changes work?",
-        faq5A: "A: Dates are shown in your device's time zone while lock status uses external verified time, preventing clock manipulation.",
+        faq5A: "A: Dates display in your device's time zone; the cryptographic lock depends on the target drand round, not your device clock.",
         contactBtnTitle: "📬 Contact",
         contactNoPanelText: "Our project has no admin panel or data-logging function, which is why we share external contact details here. Our security is so top-tier it's zero-knowledge data proof: we collect zero data — even our database is just an empty room echoing crickets!",
         contactTelegramLabel: "Telegram address:",
@@ -2659,7 +2496,7 @@
         btnCopyWallet: "📋 Copy",
         donationCopiedMsg: "Wallet address copied — Thank you for your kind support! 💛",
         sealedOk: "✅ Capsule Sealed",
-        mustCopyWarn: "⚠️ STEP 1 — SAVE CAPSULE KEY: Copy and store this capsule key safely. Without it, the note cannot be opened and cannot be recovered if lost.",
+        mustCopyWarn: "🔐 The AES key is generated on your device and locked to the selected drand round. Keep the capsule backup safe; no separate key is stored.",
         txtAutoNotice: "⚠️ STEP 2 — BACK UP CAPSULES: Keep your kapsul.txt backup safe. Use Load Capsules to open on another device or if browser data is cleared.",
         btnDownloadNow: "💾 Download Capsules",
         copyKeyBtn: "📋 Copy Capsule Key",
@@ -2674,7 +2511,8 @@
         statusOpen: "🔓 Unlocked",
         statusLocked: "🔒 Locked",
         openBtn: "📜 Read Note",
-        timeReadyText: "Time is up! Ready to unlock with key.",
+        timeReadyText: "The target drand round time has passed. The capsule can open once the beacon is published.",
+        legacyCapsuleNotice: "This older capsule has no drand lock; its clock check is not secure. Reseal the original note to create a protected capsule.",
         remPrefix: "⏳",
         remSuffix: "left",
         badKey: "Invalid capsule key or decryption failed."
@@ -2695,7 +2533,7 @@
         onboardingTitle: "Erstelle sicher in 3 Schritten eine Kapsel",
         onboardingAria: "Schritte zur Erstellung einer Kapsel",
         onboardingStep1: "Wähle deine Notiz und das Freischaltdatum.",
-        onboardingStep2: "Bewahre den 64-Zeichen-Schlüssel getrennt auf.",
+        onboardingStep2: "Bewahre die verschlüsselte Kapselsicherung sicher auf.",
         onboardingStep3: "Bewahre die kapsul.txt-Sicherung an einem sicheren Ort auf.",
         btnConfirmImport: "Import bestätigen",
         btnCancelImport: "Abbrechen",
@@ -2710,7 +2548,7 @@
         sealBrokenBanner: "🔓 Siegel geöffnet — Nachricht aus der Vergangenheit",
         btnSealAnotherAfterOpen: "✍️ Neue Zukunftsnotiz erstellen",
         timeSyncOk: "✅ Aktualisiert: Externe Zeitquelle geprüft; Schutz vor Uhrzeitmanipulation aktiv.",
-        timeSyncErr: "⚠️ Externe Zeit nicht erreichbar; Verbindung für sicheres Öffnen prüfen.",
+        timeSyncErr: "⚠️ Drand-Runde nicht verfügbar. Sie wurde noch nicht veröffentlicht oder das Netzwerk ist nicht erreichbar; die Notiz bleibt verschlüsselt.",
         timeUnverifiedBadge: "🕒 Zeitprüfung",
         timeUnverifiedText: "Ohne geprüfte Zeit kein Öffnen. Verbindung prüfen und auf „Zeit aktualisieren“ tippen.",
         createTitle: "⏳ Neue ToNote-Kapsel erstellen",
@@ -2738,8 +2576,8 @@
         sealAnimSub: "Alle Versiegelungs- und Speicherschritte sind abgeschlossen.",
         confirmBannerTitle: "🎉 Versiegelung abgeschlossen — Ergebnisübersicht",
         sumStepEncrypt: "Lokal mit Web Crypto AES-256-GCM (256-Bit-Schlüssel + 96-Bit-IV) verschlüsselt.",
-        sumStepKeyCopied: "64-Zeichen-Kapselschlüssel kopiert oder Speicherung bestätigt.",
-        sumStepKeyNotCopied: "Hinweis: 64-Zeichen-Kapselschlüssel noch nicht kopiert oder bestätigt.",
+        sumStepKeyCopied: "Der AES-Schlüssel ist an die ausgewählte drand-Runde gebunden.",
+        sumStepKeyNotCopied: "Der AES-Schlüssel ist an die ausgewählte zukünftige drand-Runde gebunden.",
         sumStepTxtManual: "Kapsel-Backup (kapsul.txt) heruntergeladen.",
         sumStepTxtPending: "Hinweis: Kapsel-Backup (kapsul.txt) wurde noch nicht heruntergeladen.",
         capsuleUnlockTitleLabel: "Kapsel-Freischaltzeit",
@@ -2750,7 +2588,7 @@
         summarySharedOk: "✅ Teilen-Menü geöffnet.",
         summaryCopiedOk: "✅ Siegelkarten-Text in die Zwischenablage kopiert.",
         listTitle: "⏳ Gespeicherte ToNote-Kapseln",
-        listHelperNote: "• Weder wir noch Dritte können deine Notiz sehen: Web Crypto erzeugt lokal einen zufälligen 256-Bit-AES-GCM-Schlüssel (32 Byte) und 96-Bit-IV (12 Byte); nichts wird an Server gesendet und der Schlüssel steht nie in kapsul.txt.\n• Jede Kapsel erfordert den 64-Zeichen-Kapselschlüssel.\n• Der Zugriff liegt allein bei dir: Bei Verlust von Schlüssel oder kapsul.txt gibt es keine Wiederherstellung.",
+        listHelperNote: "• Die Notiz wird auf deinem Gerät verschlüsselt. kapsul.txt enthält den AES-Schlüssel, versiegelt für eine zukünftige drand-Runde; der App-Server erhält weder Klartext noch Schlüssel.\n• Nach Veröffentlichung des Ziel-Beacons kann jeder mit der Kapselsicherung entschlüsseln.\n• Bewahre kapsul.txt sicher auf; ohne die Datei lässt sich der Eintrag nicht wiederherstellen.",
         filterAll: "Alle",
         filterLocked: "Gesperrt",
         filterUnlocked: "Freigeschaltet",
@@ -2775,35 +2613,35 @@
         navCreate: "Neu",
         navList: "Kapseln",
         aboutSummary: "🕰️ Wozu dient ToNote? (FAQ)",
-        aboutBody: "ToNote ist eine kostenlose, verschlüsselte Zeitkapsel für deine Notizen bis zum gewählten Zeitpunkt. Ohne Wallet oder Server; der 64-Zeichen-Kapselschlüssel ist immer erforderlich.",
+        aboutBody: "ToNote verschlüsselt Notizen auf deinem Gerät und bindet den AES-Schlüssel an eine ausgewählte zukünftige drand-Runde. Notiz und Klartextschlüssel werden nicht an den App-Server gesendet.",
         superSecSummary: "🛡️ Super-Sicherheit",
-        superSecLead: "Niemand sonst kann mitlesen — voller Zugriff nur bei dir",
-        superSecIntro: "Technisch ist es für uns oder Dritte unmöglich, deine Notiz zu sehen: Verschlüsselung läuft lokal, es erfolgt kein Server-Upload und der Schlüssel wird nicht gespeichert.",
+        superSecLead: "Verschlüsselung erfolgt auf deinem Gerät",
+        superSecIntro: "Notiz und Klartext-AES-Schlüssel werden nicht an den App-Server gesendet. Die Sperre hängt von drand ab; nach Veröffentlichung des Beacons kann jeder mit der Kapselsicherung öffnen.",
         secAesTitle: "AES-256-GCM Technische Daten:",
-        secAesBody: "Web Crypto API (`crypto.subtle`) erzeugt lokal einen zufälligen 256-Bit-Schlüssel (32 Byte) und 96-Bit-IV (12 Byte); der 64-Hex-Zeichen-Schlüssel ist nicht in kapsul.txt enthalten.",
-        secB1Title: "Für uns oder andere nicht einsehbar:",
-        secB1Body: "Klartext und Schlüssel gehen nie an einen Server; ohne Chiffretext und 64-Zeichen-Schlüssel kann niemand den Inhalt lesen.",
-        secStrictKeyTitle: "Schlüssel immer erforderlich:",
-        secStrictKeyBody: "Ohne Kapselschlüssel öffnet sich keine Kapsel, auch nach Ablauf der Zeit nicht.",
+        secAesBody: "Web Crypto erzeugt einen zufälligen 256-Bit-AES-GCM-Schlüssel und einen 96-Bit-IV. Die Notiz wird lokal verschlüsselt; der Schlüssel wird im Backup für eine zukünftige drand-Runde versiegelt.",
+        secB1Title: "Der App-Server erhält keine Notizinhalte:",
+        secB1Body: "Klartext und Klartext-AES-Schlüssel werden nicht an den App-Server gesendet. Nach Veröffentlichung des Ziel-Beacons kann jeder mit der Kapselsicherung den Schlüssel erhalten.",
+        secStrictKeyTitle: "Schlüssel an drand-Runde gebunden:",
+        secStrictKeyBody: "Zum Entschlüsseln des AES-Schlüssels ist die öffentliche Beacon-Signatur der zukünftigen drand-Runde erforderlich.",
         secLossTitle: "Kein Zugriff bei Verlust:",
-        secLossBody: "Der Zugriff liegt allein bei dir. Geht der Schlüssel verloren, ist die Entschlüsselung dauerhaft unmöglich; geht kapsul.txt verloren, fehlen die Daten auf anderen Geräten oder nach Browser-Löschung.",
+        secLossBody: "Wenn kapsul.txt verloren geht, kann der Eintrag auf einem anderen Gerät oder nach dem Löschen der Browserdaten nicht wiederhergestellt werden.",
         secTimeSyncTitle: "Externe Zeitprüfung:",
-        secTimeSyncBody: "Externe Zeitquelle und monotoner Timer prüfen den Zeitpunkt und verhindern verfrühtes Öffnen.",
+        secTimeSyncBody: "Der AES-Schlüssel ist an eine drand-Quicknet-Runde gebunden; die Geräteuhr gibt ihn nicht frei. Verzögerungen des Beacons können das Öffnen verzögern.",
         secCryptoBoundTitle: "Kryptografische Grenze (Client-Sperre):",
-        secCryptoBoundBody: "Die Browser-Sperre ist kein kryptografisches Time-Lock-Puzzle; maßgeblich ist, dass dein 64-Zeichen-Schlüssel geheim bleibt.",
-        secFooterNote: "Bewahre Kapselschlüssel und kapsul.txt getrennt und sicher auf; bei Verlust gibt es keine Wiederherstellung.",
-        secQ: "🔒 Wie werden Notizen und Kapselschlüssel geschützt?",
-        secA: "Notizen werden lokal über Web Crypto mit einem zufälligen 256-Bit-AES-GCM-Schlüssel (32 Byte) und 96-Bit-IV (12 Byte) verschlüsselt; Schlüssel und kapsul.txt sind getrennt und ohne Schlüssel nicht lesbar.",
+        secCryptoBoundBody: "Die Verschlüsselung erfolgt im Browser; der Server erhält weder Notiz noch Schlüssel. Nach Veröffentlichung der Zielrunde kann jeder mit der Kapselsicherung entschlüsseln; dies ist keine absolute Zugriffskontrolle.",
+        secFooterNote: "Bewahre die Kapselsicherung sicher auf. Nach Veröffentlichung der Zielrunde kann jeder mit der Sicherung die Notiz öffnen.",
+        secQ: "🔒 Wie werden Notizen und drand-Zeitsperren geschützt?",
+        secA: "Notizen werden lokal mit Web Crypto AES-GCM verschlüsselt; der AES-Schlüssel wird mit tlock an eine zukünftige drand-Runde gebunden. Klartext und Klartextschlüssel gehen nicht an den App-Server.",
         faq1Q: "F: Ist es kostenlos und ohne Wallet?",
         faq1A: "A: Ja, völlig kostenlos und ohne Krypto-Wallet.",
-        faq2Q: "F: Was passiert bei Verlust von Kapselschlüssel oder kapsul.txt?",
-        faq2A: "A: Der Zugriff liegt allein bei dir. Ohne Kapselschlüssel keine Entschlüsselung; ohne kapsul.txt kein Laden auf anderen Geräten oder nach Browser-Löschung.",
+        faq2Q: "F: Was passiert, wenn kapsul.txt verloren geht?",
+        faq2A: "A: Ohne kapsul.txt kannst du den Eintrag nicht auf anderen Geräten oder nach dem Löschen der Browserdaten wiederherstellen.",
         faq3Q: "F: Vor dem Datum sichtbar?",
-        faq3A: "A: Nein, bis zum gewählten Zeitpunkt gesperrt und nur mit Kapselschlüssel lesbar.",
+        faq3A: "A: Der AES-Schlüssel ist an eine drand-Beacon-Runde gebunden. Eine geänderte Geräteuhr gibt ihn nicht frei; Beacon-Verzögerungen können das Öffnen verschieben.",
         faq4Q: "F: Auf anderem Gerät öffnen?",
-        faq4A: "A: kapsul.txt über Kapseln öffnen laden und nach Ablauf den 64-Zeichen-Kapselschlüssel eingeben.",
+        faq4A: "A: Lade die kapsul.txt-Sicherung auf dem anderen Gerät. Nach Veröffentlichung der Zielrunde kannst du die Kapsel öffnen.",
         faq5Q: "F: Zeitzonen und Uhrzeitänderungen?",
-        faq5A: "A: Anzeige erfolgt in der Gerätezeitzone, die Sperre nutzt geprüfte externe Zeit gegen Manipulation.",
+        faq5A: "A: Die Anzeige nutzt die Gerätezeitzone; die Sperre hängt von der drand-Zielrunde ab, nicht von der Geräteuhr.",
         contactBtnTitle: "📬 Kontakt",
         contactNoPanelText: "Unser Projekt hat kein Admin-Panel und keine Funktion zum Speichern von Nutzerdaten — deshalb nennen wir hier externe Kontaktwege. Bei der Sicherheit gilt der Null-Daten-Beweis: Wir sammeln null Daten, nicht einmal eine Datenbank existiert!",
         contactTelegramLabel: "Telegram-Adresse:",
@@ -2817,7 +2655,7 @@
         btnCopyWallet: "📋 Kopieren",
         donationCopiedMsg: "Wallet-Adresse kopiert — Herzlichen Dank für deine großartige Unterstützung! 💛",
         sealedOk: "✅ Kapsel versiegelt",
-        mustCopyWarn: "⚠️ SCHRITT 1 — KAPSELSCHLÜSSEL SICHERN: Diesen Kapselschlüssel kopieren und sicher aufbewahren. Ohne Schlüssel kein Zugriff und bei Verlust keine Wiederherstellung.",
+        mustCopyWarn: "🔐 Der AES-Schlüssel wird auf deinem Gerät erzeugt und an die ausgewählte drand-Runde gebunden. Bewahre die Kapselsicherung sicher auf; ein separater Schlüssel wird nicht gespeichert.",
         txtAutoNotice: "⚠️ SCHRITT 2 — KAPSELN SICHERN: Bewahre kapsul.txt sicher auf. Über Kapseln öffnen für andere Geräte oder nach Browser-Löschung laden.",
         btnDownloadNow: "💾 Kapseln laden",
         copyKeyBtn: "📋 Kapselschlüssel kopieren",
@@ -2832,7 +2670,8 @@
         statusOpen: "🔓 Offen",
         statusLocked: "🔒 Gesperrt",
         openBtn: "📜 Notiz lesen",
-        timeReadyText: "Zeit abgelaufen! Mit Schlüssel öffnen.",
+        timeReadyText: "Die Zielrunde ist erreicht. Nach Veröffentlichung des Beacons kann die Kapsel geöffnet werden.",
+        legacyCapsuleNotice: "Diese ältere Kapsel verwendet keine drand-Sperre. Für die kryptografische Zeitsperre neu versiegeln.",
         remPrefix: "⏳",
         remSuffix: "verbleibend",
         badKey: "Ungültiger Kapselschlüssel oder Entschlüsselung fehlgeschlagen."
@@ -2853,7 +2692,7 @@
         onboardingTitle: "أنشئ كبسولة بأمان في 3 خطوات",
         onboardingAria: "خطوات إنشاء الكبسولة",
         onboardingStep1: "اختر ملاحظتك وتاريخ فتحها.",
-        onboardingStep2: "احفظ المفتاح المكوّن من 64 رمزاً في مكان منفصل.",
+        onboardingStep2: "احفظ نسخة الكبسولة المشفرة في مكان آمن.",
         onboardingStep3: "احتفظ بنسخة kapsul.txt في مكان آمن.",
         btnConfirmImport: "تأكيد التحميل",
         btnCancelImport: "إلغاء",
@@ -2868,7 +2707,7 @@
         sealBrokenBanner: "🔓 فُتح الختم — رسالة من الماضي",
         btnSealAnotherAfterOpen: "✍️ اترك ملاحظة جديدة للمستقبل",
         timeSyncOk: "✅ تم التحديث: تم التحقق من مصدر الوقت الخارجي وتفعيل الحماية ضد تغيير الساعة.",
-        timeSyncErr: "⚠️ تعذر التحقق من الوقت الخارجي؛ تحقق من الاتصال لفتح الكبسولات بأمان.",
+        timeSyncErr: "⚠️ تعذر جلب جولة drand. قد لا تكون قد نُشرت بعد أو قد تكون الشبكة غير متاحة؛ تبقى الملاحظة مشفرة.",
         timeUnverifiedBadge: "🕒 جارٍ التحقق من الوقت",
         timeUnverifiedText: "لا يُفتح القفل قبل التحقق من الوقت الخارجي. تحقق من الاتصال واضغط تحديث الوقت.",
         createTitle: "⏳ إنشاء كبسولة ToNote جديدة",
@@ -2896,8 +2735,8 @@
         sealAnimSub: "اكتملت جميع خطوات الختم والحفظ.",
         confirmBannerTitle: "🎉 اكتمل الختم — ملخص النتيجة",
         sumStepEncrypt: "تم التشفير محلياً عبر Web Crypto بـ AES-256-GCM (مفتاح 256-بت + IV 96-بت).",
-        sumStepKeyCopied: "تم نسخ مفتاح الكبسولة أو تأكيد حفظه.",
-        sumStepKeyNotCopied: "تنبيه: لم يتم نسخ مفتاح الكبسولة أو تأكيد حفظه بعد.",
+        sumStepKeyCopied: "تم قفل مفتاح AES إلى جولة drand المحددة.",
+        sumStepKeyNotCopied: "تم قفل مفتاح AES إلى جولة drand مستقبلية محددة.",
         sumStepTxtManual: "تم تنزيل نسخة الكبسولات (kapsul.txt).",
         sumStepTxtPending: "تنبيه: لم يتم تنزيل نسخة الكبسولات (kapsul.txt) بعد.",
         capsuleUnlockTitleLabel: "وقت فتح الكبسولة",
@@ -2908,7 +2747,7 @@
         summarySharedOk: "✅ فُتحت نافذة المشاركة.",
         summaryCopiedOk: "✅ تم نسخ نص بطاقة الختم.",
         listTitle: "⏳ كبسولات ToNote المحفوظة",
-        listHelperNote: "• يستحيل تقنياً علينا أو على غيرنا رؤية ملاحظتك: يولّد Web Crypto محلياً مفتاح AES-256-GCM عشوائياً (256 بت) وIV عشوائياً (96 بت) دون إرسال لخادم أو حفظ المفتاح في kapsul.txt.\n• كل كبسولة تتطلب مفتاح الكبسولة المكوّن من 64 رمزاً.\n• الوصول بيدك وحدك: فقدان المفتاح أو kapsul.txt يعني استحالة الاستعادة.",
+        listHelperNote: "• تُشفّر الملاحظة على جهازك. يحتوي kapsul.txt على مفتاح AES مختوماً لجولة drand مستقبلية؛ لا يتلقى خادم التطبيق النص الأصلي أو المفتاح.\n• بعد نشر الإشارة المستهدفة، يستطيع كل من يملك نسخة الكبسولة فك التشفير.\n• احتفظ بنسخة kapsul.txt بأمان؛ فقدانها يمنع استعادة السجل.",
         filterAll: "الكل",
         filterLocked: "مقفل",
         filterUnlocked: "متاح للفتح",
@@ -2933,35 +2772,35 @@
         navCreate: "ملاحظة جديدة",
         navList: "كبسولاتي",
         aboutSummary: "🕰️ ما فائدة ToNote؟ (الأسئلة الشائعة)",
-        aboutBody: "ToNote كبسولة زمنية مجانية ومشفرة تحفظ ملاحظاتك حتى الموعد الذي تختاره دون محفظة أو خادم، ومفتاح الكبسولة المكوّن من 64 رمزاً مطلوب دائماً.",
+        aboutBody: "تشفّر ToNote الملاحظات على جهازك وتقفل مفتاح AES إلى جولة drand مستقبلية. لا تُرسل الملاحظة أو المفتاح الصريح إلى خادم التطبيق.",
         superSecSummary: "🛡️ أمان فائق",
-        superSecLead: "لا يمكن لغيرك رؤيتها — الوصول بيدك وحدك",
-        superSecIntro: "يستحيل تقنياً علينا أو على أي طرف آخر الاطلاع على ملاحظتك؛ التشفير يتم محلياً دون إرسال للخادم ودون تخزين المفتاح.",
+        superSecLead: "التشفير يتم على جهازك",
+        superSecIntro: "لا تُرسل الملاحظة أو مفتاح AES الصريح إلى خادم التطبيق. يعتمد القفل على drand؛ وبعد نشر الإشارة يستطيع كل من يملك نسخة الكبسولة فتحها.",
         secAesTitle: "البيانات التقنية لـ AES-256-GCM:",
-        secAesBody: "يولّد Web Crypto (`crypto.subtle`) مفتاحاً عشوائياً بطول 256 بت (32 بايت) وIV بطول 96 بت (12 بايت)؛ ولا يتضمن kapsul.txt مفتاح الكبسولة.",
-        secB1Title: "مستحيل علينا أو على غيرنا:",
-        secB1Body: "لا يُرسل النص الأصلي أو المفتاح إلى خادم، ولا يمكن قراءة المحتوى بدون السجل المشفر ومفتاح الـ 64 رمزاً.",
-        secStrictKeyTitle: "المفتاح مطلوب دائماً:",
-        secStrictKeyBody: "لا يوجد فتح بدون مفتاح؛ حتى بعد انتهاء الوقت يلزم إدخال مفتاح الكبسولة.",
+        secAesBody: "ينشئ Web Crypto مفتاح AES-GCM عشوائياً بطول 256 بت وIV بطول 96 بت. تُشفّر الملاحظة محلياً ويُقفل المفتاح لجولة drand مستقبلية داخل النسخة المشفرة.",
+        secB1Title: "خادم التطبيق لا يستقبل محتوى الملاحظة:",
+        secB1Body: "لا يُرسل النص الأصلي أو مفتاح AES الصريح إلى خادم التطبيق. بعد نشر الإشارة المستهدفة يستطيع كل من يملك النسخة استعادة المفتاح.",
+        secStrictKeyTitle: "المفتاح مقفل إلى جولة drand:",
+        secStrictKeyBody: "يتطلب فك مفتاح AES توقيع beacon العام لجولة drand المستقبلية المضمنة في tlock.",
         secLossTitle: "لا استعادة عند الفقدان:",
-        secLossBody: "الوصول بيدك وحدك؛ فقدان مفتاح الكبسولة يعني عدم إمكانية فك التشفير أبداً، وفقدان kapsul.txt يعني عدم إمكانية الاستعادة على جهاز آخر أو بعد مسح المتصفح.",
+        secLossBody: "إذا فقدت kapsul.txt فلن تتمكن من استعادة السجل على جهاز آخر أو بعد مسح بيانات المتصفح.",
         secTimeSyncTitle: "التحقق الخارجي من الوقت:",
-        secTimeSyncBody: "يُفحص الوقت عبر مصدر خارجي ومؤقت رتيب لمنع الفتح المبكر بتغيير الساعة.",
+        secTimeSyncBody: "يُقفل مفتاح AES على جولة drand Quicknet محددة؛ تغيير ساعة الجهاز لا يطلقه. قد يؤخر تأخر المنارة الفتح.",
         secCryptoBoundTitle: "الحد التشفيري (قفل العميل):",
-        secCryptoBoundBody: "قفل المتصفح يعمل من جانب العميل وليس لغز قفل زمني تشفيرياً؛ والأساس هو سرية مفتاح الكبسولة.",
-        secFooterNote: "احفظ مفتاح الكبسولة ونسخة kapsul.txt في مكانين آمنين؛ عند فقدانهما لا يمكن الوصول للبيانات مجدداً.",
-        secQ: "🔒 كيف تتم حماية الملاحظات ومفتاح الكبسولة؟",
-        secA: "يُشفر النص محلياً عبر Web Crypto بمفتاح AES-256-GCM عشوائي (256 بت) وIV (96 بت)، مع فصل المفتاح عن kapsul.txt واستحالة الفتح بدونه.",
+        secCryptoBoundBody: "يتم التشفير في المتصفح ولا يتلقى الخادم الملاحظة أو المفتاح. بعد نشر الجولة المستهدفة، يستطيع كل من يملك نسخة الكبسولة فكها؛ وهذا ليس تحكماً مطلقاً بالوصول.",
+        secFooterNote: "احفظ نسخة الكبسولة بأمان. بعد نشر جولة drand المستهدفة يستطيع كل من يملك النسخة فتح الملاحظة.",
+        secQ: "🔒 كيف تتم حماية الملاحظات والقفل الزمني عبر drand؟",
+        secA: "تُشفّر الملاحظات على جهازك باستخدام Web Crypto AES-GCM؛ ويُقفل مفتاح AES إلى جولة drand مستقبلية بواسطة tlock. لا يُرسل النص الأصلي أو المفتاح الصريح إلى خادم التطبيق.",
         faq1Q: "س: هل هو مجاني وبدون محفظة؟",
         faq1A: "ج: نعم، مجاني بالكامل ولا يحتاج محفظة.",
-        faq2Q: "س: ماذا لو فقدت مفتاح الكبسولة أو kapsul.txt؟",
-        faq2A: "ج: الوصول بيدك وحدك؛ فقدان المفتاح يعني عدم القدرة على فك التشفير أبداً، وفقدان kapsul.txt يمنع الاستعادة على جهاز آخر أو بعد مسح البيانات.",
+        faq2Q: "س: ماذا يحدث إذا فقدت kapsul.txt؟",
+        faq2A: "ج: فقدان kapsul.txt يمنع استعادة السجل على جهاز آخر أو بعد مسح بيانات المتصفح.",
         faq3Q: "س: هل يظهر قبل الموعد؟",
-        faq3A: "ج: لا، يبقى مقفلاً حتى الموعد المحدد ويتطلب مفتاح الكبسولة.",
+        faq3A: "ج: يُقفل مفتاح AES إلى جولة drand؛ تغيير ساعة الجهاز لا يحرره، وقد يؤخر تعطل beacon الفتح.",
         faq4Q: "س: كيف أفتحه على جهاز آخر؟",
-        faq4A: "ج: حمّل kapsul.txt عبر تحميل الكبسولات ثم أدخل مفتاح الـ 64 رمزاً بعد انتهاء الوقت.",
+        faq4A: "ج: حمّل نسخة kapsul.txt على الجهاز الآخر. افتح الكبسولة بعد نشر جولة drand المستهدفة.",
         faq5Q: "س: كيف تعمل المناطق الزمنية وتغيير الساعة؟",
-        faq5A: "ج: تُعرض الأوقات حسب المنطقة الزمنية لجهازك بينما يعتمد الفتح على وقت خارجي موثق.",
+        faq5A: "ج: تُعرض التواريخ حسب منطقة جهازك؛ يعتمد القفل على جولة drand المستهدفة وليس على ساعة الجهاز.",
         contactBtnTitle: "📬 تواصل معنا",
         contactNoPanelText: "لا يملك مشروعنا أي لوحة إدارة أو وظيفة لتسجيل البيانات، ولهذا نضع معلومات التواصل الخارجية هنا؛ وأماننا عالٍ لدرجة إثبات انعدام البيانات: لا نجمع أي بيانات إطلاقاً!",
         contactTelegramLabel: "معرف تيليجرام:",
@@ -2975,7 +2814,7 @@
         btnCopyWallet: "📋 نسخ",
         donationCopiedMsg: "تم نسخ عنوان المحفظة — شكرًا لك على دعمك الكريم! 💛",
         sealedOk: "✅ تم ختم الكبسولة",
-        mustCopyWarn: "⚠️ الخطوة 1 — احفظ مفتاح الكبسولة: انسخ مفتاح الكبسولة واحفظه بأمان؛ لا يمكن الفتح بدونه ولا يمكن استعادته عند الفقدان.",
+        mustCopyWarn: "🔐 يُنشأ مفتاح AES على جهازك ويُقفل إلى جولة drand المحددة. احفظ نسخة الكبسولة بأمان؛ لا يُحفظ مفتاح منفصل.",
         txtAutoNotice: "⚠️ الخطوة 2 — احفظ الكبسولات: احتفظ بنسخة kapsul.txt في مكان آمن للفتح من جهاز آخر أو после مسح بيانات المتصفح.",
         btnDownloadNow: "💾 تنزيل الكبسولات",
         copyKeyBtn: "📋 نسخ مفتاح الكبسولة",
@@ -2990,7 +2829,8 @@
         statusOpen: "🔓 متاح للفتح",
         statusLocked: "🔒 مقفل",
         openBtn: "📜 قراءة الملاحظة",
-        timeReadyText: "انتهى الوقت! افتح بالمفتاح.",
+        timeReadyText: "حان وقت جولة drand المستهدفة. يمكن فتح الكبسولة بعد نشر المنارة.",
+        legacyCapsuleNotice: "هذه كبسولة قديمة لا تستخدم قفل drand. أعد ختمها لاستخدام القفل الزمني التشفيري.",
         remPrefix: "⏳ متبقي",
         remSuffix: "",
         badKey: "مفتاح الكبسولة غير صحيح أو تعذر فك التشفير."
@@ -3011,7 +2851,7 @@
         onboardingTitle: "Создайте капсулу безопасно за 3 шага",
         onboardingAria: "Шаги создания капсулы",
         onboardingStep1: "Выберите заметку и дату открытия.",
-        onboardingStep2: "Сохраните 64-символьный ключ отдельно.",
+        onboardingStep2: "Надёжно сохраните зашифрованную резервную копию капсулы.",
         onboardingStep3: "Храните резервную копию kapsul.txt в надёжном месте.",
         btnConfirmImport: "Подтвердить загрузку",
         btnCancelImport: "Отмена",
@@ -3026,7 +2866,7 @@
         sealBrokenBanner: "🔓 Печать снята — Послание из прошлого",
         btnSealAnotherAfterOpen: "✍️ Оставить новую заметку в будущее",
         timeSyncOk: "✅ Обновлено: Внешний источник времени проверен; защита от смены часов активна.",
-        timeSyncErr: "⚠️ Не удалось проверить внешнее время; проверьте подключение для безопасного открытия.",
+        timeSyncErr: "⚠️ Не удалось получить раунд drand. Возможно, он ещё не опубликован или сеть недоступна; заметка остаётся зашифрованной.",
         timeUnverifiedBadge: "🕒 Проверка времени",
         timeUnverifiedText: "Открытие заблокировано до проверки внешнего времени. Проверьте сеть и нажмите «Обновить время».",
         createTitle: "⏳ Создать капсулу ToNote",
@@ -3054,8 +2894,8 @@
         sealAnimSub: "Все шаги шифрования и сохранения выполнены.",
         confirmBannerTitle: "🎉 Запечатывание завершено — Итоговый отчёт",
         sumStepEncrypt: "Зашифровано локально через Web Crypto AES-256-GCM (ключ 256 бит + IV 96 бит).",
-        sumStepKeyCopied: "64-символьный ключ капсулы скопирован или сохранён.",
-        sumStepKeyNotCopied: "Внимание: 64-символьный ключ капсулы ещё не скопирован или не подтверждён.",
+        sumStepKeyCopied: "Ключ AES привязан к выбранному раунду drand.",
+        sumStepKeyNotCopied: "Ключ AES привязан к выбранному будущему раунду drand.",
         sumStepTxtManual: "Резервная копия капсул (kapsul.txt) скачана.",
         sumStepTxtPending: "Внимание: Резервная копия капсул (kapsul.txt) ещё не скачана.",
         capsuleUnlockTitleLabel: "Время открытия капсулы",
@@ -3066,7 +2906,7 @@
         summarySharedOk: "✅ Меню отправки открыто.",
         summaryCopiedOk: "✅ Текст карточки скопирован в буфер обмена.",
         listTitle: "⏳ Сохранённые капсулы ToNote",
-        listHelperNote: "• Ни мы, ни кто-либо другой не может прочитать заметку: Web Crypto локально создаёт случайный ключ AES-256-GCM (256 бит) и IV (96 бит), данные не уходят на сервер, а ключ не хранится в kapsul.txt.\n• Для открытия всегда нужен 64-символьный ключ.\n• Доступ только у вас: при потере ключа или kapsul.txt восстановление невозможно.",
+        listHelperNote: "• Заметка шифруется на устройстве. kapsul.txt содержит ключ AES, запечатанный для будущего раунда drand; сервер приложения не получает открытый текст или ключ.\n• После публикации целевого маяка любой с резервной копией капсулы сможет расшифровать её.\n• Храните kapsul.txt в безопасном месте; без файла запись нельзя восстановить.",
         filterAll: "Все",
         filterLocked: "Закрыто",
         filterUnlocked: "Открыто",
@@ -3091,35 +2931,35 @@
         navCreate: "Создать",
         navList: "Капсулы",
         aboutSummary: "🕰️ Зачем нужен ToNote? (FAQ)",
-        aboutBody: "ToNote — бесплатная зашифрованная капсула времени для ваших заметок до выбранного момента. Без кошелька и сервера; 64-символьный ключ обязателен всегда.",
+        aboutBody: "ToNote шифрует заметки на устройстве и привязывает ключ AES к выбранному будущему раунду drand. Заметка и открытый ключ не отправляются на сервер приложения.",
         superSecSummary: "🛡️ Супербезопасность",
-        superSecLead: "Никто посторонний не увидит — доступ только у вас",
-        superSecIntro: "Технически невозможно, чтобы мы или кто-либо другой увидели вашу заметку: шифрование идёт локально, данные не отправляются на сервер, а ключ не сохраняется.",
+        superSecLead: "Шифрование выполняется на устройстве",
+        superSecIntro: "Заметка и открытый ключ AES не отправляются на сервер приложения. Блокировка зависит от drand; после публикации маяка любой с резервной копией капсулы сможет открыть её.",
         secAesTitle: "Технические параметры AES-256-GCM:",
-        secAesBody: "Web Crypto API (`crypto.subtle`) генерирует случайный ключ 256 бит (32 байта) и IV 96 бит (12 байт); 64-символьный hex-ключ не входит в kapsul.txt.",
-        secB1Title: "Недоступно нам и посторонним:",
-        secB1Body: "Открытый текст и ключ не передаются на сервер; без записи и 64-символьного ключа прочитать заметку невозможно.",
-        secStrictKeyTitle: "Ключ обязателен всегда:",
-        secStrictKeyBody: "Открытие без ключа отсутствует — даже после срока нужен 64-символьный ключ капсулы.",
+        secAesBody: "Web Crypto создаёт случайный ключ AES-GCM длиной 256 бит и IV длиной 96 бит. Заметка шифруется локально, а ключ запечатывается для будущего раунда drand в резервной копии.",
+        secB1Title: "Сервер приложения не получает содержимое заметки:",
+        secB1Body: "Открытый текст и открытый ключ AES не отправляются на сервер приложения. После публикации целевого маяка любой с резервной копией сможет получить ключ.",
+        secStrictKeyTitle: "Ключ привязан к раунду drand:",
+        secStrictKeyBody: "Для расшифровки ключа AES нужна публичная подпись маяка будущего раунда drand, встроенная в tlock.",
         secLossTitle: "Без восстановления при потере:",
-        secLossBody: "Доступ только у вас. Потеря ключа означает невозможность расшифровки навсегда; потеря kapsul.txt — невозможность загрузить запись на другом устройстве или после очистки браузера.",
+        secLossBody: "Если потерять kapsul.txt, запись нельзя восстановить на другом устройстве или после очистки данных браузера.",
         secTimeSyncTitle: "Внешняя проверка времени:",
-        secTimeSyncBody: "Внешний источник времени и монотонный счётчик защищают от преждевременного открытия.",
+        secTimeSyncBody: "Ключ AES привязан к целевому раунду drand Quicknet; часы устройства не могут его раскрыть. Задержка маяка может отложить открытие.",
         secCryptoBoundTitle: "Криптографическая граница (блокировка в браузере):",
-        secCryptoBoundBody: "Блокировка в браузере работает на клиенте и не является time-lock puzzle; главная защита — сохранность ключа.",
-        secFooterNote: "Храните ключ капсулы и kapsul.txt в надёжных разных местах; при потере доступ не восстановить.",
-        secQ: "🔒 Как защищены заметки и ключ капсулы?",
-        secA: "Заметка шифруется локально через Web Crypto случайным ключом AES-256-GCM (256 бит) и IV (96 бит); ключ не хранится в kapsul.txt и без него не открывается.",
+        secCryptoBoundBody: "Шифрование выполняется в браузере; сервер не получает заметку или ключ. После публикации целевого раунда любой с резервной копией капсулы сможет её расшифровать; это не абсолютный контроль доступа.",
+        secFooterNote: "Храните резервную копию капсулы в безопасном месте. После публикации целевого раунда любой с копией сможет открыть заметку.",
+        secQ: "🔒 Как защищены заметки и блокировка drand?",
+        secA: "Заметки шифруются на устройстве с помощью Web Crypto AES-GCM; ключ AES привязывается через tlock к будущему раунду drand. Открытый текст и открытый ключ не отправляются серверу приложения.",
         faq1Q: "В: Бесплатно и без кошелька?",
         faq1A: "О: Да, полностью бесплатно и без криптокошелька.",
-        faq2Q: "В: Что если потерять ключ капсулы или kapsul.txt?",
-        faq2A: "О: Доступ только у вас. Без ключа расшифровка невозможна навсегда, а без kapsul.txt запись не восстановить на другом устройстве или после очистки браузера.",
+        faq2Q: "В: Что делать, если потерять kapsul.txt?",
+        faq2A: "О: Без kapsul.txt запись нельзя восстановить на другом устройстве или после очистки данных браузера.",
         faq3Q: "В: Видно до даты?",
-        faq3A: "О: Нет, до указанного времени закрыто и всегда требует ключ.",
+        faq3A: "О: Ключ AES запечатан для целевого раунда drand. Перевод часов устройства не раскрывает его; задержка маяка может отложить открытие.",
         faq4Q: "В: Как открыть на другом устройстве?",
-        faq4A: "О: Загрузите kapsul.txt через «Загрузить капсулы» и после срока введите 64-символьный ключ.",
+        faq4A: "О: Загрузите kapsul.txt на другом устройстве. Капсулу можно открыть после публикации целевого раунда drand.",
         faq5Q: "В: Часовые пояса и смена часов?",
-        faq5A: "О: Даты показаны в часовом поясе устройства, а блокировка опирается на проверенное внешнее время.",
+        faq5A: "О: Даты показываются в часовом поясе устройства; блокировка зависит от целевого раунда drand, а не от часов устройства.",
         contactBtnTitle: "📬 Контакты",
         contactNoPanelText: "У нашего проекта нет админ-панели и функций хранения данных пользователей — поэтому здесь указаны внешние контакты. Безопасность настолько высока, что это доказательство нулевых данных: мы не собираем никаких данных вообще!",
         contactTelegramLabel: "Telegram-адрес:",
@@ -3133,7 +2973,7 @@
         btnCopyWallet: "📋 Копировать",
         donationCopiedMsg: "Адрес кошелька скопирован — спасибо за вашу добрую поддержку! 💛",
         sealedOk: "✅ Капсула запечатана",
-        mustCopyWarn: "⚠️ ШАГ 1 — СОХРАНИТЕ КЛЮЧ КАПСУЛЫ: Скопируйте и надёжно сохраните ключ капсулы. Без него не открыть, при потере не восстановить.",
+        mustCopyWarn: "🔐 Ключ AES создаётся на устройстве и привязывается к выбранному раунду drand. Надёжно сохраните резервную копию капсулы; отдельный ключ не хранится.",
         txtAutoNotice: "⚠️ ШАГ 2 — СОХРАНИТЕ КАПСУЛЫ: Храните kapsul.txt в надёжном месте для открытия на другом устройстве или после очистки браузера.",
         btnDownloadNow: "💾 Скачать капсулы",
         copyKeyBtn: "📋 Скопировать ключ капсулы",
@@ -3148,7 +2988,8 @@
         statusOpen: "🔓 Открыто",
         statusLocked: "🔒 Закрыто",
         openBtn: "📜 Прочитать",
-        timeReadyText: "Время вышло! Откройте ключом.",
+        timeReadyText: "Наступило время целевого раунда drand. Капсулу можно открыть после публикации маяка.",
+        legacyCapsuleNotice: "Эта старая капсула не использует блокировку drand. Запечатайте её заново для криптографической блокировки.",
         remPrefix: "⏳",
         remSuffix: "осталось",
         badKey: "Неверный ключ капсулы или ошибка расшифровки."
@@ -3169,7 +3010,7 @@
         onboardingTitle: "分 3 步安全创建胶囊",
         onboardingAria: "创建胶囊的步骤",
         onboardingStep1: "选择便签和解锁日期。",
-        onboardingStep2: "将 64 位密钥保存在其他安全位置。",
+        onboardingStep2: "请妥善保存加密胶囊备份。",
         onboardingStep3: "将 kapsul.txt 备份保存在安全位置。",
         btnConfirmImport: "确认加载",
         btnCancelImport: "取消",
@@ -3184,7 +3025,7 @@
         sealBrokenBanner: "🔓 封印已开启 — 来自过去的留言",
         btnSealAnotherAfterOpen: "✍️ 再写一封未来便签",
         timeSyncOk: "✅ 已更新：已校验外部时间源，防调时保护已生效。",
-        timeSyncErr: "⚠️ 无法获取外部可信时间；请检查网络以确保解锁安全。",
+        timeSyncErr: "⚠️ 无法获取 drand 轮次。它可能尚未发布或网络不可用；便签仍保持加密。",
         timeUnverifiedBadge: "🕒 正在校验时间",
         timeUnverifiedText: "未校验外部时间前无法解锁。请检查网络并点击“更新时间”。",
         createTitle: "⏳ 创建新的 ToNote 胶囊",
@@ -3212,8 +3053,8 @@
         sealAnimSub: "所有封存与保存步骤已完成。",
         confirmBannerTitle: "🎉 封存操作已完成 — 结果摘要",
         sumStepEncrypt: "已通过 Web Crypto 在本地使用 AES-256-GCM（256 位密钥 + 96 位 IV）加密。",
-        sumStepKeyCopied: "已复制或确认保存 64 位胶囊密钥。",
-        sumStepKeyNotCopied: "提示：64 位胶囊密钥尚未复制或确认保存。",
+        sumStepKeyCopied: "AES 密钥已锁定到所选 drand 轮次。",
+        sumStepKeyNotCopied: "AES 密钥已锁定到所选的未来 drand 轮次。",
         sumStepTxtManual: "已下载胶囊备份 kapsul.txt。",
         sumStepTxtPending: "提示：尚未下载胶囊备份 kapsul.txt。",
         capsuleUnlockTitleLabel: "胶囊解锁时间",
@@ -3224,7 +3065,7 @@
         summarySharedOk: "✅ 已打开分享面板。",
         summaryCopiedOk: "✅ 已复制封印卡片文案。",
         listTitle: "⏳ 已保存的 ToNote 胶囊",
-        listHelperNote: "• 我们或任何人都绝不可能看到你的便签：Web Crypto 在本地生成随机 256 位 AES-GCM 密钥与 96 位 IV，不上传服务器，kapsul.txt 中也不含密钥。\n• 每次打开都必须输入 64 位胶囊密钥。\n• 访问权完全在你手中：丢失密钥或 kapsul.txt 将永远无法恢复。",
+        listHelperNote: "• 便签在你的设备上加密。kapsul.txt 包含锁定到未来 drand 轮次的 AES 密钥；应用服务器不会收到明文或密钥。\n• 目标信标发布后，任何持有胶囊备份的人都可以解密。\n• 请妥善备份 kapsul.txt；丢失后无法恢复记录。",
         filterAll: "全部",
         filterLocked: "已锁定",
         filterUnlocked: "已到期",
@@ -3249,35 +3090,35 @@
         navCreate: "新建便签",
         navList: "我的胶囊",
         aboutSummary: "🕰️ ToNote 有什么用？（常见问题）",
-        aboutBody: "ToNote 是免费的时间胶囊，用 AES-256 将便签锁定到指定日期。无需钱包或服务器，且始终必须使用 64 位胶囊密钥解密。",
+        aboutBody: "ToNote 在你的设备上加密便签，并将 AES 密钥锁定到所选的未来 drand 轮次。便签和明文密钥不会发送到应用服务器。",
         superSecSummary: "🛡️ 超级安全",
-        superSecLead: "他人绝不可见 — 访问权完全在你手中",
-        superSecIntro: "技术上我们或任何第三方都绝不可能看到你的便签内容：加密在本地完成，不上传服务器，也不保存密钥。",
+        superSecLead: "加密在你的设备上完成",
+        superSecIntro: "便签和明文 AES 密钥不会发送到应用服务器。时间锁依赖 drand；目标信标发布后，任何持有胶囊备份的人都可以打开。",
         secAesTitle: "AES-256-GCM 技术参数：",
-        secAesBody: "Web Crypto API (`crypto.subtle`) 本地生成随机 256 位（32 字节）密钥与 96 位（12 字节）IV；kapsul.txt 仅存密文，不包含 64 位十六进制密钥。",
-        secB1Title: "我们或他人绝不可见：",
-        secB1Body: "明文与密钥不会发送到任何服务器；没有密文记录与 64 位密钥，任何人都无法解密。",
-        secStrictKeyTitle: "始终必须使用密钥：",
-        secStrictKeyBody: "不支持无密钥解锁；即使到期，也必须输入 64 位胶囊密钥才能打开。",
+        secAesBody: "Web Crypto 会生成随机 256 位 AES-GCM 密钥和 96 位 IV。便签在本地加密，密钥通过 tlock 锁定到未来 drand 轮次并放入加密备份。",
+        secB1Title: "应用服务器不会收到便签内容：",
+        secB1Body: "明文和明文 AES 密钥不会发送到应用服务器。目标信标发布后，任何持有胶囊备份的人都可以取得密钥。",
+        secStrictKeyTitle: "密钥锁定到 drand 轮次：",
+        secStrictKeyBody: "解密 AES 密钥需要 tlock 中未来 drand 轮次的公开信标签名。",
         secLossTitle: "丢失即无法恢复：",
-        secLossBody: "访问权完全在你手中。丢失胶囊密钥将永远无法解密；丢失 kapsul.txt 则无法在其他设备或清除浏览器数据后恢复。",
+        secLossBody: "如果丢失 kapsul.txt，便无法在其他设备或清除浏览器数据后恢复记录。",
         secTimeSyncTitle: "外部时间校验：",
-        secTimeSyncBody: "外部时间源与单调计时器结合校验时间，防止调时提前解锁。",
+        secTimeSyncBody: "AES 密钥被锁定到指定的 drand Quicknet 轮次；修改设备时钟不会释放密钥。信标延迟可能推迟开启。",
         secCryptoBoundTitle: "密码学边界（浏览器端锁定）：",
-        secCryptoBoundBody: "浏览器端时间锁运行在客户端且并非密码学 time-lock puzzle；核心安全在于妥善保管 64 位密钥。",
-        secFooterNote: "请将胶囊密钥与 kapsul.txt 备份分开妥善保存；一旦丢失将永远无法访问。",
-        secQ: "🔒 便签与胶囊密钥如何受到保护？",
-        secA: "便签在本地通过 Web Crypto 使用随机 256 位（32 字节）AES-GCM 密钥与 96 位（12 字节）IV 加密，密钥与 kapsul.txt 分离，无密钥绝不可解密。",
+        secCryptoBoundBody: "加密在浏览器中完成，服务器不会收到便签或密钥。目标轮次发布后，任何持有胶囊备份的人都能解密；这不是绝对访问控制。",
+        secFooterNote: "请妥善保存胶囊备份。目标 drand 轮次发布后，任何持有备份的人都可以打开便签。",
+        secQ: "🔒 便签与 drand 时间锁如何受到保护？",
+        secA: "便签在设备上使用 Web Crypto AES-GCM 加密；AES 密钥通过 tlock 锁定到未来 drand 轮次。明文和明文密钥不会发送到应用服务器。",
         faq1Q: "问：是否免费？需要钱包吗？",
         faq1A: "答：完全免费，无需加密钱包。",
-        faq2Q: "问：丢失胶囊密钥或 kapsul.txt 会怎样？",
-        faq2A: "答：访问权完全在你手中。丢失密钥将永远无法解密；丢失 kapsul.txt 则无法在其他设备或清除浏览器数据后恢复。",
+        faq2Q: "问：丢失 kapsul.txt 会怎样？",
+        faq2A: "答：丢失 kapsul.txt 后，无法在其他设备或清除浏览器数据后恢复记录。",
         faq3Q: "问：到期前能看到吗？",
-        faq3A: "答：不能，到达指定日期和时间前处于锁定状态，且始终需要密钥。",
+        faq3A: "答：AES 密钥锁定到目标 drand 信标轮次。修改设备时钟不会释放密钥；信标延迟可能推迟开启。",
         faq4Q: "问：如何在其他设备上打开？",
-        faq4A: "答：通过“加载胶囊”载入 kapsul.txt，到期后输入 64 位胶囊密钥解密。",
+        faq4A: "答：在另一台设备上加载 kapsul.txt 备份。drand 发布目标轮次后即可打开胶囊。",
         faq5Q: "问：时区与修改系统时间如何处理？",
-        faq5A: "答：时间按设备时区显示，锁定状态依据外部校验时间，防止调时绕过。",
+        faq5A: "答：日期按设备时区显示；加密锁定依赖 drand 目标轮次，而非设备时钟。",
         contactBtnTitle: "📬 联系我们",
         contactNoPanelText: "本项目没有任何管理后台或存储记录数据的功能，因此在此提供外部联系方式；我们的安全级别堪比“零数据证明”：我们不收集任何数据！",
         contactTelegramLabel: "Telegram 地址：",
@@ -3291,7 +3132,7 @@
         btnCopyWallet: "📋 复制",
         donationCopiedMsg: "钱包地址已复制 — 感谢你的慷慨支持！💛",
         sealedOk: "✅ 胶囊已封存",
-        mustCopyWarn: "⚠️ 第 1 步 — 保存胶囊密钥：请复制并妥善保存此胶囊密钥；无密钥无法打开，丢失后无法恢复。",
+        mustCopyWarn: "🔐 AES 密钥在你的设备上生成，并锁定到所选 drand 轮次。请妥善保存胶囊备份；不会单独保存密钥。",
         txtAutoNotice: "⚠️ 第 2 步 — 保存胶囊：请妥善保存 kapsul.txt 备份，以便在其他设备打开或清除浏览器数据后恢复。",
         btnDownloadNow: "💾 下载胶囊",
         copyKeyBtn: "📋 复制胶囊密钥",
@@ -3306,7 +3147,8 @@
         statusOpen: "🔓 已到期",
         statusLocked: "🔒 已锁定",
         openBtn: "📜 读取便签",
-        timeReadyText: "时间已到！请输入密钥打开。",
+        timeReadyText: "目标 drand 轮次时间已到。信标发布后即可打开胶囊。",
+        legacyCapsuleNotice: "此旧胶囊未使用 drand 锁。请重新封存以使用密码学时间锁。",
         remPrefix: "⏳",
         remSuffix: "剩余",
         badKey: "胶囊密钥无效或解密失败。"
@@ -3428,9 +3270,7 @@
       const el = document.getElementById("listStatusBanner");
       if (!el) return;
       el.className = "status-banner " + (isWarn ? "status-banner-warn" : "status-banner-ok");
-      const btnHtml = withSyncBtn
-        ? `<div class="banner-action-row"><button type="button" class="btn btn-sm btn-outline" onclick="syncTrustedTime(true)">${escapeHtml(t("btnSyncTime"))}</button></div>`
-        : "";
+      const btnHtml = "";
       el.innerHTML = `<div>${escapeHtml(msg)}</div>${btnHtml}`;
       el.classList.remove("hidden");
 
@@ -3473,20 +3313,12 @@
       });
     }
 
-    function isKeyAcknowledged() {
-      const ackCb = document.getElementById("ackKeySavedCheckbox");
-      return Boolean(keyWasCopiedInFlow || (ackCb && ackCb.checked));
-    }
-
     function isBackupAcknowledged() {
       const ackCb = document.getElementById("ackBackupSavedCheckbox");
       return Boolean(txtExportedInFlow === "manual" || (ackCb && ackCb.checked));
     }
 
     function handleAckCheckboxChange() {
-      if (isKeyAcknowledged()) {
-        document.getElementById("step1Reminder")?.classList.add("hidden");
-      }
       if (currentSealStep === 3) {
         renderConfirmationSummary();
       }
@@ -3499,11 +3331,6 @@
       const cardMetaEl = document.getElementById("shareCardMeta");
       if (!listEl) return;
 
-      const keyOk = isKeyAcknowledged();
-      const keyLineText = keyOk ? t("sumStepKeyCopied") : t("sumStepKeyNotCopied");
-      const keyMarkClass = keyOk ? "ok-mark" : "warn-mark";
-      const keyMarkChar = keyOk ? "✓" : "!";
-
       const isTxtDownloaded = isBackupAcknowledged();
       const txtLineText = isTxtDownloaded ? t("sumStepTxtManual") : t("sumStepTxtPending");
       const txtMarkClass = isTxtDownloaded ? "ok-mark" : "warn-mark";
@@ -3511,7 +3338,7 @@
 
       const rowsHtml = [
         `<li><span class="ok-mark">✓</span><span>${escapeHtml(t("sumStepEncrypt"))}</span></li>`,
-        `<li><span class="${keyMarkClass}">${keyMarkChar}</span><span>${escapeHtml(keyLineText)}</span></li>`,
+        `<li><span class="ok-mark">✓</span><span>${escapeHtml(t("sumStepKeyCopied"))}</span></li>`,
         `<li><span class="${txtMarkClass}">${txtMarkChar}</span><span>${escapeHtml(txtLineText)}</span></li>`
       ];
 
@@ -3532,10 +3359,6 @@
 
     function goToSealStep(step) {
       const targetStep = [1, 2, 3].includes(step) ? step : 1;
-      const reminderEl = document.getElementById("step1Reminder");
-      if (targetStep >= 2 && !isKeyAcknowledged() && reminderEl) {
-        reminderEl.classList.remove("hidden");
-      }
 
       currentSealStep = targetStep;
       document.getElementById("stepPanel1").classList.toggle("hidden", currentSealStep !== 1);
@@ -3553,17 +3376,12 @@
     function resetCreateFlow() {
       latestSealedRecord = null;
       currentSealStep = 1;
-      keyWasCopiedInFlow = false;
       txtExportedInFlow = false;
-      const ackKeyCb = document.getElementById("ackKeySavedCheckbox");
       const ackBackupCb = document.getElementById("ackBackupSavedCheckbox");
-      if (ackKeyCb) ackKeyCb.checked = false;
       if (ackBackupCb) ackBackupCb.checked = false;
       clearFormNotice();
-      document.getElementById("copyStatus").textContent = "";
       document.getElementById("step2ExportStatus").textContent = "";
       document.getElementById("summaryShareStatus").textContent = "";
-      document.getElementById("step1Reminder").classList.add("hidden");
       document.getElementById("createStepsStage").classList.remove("active");
       document.getElementById("createFormStage").classList.remove("hidden");
       updateMessageCounter();
@@ -3622,20 +3440,20 @@
       try {
         const parsed = JSON.parse(localStorage.getItem(DB_STORAGE_KEY));
         if (!Array.isArray(parsed)) return [];
-        return parsed.map(item => ({
-          ...item,
-          unlockKey: ""
-        }));
+        return parsed.map(item => {
+          const { unlockKey, ownerToken, ...record } = item;
+          return record;
+        });
       } catch {
         return [];
       }
     }
 
     function saveDatabase(records) {
-      const sanitized = records.slice(0, MAX_CAPSULES_COUNT).map(item => ({
-        ...item,
-        unlockKey: ""
-      }));
+      const sanitized = records.slice(0, MAX_CAPSULES_COUNT).map(item => {
+        const { unlockKey, ownerToken, ...record } = item;
+        return record;
+      });
       localStorage.setItem(DB_STORAGE_KEY, JSON.stringify(sanitized));
     }
 
@@ -3669,7 +3487,6 @@
       if (viewName === "list") {
         bindCapsuleDelegation();
         renderCapsules();
-        syncTrustedTime(false);
       } else if (tickerInterval) {
         clearInterval(tickerInterval);
         tickerInterval = null;
@@ -3679,7 +3496,7 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    async function encryptMessage(plainText) {
+    async function encryptMessage(plainText, unlockRound) {
       const rawKey = crypto.getRandomValues(new Uint8Array(32));
       const iv = crypto.getRandomValues(new Uint8Array(12));
       const cryptoKey = await crypto.subtle.importKey("raw", rawKey, "AES-GCM", false, ["encrypt"]);
@@ -3695,8 +3512,8 @@
         binary += String.fromCharCode(combined[i]);
       }
       const cipherBase64 = btoa(binary);
-      const unlockKeyHex = Array.from(rawKey).map(b => b.toString(16).padStart(2, "0")).join("");
-      return { cipherBase64, unlockKeyHex };
+      const lockedKey = await Tlock.timelockEncrypt(unlockRound, Tlock.Buffer.from(rawKey), drandClient);
+      return { cipherBase64, lockedKey };
     }
 
     async function decryptMessage(cipherBase64, unlockKeyHex) {
@@ -3751,44 +3568,6 @@
       } else {
         statusEl.style.color = "var(--warn)";
         donationToastKey = "copyManualFallback";
-        statusEl.textContent = t("copyManualFallback");
-      }
-    }
-
-    function selectGeneratedKeyFallback(text) {
-      const inputEl = document.getElementById("generatedKeyInput");
-      if (inputEl) {
-        inputEl.value = text;
-        inputEl.focus();
-        inputEl.select();
-        inputEl.setSelectionRange(0, text.length);
-      }
-      try {
-        return !!document.execCommand("copy");
-      } catch {
-        return false;
-      }
-    }
-
-    async function copyKeyOnly() {
-      if (!latestSealedRecord) return;
-      const keyHex = latestSealedRecord.unlockKey;
-      const statusEl = document.getElementById("copyStatus");
-
-      let copied = await copyPlainText(keyHex);
-      if (!copied) {
-        copied = selectGeneratedKeyFallback(keyHex);
-      }
-
-      if (copied) {
-        keyWasCopiedInFlow = true;
-        const ackKeyCb = document.getElementById("ackKeySavedCheckbox");
-        if (ackKeyCb) ackKeyCb.checked = true;
-        document.getElementById("step1Reminder").classList.add("hidden");
-        statusEl.style.color = "var(--success)";
-        statusEl.textContent = t("copiedOk");
-      } else {
-        statusEl.style.color = "var(--warn)";
         statusEl.textContent = t("copyManualFallback");
       }
     }
@@ -3860,7 +3639,9 @@
         `OLUSTURMA_TS: ${item.createdAt}`,
         `ACILIS_TS: ${item.unlockAt}`,
         `ACILIS_TARIHI_UTC: ${new Date(item.unlockAt).toISOString()}`,
+        `DRAND_TURU: ${item.unlockRound}`,
         `SIFRELI_VERI: ${item.cipherText}`,
+        `KILITLI_ANAHTAR_BASE64: ${encodeTextBase64(item.lockedKey)}`,
         ""
       ];
 
@@ -3901,7 +3682,7 @@
       showListBanner(ok ? t("shareCopiedMsg") : t("copyManualFallback"), !ok, false, ok);
     }
 
-    // Zaman damgası ve dış zaman doğrulaması olduğu gibi korunuyor
+    // The key stays encrypted until the selected drand beacon round is published.
     async function sealMessage() {
       const titleInput = document.getElementById("titleInput");
       const unlockInput = document.getElementById("unlockInput");
@@ -3932,43 +3713,60 @@
         return;
       }
 
-      let verifiedNow = getVerifiedNowMs();
-      if (verifiedNow === null) {
-        verifiedNow = await syncTrustedTime(false);
-      }
-      if (verifiedNow === null) {
-        showFormNotice(t("timeSyncErr"), unlockInput);
-        return;
-      }
-
-      const unlockTime = new Date(unlockStr).getTime();
-      if (isNaN(unlockTime) || unlockTime <= verifiedNow) {
+      const requestedUnlockTime = new Date(unlockStr).getTime();
+      if (isNaN(requestedUnlockTime) || requestedUnlockTime <= Date.now()) {
         showFormNotice(t("errPastDate"), unlockInput);
         return;
       }
-      const maxAllowedMs = verifiedNow + MAX_FUTURE_YEARS * 365.25 * 24 * 60 * 60 * 1000;
-      if (unlockTime > maxAllowedMs) {
+      const maxAllowedMs = Date.now() + MAX_FUTURE_YEARS * 365.25 * 24 * 60 * 60 * 1000;
+      if (requestedUnlockTime > maxAllowedMs) {
         showFormNotice(t("errFarFutureDate"), unlockInput);
         return;
       }
 
-      const { cipherBase64, unlockKeyHex } = await encryptMessage(body);
-      const id = "KPS-" + Date.now().toString(36).toUpperCase();
+      const unlockRound = getDrandRoundForTime(requestedUnlockTime);
+      const unlockTime = Tlock.roundTime(DRAND_CHAIN_INFO, unlockRound);
+      let latestBeacon;
+      try {
+        latestBeacon = await drandClient.latest();
+      } catch (error) {
+        showFormNotice(t("timeSyncErr"), unlockInput);
+        return;
+      }
+      if (unlockRound <= latestBeacon.round) {
+        showFormNotice(t("errPastDate"), unlockInput);
+        return;
+      }
+
+      let encrypted;
+      try {
+        encrypted = await encryptMessage(body, unlockRound);
+        latestBeacon = await drandClient.latest();
+      } catch {
+        showFormNotice(t("timeSyncErr"), unlockInput);
+        return;
+      }
+      if (unlockRound <= latestBeacon.round) {
+        showFormNotice(t("errPastDate"), unlockInput);
+        return;
+      }
+
+      const id = "KPS-" + Array.from(crypto.getRandomValues(new Uint8Array(8)))
+        .map(byte => byte.toString(16).padStart(2, "0"))
+        .join("")
+        .toUpperCase();
 
       const record = {
         id,
         title,
-        createdAt: verifiedNow,
+        createdAt: Date.now(),
         unlockAt: unlockTime,
-        unlockKey: "",
-        cipherText: cipherBase64
+        unlockRound,
+        cipherText: encrypted.cipherBase64,
+        lockedKey: encrypted.lockedKey
       };
 
-      latestSealedRecord = {
-        ...record,
-        unlockKey: unlockKeyHex
-      };
-      keyWasCopiedInFlow = false;
+      latestSealedRecord = record;
       txtExportedInFlow = false;
 
       const db = getDatabase();
@@ -3976,11 +3774,8 @@
       saveDatabase(db);
 
       document.body.classList.remove("composer-focused");
-      document.getElementById("generatedKeyInput").value = unlockKeyHex;
-      document.getElementById("copyStatus").textContent = "";
       document.getElementById("step2ExportStatus").textContent = "";
       document.getElementById("summaryShareStatus").textContent = "";
-      document.getElementById("step1Reminder").classList.add("hidden");
       document.getElementById("sealedUnlockMeta").textContent =
         `${t("unlockTimeLabel")} ${formatDateTimeInDeviceTz(unlockTime, currentLang)}`;
 
@@ -4020,7 +3815,9 @@
         lines.push(`OLUSTURMA_TS: ${item.createdAt}`);
         lines.push(`ACILIS_TS: ${item.unlockAt}`);
         lines.push(`ACILIS_TARIHI_UTC: ${new Date(item.unlockAt).toISOString()}`);
+        lines.push(`DRAND_TURU: ${item.unlockRound}`);
         lines.push(`SIFRELI_VERI: ${item.cipherText}`);
+        lines.push(`KILITLI_ANAHTAR_BASE64: ${encodeTextBase64(item.lockedKey)}`);
         lines.push("");
       });
 
@@ -4071,15 +3868,23 @@
           const id = /^[A-Za-z0-9_-]{3,40}$/.test(rawId) ? rawId : "";
           const title = getField("BASLIK").slice(0, 160);
           const rawCreated = Number(getField("OLUSTURMA_TS"));
-          const rawUnlock = Number(getField("ACILIS_TS"));
+          const unlockRound = Number(getField("DRAND_TURU"));
           const cipherText = getField("SIFRELI_VERI");
+          let lockedKey = "";
+          try {
+            lockedKey = decodeTextBase64(getField("KILITLI_ANAHTAR_BASE64"));
+          } catch {
+            lockedKey = "";
+          }
 
-          const unlockAt = isReasonableTimestamp(rawUnlock) ? rawUnlock : NaN;
-          const createdAt = isReasonableTimestamp(rawCreated) ? rawCreated : (getVerifiedNowMs() || Date.now());
+          const unlockAt = Number.isSafeInteger(unlockRound) && unlockRound > 0
+            ? Tlock.roundTime(DRAND_CHAIN_INFO, unlockRound)
+            : NaN;
+          const createdAt = isReasonableTimestamp(rawCreated) ? rawCreated : Date.now();
           const validBase64 = isValidCipherBase64(cipherText);
 
-          if (id && !isNaN(unlockAt) && validBase64) {
-            records.push({ id, title: title || "Capsule", createdAt, unlockAt, unlockKey: "", cipherText });
+          if (id && isReasonableTimestamp(unlockAt) && validBase64 && lockedKey.startsWith("-----BEGIN AGE ENCRYPTED FILE-----")) {
+            records.push({ id, title: title || "Capsule", createdAt, unlockAt, unlockRound, cipherText, lockedKey });
           } else {
             invalid++;
           }
@@ -4121,10 +3926,12 @@
           }
         } else {
           const prevUnlock = db[existingIndex].unlockAt;
-          const cipherChanged = db[existingIndex].cipherText !== record.cipherText;
+          const cipherChanged = db[existingIndex].cipherText !== record.cipherText ||
+            db[existingIndex].lockedKey !== record.lockedKey;
           db[existingIndex].cipherText = record.cipherText;
+          db[existingIndex].lockedKey = record.lockedKey;
           db[existingIndex].unlockAt = record.unlockAt;
-          db[existingIndex].unlockKey = "";
+          db[existingIndex].unlockRound = record.unlockRound;
           if (record.title) db[existingIndex].title = record.title;
           if (cipherChanged) delete decryptedCacheMap[record.id];
           if (prevUnlock !== record.unlockAt) dateChangedCount++;
@@ -4181,7 +3988,6 @@
     }
 
     function confirmDeleteCapsule(id) {
-      delete inlinePromptOpenMap[id];
       delete deleteConfirmOpenMap[id];
       delete decryptedCacheMap[id];
       delete cardNoticeMap[id];
@@ -4223,9 +4029,8 @@
       `;
     }
 
-    function renderCapsuleBodyHtml(item, verifiedNow) {
+    function renderCapsuleBodyHtml(item, now) {
       const safeId = escapeHtml(item.id);
-      const showInline = Boolean(inlinePromptOpenMap[item.id]);
       const showDelConfirm = Boolean(deleteConfirmOpenMap[item.id]);
       const cachedPlain = decryptedCacheMap[item.id];
       const cardNotice = cardNoticeMap[item.id];
@@ -4234,94 +4039,77 @@
         ? `<div class="inline-key-error">${escapeHtml(cardNotice)}</div>`
         : "";
 
-      if (verifiedNow === null) {
+      if (cachedPlain !== undefined) {
         return `
-          <div class="capsule-actions" style="justify-content:space-between;">
-            <small style="color:var(--warn);">${escapeHtml(t("timeUnverifiedText"))}</small>
-            <div class="capsule-actions">
-              <button type="button" class="btn btn-sm btn-danger-outline" data-action="ask-delete" data-id="${safeId}">${escapeHtml(t("btnDelete"))}</button>
+          <div class="decrypted-box">
+            <div class="decrypted-banner">
+              <span>${escapeHtml(t("sealBrokenBanner"))}</span>
             </div>
+            <div class="decrypted-msg">${escapeHtml(cachedPlain)}</div>
           </div>
-          ${noticeHtml}
-          ${showDelConfirm ? renderDeleteConfirmHtml(item.id) : ""}
-        `;
-      }
-
-      if (verifiedNow >= item.unlockAt) {
-        if (cachedPlain !== undefined) {
-          return `
-            <div class="decrypted-box">
-              <div class="decrypted-banner">
-                <span>${escapeHtml(t("sealBrokenBanner"))}</span>
-              </div>
-              <div class="decrypted-msg">${escapeHtml(cachedPlain)}</div>
-            </div>
-            <div class="capsule-actions" style="margin-top:8px;">
-              <button type="button" class="btn btn-sm" data-action="new-after-open" data-id="${safeId}">${escapeHtml(t("btnSealAnotherAfterOpen"))}</button>
-              <button type="button" class="btn btn-sm btn-outline" data-action="hide-note" data-id="${safeId}">${escapeHtml(t("btnHideNote"))}</button>
-              ${renderSecondaryActionsHtml(item)}
-            </div>
-            ${noticeHtml}
-            ${showDelConfirm ? renderDeleteConfirmHtml(item.id) : ""}
-          `;
-        }
-
-        return `
-          <div class="capsule-actions">
-            <button type="button" class="btn btn-sm" data-action="open" data-id="${safeId}">${escapeHtml(t("openBtn"))}</button>
+          <div class="capsule-actions" style="margin-top:8px;">
+            <button type="button" class="btn btn-sm" data-action="new-after-open" data-id="${safeId}">${escapeHtml(t("btnSealAnotherAfterOpen"))}</button>
+            <button type="button" class="btn btn-sm btn-outline" data-action="hide-note" data-id="${safeId}">${escapeHtml(t("btnHideNote"))}</button>
             ${renderSecondaryActionsHtml(item)}
           </div>
           ${noticeHtml}
-          ${showInline ? renderInlineKeyBoxHtml(item.id) : ""}
           ${showDelConfirm ? renderDeleteConfirmHtml(item.id) : ""}
         `;
       }
 
+      if (!item.lockedKey) {
+        return `
+          <div class="capsule-actions">
+            <small style="color:var(--warn);">${escapeHtml(t("legacyCapsuleNotice"))}</small>
+            ${renderSecondaryActionsHtml(item)}
+          </div>
+          ${noticeHtml}
+          ${showDelConfirm ? renderDeleteConfirmHtml(item.id) : ""}
+        `;
+      }
+
+      const unlockAction = now >= item.unlockAt
+        ? `<button type="button" class="btn btn-sm" data-action="open" data-id="${safeId}">${escapeHtml(t("openBtn"))}</button>`
+        : "";
       return `
-        <div class="capsule-actions">
-          <button type="button" class="btn btn-sm btn-outline" data-action="export-one" data-id="${safeId}">${escapeHtml(t("btnExportSingle"))}</button>
-          <button type="button" class="btn btn-sm btn-outline" data-action="share-one" data-id="${safeId}">${escapeHtml(t("btnShareInvite"))}</button>
-          <button type="button" class="btn btn-sm btn-danger-outline" data-action="ask-delete" data-id="${safeId}">${escapeHtml(t("btnDelete"))}</button>
-        </div>
-        ${noticeHtml}
-        ${showDelConfirm ? renderDeleteConfirmHtml(item.id) : ""}
-      `;
+          <div class="capsule-actions">
+            ${unlockAction}
+            ${renderSecondaryActionsHtml(item)}
+          </div>
+          ${noticeHtml}
+          ${showDelConfirm ? renderDeleteConfirmHtml(item.id) : ""}
+        `;
     }
 
-    function updateCapsuleStatusBadge(id, isTimeVerified, isUnlocked) {
+    function updateCapsuleStatusBadge(id, isUnlocked) {
       const badgeEl = document.getElementById("status-badge-" + id);
       if (!badgeEl) return;
-      badgeEl.className = "badge " + (!isTimeVerified ? "badge-sync-warn" : (isUnlocked ? "badge-open" : "badge-locked"));
-      badgeEl.textContent = !isTimeVerified ? t("timeUnverifiedBadge") : (isUnlocked ? t("statusOpen") : t("statusLocked"));
+      badgeEl.className = "badge " + (isUnlocked ? "badge-open" : "badge-locked");
+      badgeEl.textContent = isUnlocked ? t("statusOpen") : t("statusLocked");
     }
 
     function ensureTickerRunning() {
       if (tickerInterval) return;
       const updateTickers = () => {
         if (document.hidden || document.getElementById("view-list").classList.contains("hidden")) return;
-        const now = getVerifiedNowMs();
+        const now = Date.now();
         currentFilteredList.forEach(item => {
           const el = document.getElementById("cd-" + item.id);
           if (!el) return;
-          if (now === null) {
-            el.textContent = t("timeUnverifiedBadge");
-            updateCapsuleStatusBadge(item.id, false, false);
-            return;
-          }
           const diff = Math.floor((item.unlockAt - now) / 1000);
           if (diff <= 0) {
-            updateCapsuleStatusBadge(item.id, true, true);
+            updateCapsuleStatusBadge(item.id, decryptedCacheMap[item.id] !== undefined);
             if (el.dataset.done !== "1") {
               el.dataset.done = "1";
               el.textContent = t("timeReadyText");
               const bodyDiv = document.getElementById("body-" + item.id);
-              if (bodyDiv && !bodyDiv.querySelector(".decrypted-msg")) {
+              if (bodyDiv && !decryptedCacheMap[item.id]) {
                 bodyDiv.innerHTML = renderCapsuleBodyHtml(item, now);
               }
             }
           } else {
             el.dataset.done = "0";
-            updateCapsuleStatusBadge(item.id, true, false);
+            updateCapsuleStatusBadge(item.id, decryptedCacheMap[item.id] !== undefined);
             const d = Math.floor(diff / 86400);
             const h = Math.floor((diff % 86400) / 3600);
             const m = Math.floor((diff % 3600) / 60);
@@ -4340,10 +4128,6 @@
       const searchVal = (document.getElementById("capsuleSearchInput")?.value || "").trim().toLowerCase();
       document.getElementById("capsuleCount").textContent = db.length;
 
-      if (lastTimeSyncError && getVerifiedNowMs() === null) {
-        showListBanner(t("timeSyncErr"), true, true, false);
-      }
-
       if (!db.length) {
         currentFilteredList = [];
         if (tickerInterval) {
@@ -4354,14 +4138,14 @@
         return;
       }
 
-      const verifiedNow = getVerifiedNowMs();
+      const now = Date.now();
       const filtered = db.filter(item => {
         if (searchVal) {
           const hayTitle = (item.title || "").toLowerCase();
           if (!hayTitle.includes(searchVal)) return false;
         }
-        if (currentFilter === "all" || verifiedNow === null) return true;
-        const isUnlocked = verifiedNow >= item.unlockAt;
+        if (currentFilter === "all") return true;
+        const isUnlocked = decryptedCacheMap[item.id] !== undefined;
         if (currentFilter === "locked" && isUnlocked) return false;
         if (currentFilter === "unlocked" && !isUnlocked) return false;
         return true;
@@ -4376,24 +4160,15 @@
 
       container.innerHTML = filtered.map(item => {
         const safeId = escapeHtml(item.id);
-        const isTimeVerified = verifiedNow !== null;
-        const isUnlocked = isTimeVerified && verifiedNow >= item.unlockAt;
-
-        const statusBadgeClass = !isTimeVerified
-          ? "badge-sync-warn"
-          : (isUnlocked ? "badge-open" : "badge-locked");
-        const statusBadgeText = !isTimeVerified
-          ? t("timeUnverifiedBadge")
-          : (isUnlocked ? t("statusOpen") : t("statusLocked"));
+        const isUnlocked = decryptedCacheMap[item.id] !== undefined;
+        const statusBadgeClass = isUnlocked ? "badge-open" : "badge-locked";
+        const statusBadgeText = isUnlocked ? t("statusOpen") : t("statusLocked");
 
         return `
           <div class="capsule-item" id="item-${safeId}">
             <div class="capsule-head">
               <h3>${escapeHtml(item.title)}</h3>
               <div class="badge-group">
-                <span class="badge badge-key-req">
-                  ${escapeHtml(t("badgeKeyRequired"))}
-                </span>
                 <span class="badge ${statusBadgeClass}" id="status-badge-${safeId}">
                   ${escapeHtml(statusBadgeText)}
                 </span>
@@ -4405,7 +4180,7 @@
             </div>
             <div class="countdown" id="cd-${safeId}"></div>
             <div id="body-${safeId}">
-              ${renderCapsuleBodyHtml(item, verifiedNow)}
+              ${renderCapsuleBodyHtml(item, now)}
             </div>
           </div>
         `;
@@ -4414,86 +4189,27 @@
       ensureTickerRunning();
     }
 
-    function renderInlineKeyBoxHtml(id) {
-      const safeId = escapeHtml(id);
-      return `
-        <div class="inline-key-box" id="inline-box-${safeId}">
-          <label for="inline-key-${safeId}">${escapeHtml(t("inlineKeyLabel"))}</label>
-          <input type="text" id="inline-key-${safeId}" class="ltr-force" placeholder="0123456789abcdef..." />
-          <div class="capsule-actions">
-            <button type="button" class="btn btn-sm" data-action="submit-key" data-id="${safeId}">${escapeHtml(t("btnInlineUnlock"))}</button>
-            <button type="button" class="btn btn-sm btn-outline" data-action="cancel-key" data-id="${safeId}">${escapeHtml(t("btnCancel"))}</button>
-          </div>
-          <div id="inline-err-${safeId}" class="inline-key-error hidden"></div>
-        </div>
-      `;
-    }
-
-    function cancelInlineKey(id) {
-      delete inlinePromptOpenMap[id];
-      const box = document.getElementById("inline-box-" + id);
-      if (box) box.remove();
-    }
-
-    async function submitInlineKey(id) {
-      let verifiedNow = getVerifiedNowMs();
-      if (verifiedNow === null) {
-        verifiedNow = await syncTrustedTime(true);
-      }
+    async function openCapsuleInList(id) {
       const db = getDatabase();
       const item = db.find(x => x.id === id);
-      const inputEl = document.getElementById("inline-key-" + id);
-      const errEl = document.getElementById("inline-err-" + id);
-      if (!item || !inputEl) return;
-
-      if (verifiedNow === null || verifiedNow < item.unlockAt) {
-        if (errEl) {
-          errEl.textContent = verifiedNow === null ? t("timeSyncErr") : t("statusLocked");
-          errEl.classList.remove("hidden");
-        }
+      if (!item) {
+        renderCapsules();
+        return;
+      }
+      if (!item.lockedKey) {
+        cardNoticeMap[id] = t("legacyCapsuleNotice");
+        renderCapsules();
         return;
       }
 
       try {
-        const plain = await decryptMessage(item.cipherText, inputEl.value.trim());
-        delete inlinePromptOpenMap[id];
+        const key = await Tlock.timelockDecrypt(item.lockedKey, drandClient);
+        decryptedCacheMap[id] = await decryptMessage(item.cipherText, key.toString("hex"));
         delete cardNoticeMap[id];
-        decryptedCacheMap[id] = plain;
-        renderCapsules();
       } catch {
-        if (errEl) {
-          errEl.textContent = t("badKey");
-          errEl.classList.remove("hidden");
-        }
+        cardNoticeMap[id] = t("timeSyncErr");
       }
-    }
-
-    async function openCapsuleInList(id) {
-      let verifiedNow = getVerifiedNowMs();
-      if (verifiedNow === null) {
-        verifiedNow = await syncTrustedTime(true);
-      }
-      if (verifiedNow === null) {
-        renderCapsules();
-        return;
-      }
-
-      const db = getDatabase();
-      const item = db.find(x => x.id === id);
-      if (!item || verifiedNow < item.unlockAt) {
-        renderCapsules();
-        return;
-      }
-
-      const bodyEl = document.getElementById("body-" + id);
-      if (!bodyEl) return;
-
-      inlinePromptOpenMap[id] = true;
-      if (!document.getElementById("inline-box-" + id)) {
-        bodyEl.insertAdjacentHTML("beforeend", renderInlineKeyBoxHtml(id));
-      }
-      const inputEl = document.getElementById("inline-key-" + id);
-      if (inputEl) inputEl.focus();
+      renderCapsules();
     }
 
     function bindCapsuleDelegation() {
@@ -4509,8 +4225,6 @@
         if (!id) return;
 
         if (action === "open") openCapsuleInList(id);
-        else if (action === "submit-key") submitInlineKey(id);
-        else if (action === "cancel-key") cancelInlineKey(id);
         else if (action === "export-one") exportSingleCapsuleTxt(id);
         else if (action === "share-one") shareCapsuleInvite(id);
         else if (action === "ask-delete") requestDeleteCapsule(id);
@@ -4621,7 +4335,6 @@
         navigator.serviceWorker.register("./sw.js").catch(() => {});
       }
 
-      await syncTrustedTime(false);
       updateSelectedDateSummary();
 
       if (!document.getElementById("view-list").classList.contains("hidden")) {
