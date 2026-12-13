@@ -1,0 +1,3560 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob:; connect-src 'self' https://api.drand.sh; img-src 'self' data: blob:;" />
+  <meta name="theme-color" content="#0b0f19" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <title data-i18n="appTitle">ToNote — Zamana Mühürlenen Şifreli Notlar</title>
+  <meta id="metaDescription" name="description" content="Notunu cihazında şifrele, zaman kilidiyle koru ve kapsuller.txt ile kapsul-yedek-<id>.txt yedeklerini sakla." />
+  <meta id="ogTitle" property="og:title" content="ToNote — Zamana Mühürlenen Şifreli Notlar" />
+  <meta id="ogDescription" property="og:description" content="Notunu cihazında şifrele, zaman kilidiyle koru ve kapsuller.txt ile kapsul-yedek-<id>.txt yedeklerini sakla." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://tonote.org/" />
+  <meta property="og:image" content="https://tonote.org/tonote-preview.gif" />
+  <meta property="og:image:secure_url" content="https://tonote.org/tonote-preview.gif" />
+  <meta property="og:image:type" content="image/gif" />
+  <meta property="og:image:width" content="640" />
+  <meta property="og:image:height" content="360" />
+  <meta property="og:image:alt" content="ToNote — Seal Your Note Into Time" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta id="twitterTitle" name="twitter:title" content="ToNote — Zamana Mühürlenen Şifreli Notlar" />
+  <meta id="twitterDescription" name="twitter:description" content="Notunu cihazında şifrele, zaman kilidiyle koru ve kapsuller.txt ile kapsul-yedek-<id>.txt yedeklerini sakla." />
+  <meta name="twitter:image" content="https://tonote.org/tonote-preview.gif" />
+  <meta name="twitter:image:alt" content="ToNote — Seal Your Note Into Time" />
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --surface: #131a2a;
+      --surface-2: #1a2338;
+      --border: #26324d;
+      --primary: #f59e0b;
+      --primary-hover: #fbbf24;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --success: #10b981;
+      --warn: #fbbf24;
+      --danger: #f87171;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :focus-visible {
+      outline: 3px solid rgba(251, 191, 36, 0.95);
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: fixed;
+      left: 12px;
+      top: -60px;
+      z-index: 200;
+      background: #fde68a;
+      color: #0b0f19;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-weight: 800;
+      transition: top 0.15s ease;
+    }
+
+    .skip-link:focus {
+      top: 12px;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #172036 0%, var(--bg) 65%);
+      color: var(--text);
+      min-height: 100dvh;
+      padding-bottom: 96px;
+      line-height: 1.5;
+    }
+
+    body.home-active,
+    body.step2-active {
+      padding-bottom: 24px;
+    }
+
+    .ltr-force {
+      direction: ltr;
+      unicode-bidi: isolate;
+      text-align: left;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 16px 16px 0;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      cursor: pointer;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: linear-gradient(145deg, #1d2740, #0f1524);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-logo svg {
+      width: 25px;
+      height: 25px;
+    }
+
+    .brand h1 {
+      font-size: 1.18rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand p {
+      font-size: 0.74rem;
+      color: var(--primary);
+      font-weight: 500;
+    }
+
+    .header-controls {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+    }
+
+    .install-app-btn {
+      background: rgba(245, 158, 11, 0.12);
+      color: #fde68a;
+      border: 1px solid rgba(245, 158, 11, 0.38);
+      border-radius: 9px;
+      padding: 5px 8px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .tz-pill {
+      font-size: 0.68rem;
+      color: var(--muted);
+      background: rgba(26, 35, 56, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px 8px;
+      white-space: nowrap;
+      direction: ltr;
+    }
+
+    select.lang-select {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .hero-showcase {
+      position: relative;
+      min-height: 340px;
+      max-height: 440px;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      background:
+        radial-gradient(circle at 75% 25%, rgba(245, 158, 11, 0.22), transparent 48%),
+        radial-gradient(circle at 20% 80%, rgba(56, 189, 248, 0.12), transparent 52%),
+        linear-gradient(155deg, #10182b 0%, #070a12 100%);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      margin-bottom: 14px;
+    }
+
+    .hero-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 42%;
+      filter: saturate(1.06) contrast(1.03);
+      z-index: 0;
+    }
+
+    .hero-overlay {
+      position: relative;
+      z-index: 1;
+      padding: 36px 20px 22px;
+      background: linear-gradient(
+        to top,
+        rgba(7, 10, 18, 0.96) 0%,
+        rgba(11, 15, 25, 0.82) 52%,
+        rgba(11, 15, 25, 0.14) 100%
+      );
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      width: fit-content;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #fde68a;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.38);
+      backdrop-filter: blur(6px);
+    }
+
+    .hero-title {
+      font-size: clamp(1.5rem, 5vw, 2.05rem);
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .hero-title span {
+      color: var(--primary);
+    }
+
+    .hero-sub {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      max-width: 540px;
+    }
+
+    .hero-actions {
+      display: flex;
+      margin-top: 6px;
+    }
+
+    @media (max-width: 520px) {
+      .hero-showcase {
+        min-height: 310px;
+      }
+    }
+
+    .home-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .info-box,
+    .contact-toggle-box {
+      background: rgba(19, 26, 42, 0.94);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px 16px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .info-box[open],
+    .contact-toggle-box[open] {
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+
+    .info-box summary,
+    .contact-toggle-box summary {
+      cursor: pointer;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 0.86rem;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .info-box summary::-webkit-details-marker,
+    .contact-toggle-box summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .info-content,
+    .contact-body {
+      margin-top: 11px;
+      padding-top: 11px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .clean-list {
+      padding-inline-start: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .clean-list strong {
+      color: var(--text);
+    }
+
+    .contact-note-box {
+      background: #0b0f19;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 0.8rem;
+      color: #e2e8f0;
+    }
+
+    .contact-tg-row {
+      margin-top: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .contact-tg-row a {
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .donation-card {
+      background: linear-gradient(145deg, rgba(245, 158, 11, 0.08), rgba(11, 15, 25, 0.95));
+      border: 1px solid rgba(245, 158, 11, 0.32);
+      border-radius: 14px;
+      padding: 13px;
+    }
+
+    .donation-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #fde68a;
+      margin-bottom: 6px;
+    }
+
+    .donation-copy {
+      color: var(--muted);
+      font-size: 0.78rem;
+      line-height: 1.45;
+      margin-bottom: 10px;
+    }
+
+    .wallet-box {
+      background: #0b0f19;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 12px;
+      margin-bottom: 9px;
+    }
+
+    .wallet-box:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .wallet-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .wallet-addr-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .wallet-addr-code {
+      font-family: monospace;
+      font-size: 0.78rem;
+      color: var(--primary);
+      word-break: break-all;
+      flex: 1 1 220px;
+    }
+
+    .donation-toast {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--success);
+      min-height: 20px;
+    }
+
+    .btn {
+      background: var(--primary);
+      color: #0b0f19;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: 0.18s ease;
+      width: 100%;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn:hover { background: var(--primary-hover); }
+
+    .btn-sm {
+      padding: 7px 11px;
+      font-size: 0.78rem;
+      border-radius: 10px;
+      width: auto;
+    }
+
+    .btn-back-prominent {
+      padding: 10px 13px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      border-radius: 12px;
+      background: rgba(245, 158, 11, 0.12);
+      color: #fde68a;
+      border: 1px solid rgba(245, 158, 11, 0.52);
+    }
+
+    .btn-back-prominent:hover {
+      background: rgba(245, 158, 11, 0.22);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-outline {
+      background: rgba(26, 35, 56, 0.92);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--surface-2);
+    }
+
+    .btn-danger-outline {
+      background: rgba(248, 113, 113, 0.08);
+      color: var(--danger);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+    }
+
+    .btn-danger-outline:hover {
+      background: rgba(248, 113, 113, 0.16);
+      border-color: var(--danger);
+    }
+
+    .btn-danger-solid {
+      background: #ef4444;
+      color: #ffffff;
+      border: 1px solid #ef4444;
+    }
+
+    .btn-danger-solid:hover {
+      background: #dc2626;
+      border-color: #dc2626;
+    }
+
+    .vault-3d-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .btn-3d {
+      position: relative;
+      padding: 8px 13px;
+      border-radius: 11px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+      user-select: none;
+    }
+
+    .btn-3d-gold {
+      background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 65%, #d97706 100%);
+      color: #0b0f19;
+      border: 1px solid rgba(254, 243, 199, 0.45);
+      box-shadow: 0 3px 0 #92400e, 0 6px 14px rgba(245, 158, 11, 0.22);
+    }
+
+    .btn-3d-gold:active {
+      transform: translateY(2px);
+    }
+
+    .btn-3d-slate {
+      background: linear-gradient(180deg, #24314e 0%, #182136 70%, #111827 100%);
+      color: #f8fafc;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      box-shadow: 0 3px 0 #090d16, 0 6px 14px rgba(0, 0, 0, 0.32);
+    }
+
+    .btn-3d-slate:active {
+      transform: translateY(2px);
+    }
+
+    .title-with-info {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      position: relative;
+    }
+
+    .info-trigger-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .info-icon-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      background: rgba(26, 35, 56, 0.92);
+      color: var(--primary);
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 0.82rem;
+      line-height: 1;
+      display: inline-grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .info-popover {
+      position: fixed;
+      z-index: 90;
+      max-width: min(380px, calc(100vw - 32px));
+      background: #131c31;
+      border: 1px solid rgba(245, 158, 11, 0.48);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 0.77rem;
+      font-weight: 400;
+      color: #e2e8f0;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+      line-height: 1.48;
+      display: none;
+      white-space: pre-line;
+    }
+
+    .info-popover.open {
+      display: block;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .field { margin-bottom: 14px; }
+
+    .field-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .label-with-tip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .field-label-row label,
+    .label-with-tip label {
+      margin-bottom: 0;
+    }
+
+    .char-counter {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    input[type="text"],
+    input[type="datetime-local"],
+    textarea {
+      width: 100%;
+      background: #0b0f19;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 12px 13px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      color-scheme: dark;
+    }
+
+    input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+      filter: invert(1) brightness(1.15);
+      opacity: 0.92;
+      cursor: pointer;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .chip {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: rgba(245, 158, 11, 0.14);
+      font-weight: 700;
+    }
+
+    .date-summary {
+      margin-top: 7px;
+      font-size: 0.76rem;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .field-hint {
+      display: block;
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 0.76rem;
+      line-height: 1.42;
+    }
+
+    .form-notice {
+      margin-bottom: 12px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: var(--warn);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .step-screen {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .step-screen.active {
+      display: flex;
+    }
+
+    .step-progress {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .step-pill {
+      flex: 1;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+
+    .step-pill > span {
+      display: block;
+      height: 100%;
+      width: 100%;
+      background: var(--primary);
+      transition: transform 0.22s ease;
+    }
+
+    .step-pill.step-1 > span {
+      transform: translateX(-50%);
+    }
+
+    .step-pill.step-2 > span {
+      transform: translateX(0%);
+    }
+
+    .step-panel {
+      background: #0b0f19;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .step-info-box {
+      margin-bottom: 10px;
+      padding: 11px 12px;
+      border-radius: 10px;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fde68a;
+      font-size: 0.82rem;
+      line-height: 1.45;
+    }
+
+    .critical-danger-box {
+      margin-bottom: 12px;
+      padding: 11px 12px;
+      border-radius: 10px;
+      background: rgba(248, 113, 113, 0.14);
+      border: 1px solid rgba(248, 113, 113, 0.55);
+      color: #fca5a5;
+      font-size: 0.82rem;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .step-block-notice {
+      margin-top: 10px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: rgba(248, 113, 113, 0.16);
+      border: 1px solid rgba(248, 113, 113, 0.5);
+      color: #fecaca;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .summary-banner {
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .summary-checklist {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .summary-checklist li {
+      padding: 8px 11px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--text);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .summary-checklist li span.ok-mark {
+      color: var(--success);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .summary-checklist li span.danger-mark {
+      color: var(--danger);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .share-card-preview {
+      position: relative;
+      min-height: 168px;
+      border-radius: 18px;
+      padding: 18px;
+      margin-top: 8px;
+      margin-bottom: 10px;
+      background: linear-gradient(145deg, #151e34 0%, #090d17 100%);
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .share-card-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+
+    .share-card-scrim {
+      position: relative;
+      z-index: 1;
+      margin: -18px;
+      padding: 18px;
+      min-height: 168px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(135deg, rgba(7, 10, 18, 0.86) 0%, rgba(11, 15, 25, 0.7) 55%, rgba(7, 10, 18, 0.84) 100%);
+    }
+
+    .share-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .share-card-brand {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .share-card-seal-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #fde68a;
+      background: rgba(245, 158, 11, 0.2);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .share-card-title {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 6px;
+      word-break: break-word;
+    }
+
+    .share-card-meta {
+      font-size: 0.8rem;
+      color: #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .share-card-meta-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .btn-share-card {
+      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 60%, #d97706 100%);
+      color: #0b0f19;
+      font-weight: 800;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .final-nav-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .copy-status {
+      margin-top: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--success);
+      min-height: 20px;
+    }
+
+    .list-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      flex: 1 1 180px;
+      min-width: 160px;
+    }
+
+    .search-wrap input {
+      padding: 8px 34px 8px 12px;
+      font-size: 0.84rem;
+      border-radius: 11px;
+    }
+
+    .clear-search-btn {
+      position: absolute;
+      right: 8px;
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      width: 20px;
+      height: 20px;
+      font-size: 0.72rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .status-banner {
+      margin-bottom: 12px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .status-banner-ok {
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.42);
+      color: #6ee7b7;
+    }
+
+    .status-banner-warn {
+      background: rgba(251, 191, 36, 0.15);
+      border: 1px solid rgba(251, 191, 36, 0.48);
+      color: var(--warn);
+    }
+
+    .capsule-item {
+      background: #0b0f19;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+
+    .capsule-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .capsule-head h3 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      word-break: break-word;
+    }
+
+    .badge {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-locked {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+    }
+
+    .badge-open {
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+    }
+
+    .meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .meta-unlock-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .countdown {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 4px 0 10px;
+      direction: ltr;
+      text-align: start;
+    }
+
+    .countdown.lock-opened {
+      color: #6ee7b7;
+      direction: inherit;
+    }
+
+    .capsule-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .delete-confirm-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: rgba(248, 113, 113, 0.08);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      font-size: 0.79rem;
+      color: #fecaca;
+    }
+
+    .inline-key-error {
+      margin-top: 6px;
+      font-size: 0.78rem;
+      color: #fca5a5;
+      font-weight: 600;
+    }
+
+    .decrypted-box {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 11px;
+      background: var(--surface-2);
+      border-left: 3px solid var(--success);
+    }
+
+    .decrypted-banner {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: #6ee7b7;
+      margin-bottom: 6px;
+    }
+
+    .decrypted-msg {
+      white-space: pre-wrap;
+      font-size: 0.94rem;
+      word-break: break-word;
+      color: var(--text);
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 10px;
+      left: 12px;
+      right: 12px;
+      max-width: 696px;
+      margin: 0 auto;
+      background: rgba(19, 26, 42, 0.94);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      padding: 6px;
+      gap: 6px;
+      z-index: 50;
+    }
+
+    .bottom-nav.hidden {
+      display: none;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 8px 4px;
+      border-radius: 13px;
+    }
+
+    .nav-icon-wrap {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: rgba(26, 35, 56, 0.75);
+      border: 1px solid rgba(38, 50, 77, 0.9);
+      display: grid;
+      place-items: center;
+    }
+
+    .nav-icon-wrap svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .nav-btn.active {
+      color: var(--primary);
+      background: linear-gradient(145deg, rgba(245, 158, 11, 0.14), rgba(26, 35, 56, 0.9));
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+
+    .import-preview {
+      background: linear-gradient(145deg, rgba(245, 158, 11, 0.08), rgba(19, 26, 42, 0.96));
+      border: 1px solid rgba(245, 158, 11, 0.34);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .import-preview-title {
+      font-size: 0.86rem;
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+
+    .import-preview-meta {
+      color: var(--muted);
+      font-size: 0.78rem;
+      margin-bottom: 10px;
+    }
+
+    .import-preview-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hidden { display: none; }
+  </style>
+</head>
+<body class="home-active">
+  <a class="skip-link" href="#mainContent" data-i18n="skipToContent">İçeriğe geç</a>
+  <div class="container" id="mainContent" tabindex="-1">
+    <header>
+      <div class="brand" onclick="switchViewByName('home')" title="Ana Sayfa">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="tnGold" x1="4" y1="4" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FDE68A" />
+                <stop offset="55%" stop-color="#F59E0B" />
+                <stop offset="100%" stop-color="#D97706" />
+              </linearGradient>
+            </defs>
+            <circle cx="14" cy="14" r="10.2" stroke="url(#tnGold)" stroke-width="2" stroke-dasharray="48 16" stroke-linecap="round" />
+            <rect x="9.5" y="12.5" width="9" height="7" rx="2" fill="url(#tnGold)" />
+            <path d="M11.3 12.5V10.4C11.3 8.9 12.5 7.8 14 7.8C15.5 7.8 16.7 8.9 16.7 10.4V12.5" stroke="url(#tnGold)" stroke-width="1.9" stroke-linecap="round" />
+            <circle cx="14" cy="16" r="1.2" fill="#0B0F19" />
+          </svg>
+        </div>
+        <div>
+          <h1 data-i18n="brandName">ToNote</h1>
+          <p data-i18n="brandSub">Zamana Mühürlenen Şifreli Notlar</p>
+        </div>
+      </div>
+      <div class="header-controls">
+        <button id="installAppBtn" type="button" class="install-app-btn hidden" data-i18n="installApp" data-i18n-aria="installAppAria" aria-label="Uygulamayı yükle">⬇ Uygulamayı yükle</button>
+        <select id="langSelect" class="lang-select" onchange="setLanguage(this.value)" aria-label="Language">
+          <option value="tr">🇹🇷 Türkçe</option>
+          <option value="en">🇬🇧 English</option>
+          <option value="de">🇩🇪 Deutsch</option>
+          <option value="ar">🇸🇦 العربية</option>
+          <option value="ru">🇷🇺 Русский</option>
+          <option value="zh">🇨🇳 中文</option>
+        </select>
+        <span id="tzIndicator" class="tz-pill"></span>
+      </div>
+    </header>
+
+    <!-- ANA SAYFA -->
+    <section id="view-home">
+      <div class="hero-showcase">
+        <img id="heroBgImage" class="hero-bg-img" src="tonote-hero.jpg" alt="ToNote — Sealed for the Future" onerror="this.style.display='none'" />
+        <div class="hero-overlay">
+          <div class="hero-tag" data-i18n="heroBadge">⏳ Zaman Kapsülü</div>
+          <h2 class="hero-title"><span data-i18n="heroTitleMain">Notunu Zamana</span> <span data-i18n="heroTitleAccent">Kapsülle Mühürle</span></h2>
+          <p class="hero-sub" data-i18n="heroSubtitle">
+            Notun cihazında şifrelenir; açma anahtarı seçtiğin zamana denk gelen zaman kilidine bağlanır. Sunucuya açık not veya açık anahtar gönderilmez.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn" onclick="switchViewByName('create')" data-i18n="btnGoApp">
+              🚀 Yeni Not Oluştur
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="home-stack">
+        <details class="info-box">
+          <summary>
+            <span data-i18n="howItWorksSummary">🕰️ Nasıl Çalışır, Yedekler Ne İfade Eder ve Neden Kesin Saniye Garantisi Yok?</span>
+            <span>▾</span>
+          </summary>
+          <div class="info-content">
+            <ul class="clean-list">
+              <li><strong data-i18n="pointLockTitle">Cihazda şifreleme ve zaman kilidi:</strong> <span data-i18n="pointLockBody">Notun cihazında şifrelenir; şifreli not ve kilitli anahtar paketi yedek dosyalarında saklanır. Sen ayrıca şifre veya anahtar girmezsin.</span></li>
+              <li><strong data-i18n="pointClockTitle">Kesin duvar saati garantisi yoktur:</strong> <span data-i18n="pointClockBody">Zamanın zaman kilidi adımlarına eşlenir; kilit ancak ilgili yayın geldiğinde açılır. Ağ veya yayın gecikmesi açılışı erteleyebilir; cihaz saatini ileri almak kilidi açmaz.</span></li>
+              <li><strong data-i18n="pointBackupTitle">kapsuller.txt (toplu yedek) ve kapsul-yedek-&lt;id&gt;.txt (tekil yedek):</strong> <span data-i18n="pointBackupBody">kapsuller.txt cihazdaki tüm kapsüllerin toplu yedeğidir; kapsul-yedek-&lt;id&gt;.txt ise yalnızca seçili tek kapsülün bağımsız yedeğidir. Yedekleri sakla; yedek kaybolur ve tarayıcı verileri silinirse not geri gelmez ve kimse geri getiremez. Başka cihazda açmak için yedek kapsül yüklenir.</span></li>
+              <li><strong data-i18n="pointTitleWarnTitle">Başlık görünürdür:</strong> <span data-i18n="pointTitleWarnBody">Not başlığı şifrelenmez, listede ve aramada görünür. Gizli bilgileri not metnine yaz.</span></li>
+            </ul>
+          </div>
+        </details>
+
+        <details id="contactAccordionBox" class="contact-toggle-box">
+          <summary>
+            <span data-i18n="contactBtnTitle">📬 İletişim ve Destek</span>
+            <span>▾</span>
+          </summary>
+          <div class="contact-body">
+            <div class="contact-note-box">
+              <p data-i18n="contactNoPanelText">
+                Uygulamada kullanıcı verisi tutan panel veya veritabanı yoktur; iletişim için doğrudan Telegram kullanabilirsin.
+              </p>
+              <div class="contact-tg-row">
+                <span data-i18n="contactTelegramLabel">Telegram:</span>
+                <a href="https://t.me/Buz_ice" target="_blank" rel="noopener noreferrer">t.me/Buz_ice</a>
+              </div>
+            </div>
+
+            <div class="donation-card">
+              <div class="donation-title" data-i18n="donationTitle">💛 ToNote'u Ücretsiz ve Cüzdansız Tut</div>
+              <p class="donation-copy" data-i18n="donationIntro">
+                Bağış zorunlu değildir; isteyenler uygulamanın ücretsiz ve reklamsız kalmasına katkı verebilir.
+              </p>
+
+              <div class="wallet-box">
+                <div class="wallet-label" data-i18n="evmWalletLabel">BNB-ETH (EVM) cüzdan adresi:</div>
+                <div class="wallet-addr-row">
+                  <code id="evmWalletAddr" class="wallet-addr-code ltr-force">0x367B7817ADD59F00ba13De05085cf490B046E829</code>
+                  <button type="button" class="btn btn-sm btn-outline" onclick="copyDonationWallet('evm')" data-i18n="btnCopyWallet">📋 Kopyala</button>
+                </div>
+              </div>
+
+              <div class="wallet-box">
+                <div class="wallet-label" data-i18n="solWalletLabel">Solana cüzdan adresi:</div>
+                <div class="wallet-addr-row">
+                  <code id="solWalletAddr" class="wallet-addr-code ltr-force">4g94YhqjY5MfHbD1qqZ9mDBdjtPUTVecJnPPkRz9XvmU</code>
+                  <button type="button" class="btn btn-sm btn-outline" onclick="copyDonationWallet('sol')" data-i18n="btnCopyWallet">📋 Kopyala</button>
+                </div>
+              </div>
+
+              <div id="donationCopyStatus" class="donation-toast" role="status" aria-live="polite"></div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- YENİ NOT EKRANI -->
+    <section id="view-create" class="card hidden">
+      <div id="createFormStage">
+        <div class="card-title">
+          <span data-i18n="createTitle">⏳ Yeni Kapsül Oluştur</span>
+        </div>
+
+        <div id="createFormNotice" class="form-notice hidden" role="alert"></div>
+
+        <!-- 1. Not Başlığı -->
+        <div class="field">
+          <div class="label-with-tip">
+            <label for="titleInput" data-i18n="lblTitle">Başlık</label>
+            <span class="info-trigger-wrap">
+              <button
+                type="button"
+                id="titleInfoBtn"
+                class="info-icon-btn"
+                data-i18n-aria="titleInfoAria"
+                aria-label="Başlık görünürlüğü"
+                aria-expanded="false"
+                aria-controls="titleInfoPopover"
+                onmouseenter="openGenericInfoPopover('titleInfoBtn', 'titleInfoPopover', true)"
+                onmouseleave="scheduleCloseGenericPopover('titleInfoPopover')"
+                onclick="toggleGenericInfoPopover(event, 'titleInfoBtn', 'titleInfoPopover')"
+              >i</button>
+            </span>
+          </div>
+          <input type="text" id="titleInput" maxlength="160" data-i18n-placeholder="phTitle" placeholder="Örn: 2028'deki Kendime Not" oninput="clearFormNotice()" />
+        </div>
+
+        <!-- 2. Not Metni -->
+        <div class="field">
+          <div class="field-label-row">
+            <label for="messageInput" data-i18n="lblMessage">Not</label>
+            <span id="messageCounter" class="char-counter"></span>
+          </div>
+          <textarea id="messageInput" maxlength="20000" data-i18n-placeholder="phMessage" placeholder="Zaman kilidi açılana kadar kilitli kalacak notunu yaz..." oninput="handleMessageInput()"></textarea>
+        </div>
+
+        <!-- 3. Açılış Tarihi ve Saati -->
+        <div class="field">
+          <label for="unlockInput" data-i18n="lblUnlockDate">Açılış Zamanı</label>
+          <input type="datetime-local" id="unlockInput" class="ltr-force" onchange="handleUnlockInputChange()" />
+          <div id="selectedDateSummary" class="date-summary"></div>
+          <small class="field-hint" data-i18n="unlockTimeHint">Seçtiğin zaman sonraki zaman kilidine eşlenir; kesin duvar saati garantisi değildir. Açılış için zaman kilidi yayını gerekir.</small>
+        </div>
+
+        <button class="btn" onclick="sealMessage()" data-i18n="btnSeal">🔒 Şifrele ve Mühürle</button>
+      </div>
+
+      <div id="createStepsStage" class="step-screen">
+        <div class="card-title" style="margin-bottom:4px;">
+          <span style="color:var(--success);" data-i18n="sealedOk">✅ Kapsül Mühürlendi</span>
+        </div>
+
+        <div class="step-progress">
+          <span id="stepIndicatorText">1 / 2</span>
+          <div class="step-pill step-1" id="stepProgressBar"><span></span></div>
+        </div>
+
+        <!-- 1. ADIM: YEDEK AL (ZORUNLU) -->
+        <div id="stepPanel1" class="step-panel">
+          <div class="step-info-box" data-i18n="step1BackupInfo">
+            Not cihazında şifrelendi ve anahtar paketi zaman kilidine bağlandı; ayrıca şifre veya anahtar girmezsin. kapsuller.txt tüm kapsüllerinin toplu yedeğidir.
+          </div>
+          <div class="critical-danger-box" data-i18n="step1CriticalDanger">
+            ⛔ YEDEK ZORUNLU: kapsuller.txt (tüm kapsüllerin toplu yedeği) dosyasını indirmezsen ve tarayıcı verileri silinir veya başka cihaza geçersen tüm erişimi kalıcı olarak kaybedersin ve kimse geri getiremez!
+          </div>
+          <div class="action-row">
+            <button type="button" class="btn" onclick="handleManualExportInFlow()" data-i18n="btnDownloadNow">💾 Kapsülleri İndir</button>
+          </div>
+          <div id="step1ExportStatus" class="copy-status"></div>
+          <div id="step1BlockNotice" class="step-block-notice hidden" role="alert"></div>
+          <div style="margin-top:8px;">
+            <small id="sealedUnlockMeta" style="color:var(--muted);"></small>
+          </div>
+          <div class="action-row" style="margin-top:14px;">
+            <button type="button" class="btn btn-outline" onclick="goToSealStep(2)" data-i18n="btnNextStep2">İleri: Özet ve Mühür Kartı →</button>
+          </div>
+        </div>
+
+        <!-- 2. ADIM: ÖZET VE MÜHÜR KARTI -->
+        <div id="stepPanel2" class="step-panel hidden">
+          <div class="summary-banner" data-i18n="confirmBannerTitle">🎉 Mühürleme Özeti</div>
+          <ul id="sealSummaryChecklist" class="summary-checklist"></ul>
+
+          <div class="action-row" style="margin-bottom:10px;">
+            <button type="button" class="btn btn-back-prominent" onclick="goToSealStep(1)" data-i18n="btnPrevStep">← 1. Adıma Dön (Yedek)</button>
+          </div>
+
+          <div id="shareCardPreviewBox" class="share-card-preview">
+            <img class="share-card-bg" src="tonote-seal-card.jpg" alt="" onerror="this.style.display='none'" />
+            <div class="share-card-scrim">
+              <div class="share-card-top">
+                <span class="share-card-brand">⏳ TONOTE</span>
+                <span class="share-card-seal-pill" data-i18n="shareCardBadge">Mühürlendi</span>
+              </div>
+              <div>
+                <div id="shareCardTitle" class="share-card-title"></div>
+                <div id="shareCardMeta" class="share-card-meta"></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="summaryShareStatus" class="copy-status"></div>
+          <div class="action-row" style="margin-top:4px;">
+            <button type="button" class="btn btn-share-card" onclick="shareCompletionSummary()" data-i18n="btnShareCard">✨ Mühür Kartını Paylaş</button>
+          </div>
+
+          <div class="final-nav-row">
+            <button type="button" class="btn btn-sm btn-outline" style="width:100%;" onclick="resetCreateFlow()" data-i18n="btnNewNote">✍️ Yeni Not</button>
+            <button type="button" class="btn btn-sm btn-outline" style="width:100%;" onclick="goToCapsulesFromCreate()" data-i18n="btnGoCapsules">⏳ Kapsüllerim</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KAPSÜLLERİM EKRANI -->
+    <section id="view-list" class="card hidden">
+      <div class="card-title">
+        <span class="title-with-info">
+          <span><span data-i18n="listTitle">⏳ Kapsüllerim</span> (<span id="capsuleCount">0</span>)</span>
+          <span class="info-trigger-wrap">
+            <button
+              type="button"
+              id="listInfoBtn"
+              class="info-icon-btn"
+              aria-label="Bilgi"
+              aria-expanded="false"
+              aria-controls="listInfoPopover"
+              onmouseenter="openGenericInfoPopover('listInfoBtn', 'listInfoPopover', true)"
+              onmouseleave="scheduleCloseGenericPopover('listInfoPopover')"
+              onclick="toggleGenericInfoPopover(event, 'listInfoBtn', 'listInfoPopover')"
+            >i</button>
+          </span>
+        </span>
+      </div>
+
+      <div id="listStatusBanner" class="status-banner status-banner-ok hidden"></div>
+
+      <div class="vault-3d-bar">
+        <button type="button" class="btn-3d btn-3d-gold" onclick="exportTxtDatabase()" data-i18n="btnExport">💾 Kapsülleri İndir</button>
+        <button type="button" class="btn-3d btn-3d-slate" onclick="triggerTxtImport()" data-i18n="btnImport">📂 Yedek Kapsül Yükle</button>
+      </div>
+
+      <div id="importPreview" class="import-preview hidden" role="region" aria-live="polite">
+        <div id="importPreviewTitle" class="import-preview-title"></div>
+        <div id="importPreviewMeta" class="import-preview-meta"></div>
+        <div class="import-preview-actions">
+          <button type="button" class="btn btn-sm" onclick="confirmTxtImport()" data-i18n="btnConfirmImport">Yüklemeyi onayla</button>
+          <button type="button" class="btn btn-sm btn-outline" onclick="cancelTxtImport()" data-i18n="btnCancelImport">İptal</button>
+        </div>
+      </div>
+
+      <div class="list-controls">
+        <div class="filter-tabs" role="tablist">
+          <button type="button" class="chip active" data-filter="all" onclick="setCapsuleFilter('all', this)" data-i18n="filterAll">Tümü</button>
+          <button type="button" class="chip" data-filter="locked" onclick="setCapsuleFilter('locked', this)" data-i18n="filterLocked">Kilitli</button>
+          <button type="button" class="chip" data-filter="unlocked" onclick="setCapsuleFilter('unlocked', this)" data-i18n="filterUnlocked">Açılmış</button>
+        </div>
+        <div class="search-wrap">
+          <input type="text" id="capsuleSearchInput" data-i18n-placeholder="phSearchCapsule" placeholder="Başlık ile ara..." oninput="handleSearchInput()" />
+          <button type="button" id="clearSearchBtn" class="clear-search-btn hidden" onclick="clearCapsuleSearch()" aria-label="Clear">×</button>
+        </div>
+      </div>
+
+      <div id="capsulesContainer"></div>
+    </section>
+
+    <!-- AÇILIR İPUCU POPOVER'LARI -->
+    <div
+      id="titleInfoPopover"
+      class="info-popover"
+      role="tooltip"
+      onmouseenter="cancelCloseGenericPopover('titleInfoPopover')"
+      onmouseleave="scheduleCloseGenericPopover('titleInfoPopover')"
+      data-i18n="titleInfoText"
+    >
+      Başlık şifrelenmez; listede ve aramada görünür. Gizli bilgileri not alanına yaz.
+    </div>
+
+    <div
+      id="listInfoPopover"
+      class="info-popover"
+      role="tooltip"
+      onmouseenter="cancelCloseGenericPopover('listInfoPopover')"
+      onmouseleave="scheduleCloseGenericPopover('listInfoPopover')"
+      data-i18n="listHelperNote"
+    >
+      • Şifreli not ve o tura kilitlenmiş anahtar paketi kapsuller.txt (tüm kapsüllerin toplu yedeği) ve kapsul-yedek-&lt;id&gt;.txt (tek kapsül yedeği) içinde saklanır; ayrıca şifre/anahtar gerekmez.
+      • Açılış için zaman kilidi yayını gerekir; kesin duvar saati garantisi yoktur.
+      • Yedekleri sakla; kaybolur ve tarayıcı verileri silinirse not geri gelmez ve kimse geri getiremez.
+    </div>
+
+    <input type="file" id="txtFileInput" accept=".txt" class="hidden" onchange="importTxtDatabase(event)" />
+  </div>
+
+  <nav id="bottomNav" class="bottom-nav hidden" aria-label="Primary Navigation">
+    <button class="nav-btn" data-nav="create" onclick="switchViewByName('create')">
+      <span class="nav-icon-wrap" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M14.8 4.4L19.6 9.2L9.4 19.4L4.2 20.6L5.4 15.4L14.8 4.4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+          <path d="M13.4 5.8L18.2 10.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+      </span>
+      <span data-i18n="navCreate">Yeni Not</span>
+    </button>
+    <button class="nav-btn" data-nav="list" onclick="switchViewByName('list')">
+      <span class="nav-icon-wrap" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8" stroke-dasharray="39 13" stroke-linecap="round" />
+          <rect x="8.8" y="10.8" width="6.4" height="5" rx="1.4" fill="currentColor" />
+          <path d="M10.2 10.8V9.2C10.2 8.1 11 7.3 12 7.3C13 7.3 13.8 8.1 13.8 9.2V10.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
+      </span>
+      <span data-i18n="navList">Kapsüllerim</span>
+    </button>
+  </nav>
+
+  <script src="./tlock.bundle.js"></script>
+  <script>
+    const DB_STORAGE_KEY = "tonote_txt_db_v1";
+    const LANG_STORAGE_KEY = "tonote_lang_v1";
+    const SHARE_HOME_URL = "https://tonote.org/";
+    let pendingTxtImport = null;
+    let deferredInstallPrompt = null;
+    let donationToastKey = "";
+    const MAX_IMPORT_BYTES = 5 * 1024 * 1024;
+    const MAX_CAPSULES_COUNT = 500;
+    const MAX_FUTURE_YEARS = 100;
+    const AUTO_DISMISS_MS = 5000;
+    const DRAND_CHAIN_INFO = Tlock.defaultChainInfo;
+    const drandClient = Tlock.mainnetClient();
+
+    const EVM_DONATION_ADDR = "0x367B7817ADD59F00ba13De05085cf490B046E829";
+    const SOL_DONATION_ADDR = "4g94YhqjY5MfHbD1qqZ9mDBdjtPUTVecJnPPkRz9XvmU";
+
+    let tickerInterval = null;
+    let currentFilteredList = [];
+    let currentLang = "tr";
+    let latestSealedRecord = null;
+    let currentSealStep = 1;
+    let backupDownloadedInFlow = false;
+    let currentFilter = "all";
+    const popoverCloseTimers = {};
+    let activePopoverPair = null;
+    let listBannerAutoHideTimer = null;
+    const deleteConfirmOpenMap = {};
+    const decryptedCacheMap = {};
+    const cardNoticeMap = {};
+
+    function positionGenericPopover(btnId, popId) {
+      const btn = document.getElementById(btnId);
+      const pop = document.getElementById(popId);
+      if (!btn || !pop || !pop.classList.contains("open")) return;
+
+      const rect = btn.getBoundingClientRect();
+      const popRect = pop.getBoundingClientRect();
+      const margin = 14;
+
+      let top = rect.bottom + 8;
+      if (top + popRect.height > window.innerHeight - margin) {
+        top = Math.max(margin, rect.top - popRect.height - 8);
+      }
+
+      let left = rect.left + rect.width / 2 - popRect.width / 2;
+      left = Math.max(margin, Math.min(left, window.innerWidth - popRect.width - margin));
+
+      pop.style.top = `${Math.round(top)}px`;
+      pop.style.left = `${Math.round(left)}px`;
+    }
+
+    function cancelCloseGenericPopover(popId) {
+      if (popoverCloseTimers[popId]) {
+        clearTimeout(popoverCloseTimers[popId]);
+        delete popoverCloseTimers[popId];
+      }
+    }
+
+    function closeGenericPopover(btnId, popId) {
+      cancelCloseGenericPopover(popId);
+      const btn = document.getElementById(btnId);
+      const pop = document.getElementById(popId);
+      if (pop) pop.classList.remove("open");
+      if (btn) btn.setAttribute("aria-expanded", "false");
+      if (activePopoverPair && activePopoverPair.popId === popId) {
+        activePopoverPair = null;
+      }
+    }
+
+    function closeAllInfoPopovers() {
+      closeGenericPopover("listInfoBtn", "listInfoPopover");
+      closeGenericPopover("titleInfoBtn", "titleInfoPopover");
+    }
+
+    function openGenericInfoPopover(btnId, popId, fromHover = false) {
+      if (fromHover && window.matchMedia && window.matchMedia("(hover: none)").matches) {
+        return;
+      }
+      if (activePopoverPair && activePopoverPair.popId !== popId) {
+        closeGenericPopover(activePopoverPair.btnId, activePopoverPair.popId);
+      }
+      cancelCloseGenericPopover(popId);
+      const btn = document.getElementById(btnId);
+      const pop = document.getElementById(popId);
+      if (!btn || !pop) return;
+      pop.classList.add("open");
+      btn.setAttribute("aria-expanded", "true");
+      activePopoverPair = { btnId, popId };
+      positionGenericPopover(btnId, popId);
+    }
+
+    function scheduleCloseGenericPopover(popId) {
+      cancelCloseGenericPopover(popId);
+      popoverCloseTimers[popId] = setTimeout(() => {
+        const pair = activePopoverPair && activePopoverPair.popId === popId
+          ? activePopoverPair
+          : { btnId: popId === "titleInfoPopover" ? "titleInfoBtn" : "listInfoBtn", popId };
+        closeGenericPopover(pair.btnId, pair.popId);
+      }, 180);
+    }
+
+    function toggleGenericInfoPopover(event, btnId, popId) {
+      event.stopPropagation();
+      const pop = document.getElementById(popId);
+      if (!pop) return;
+      if (pop.classList.contains("open")) {
+        closeGenericPopover(btnId, popId);
+      } else {
+        openGenericInfoPopover(btnId, popId, false);
+      }
+    }
+
+    function detectDeviceTimeZone() {
+      try {
+        return Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+      } catch {
+        return "UTC";
+      }
+    }
+
+    function getUtcOffsetLabel(timeZone, ts = Date.now()) {
+      try {
+        const parts = new Intl.DateTimeFormat("en-US", {
+          timeZone,
+          timeZoneName: "shortOffset"
+        }).formatToParts(new Date(ts));
+        const tzPart = parts.find(p => p.type === "timeZoneName");
+        return tzPart ? tzPart.value : "UTC";
+      } catch {
+        return "UTC";
+      }
+    }
+
+    function formatDateTimeInDeviceTz(ts, lang = currentLang) {
+      const tz = detectDeviceTimeZone();
+      const locale = lang === "zh" ? "zh-CN" : lang;
+      try {
+        return new Intl.DateTimeFormat(locale, {
+          dateStyle: "medium",
+          timeStyle: "short",
+          timeZone: tz
+        }).format(new Date(ts));
+      } catch {
+        return new Date(ts).toLocaleString(locale);
+      }
+    }
+
+    function updateTimezoneIndicator() {
+      const el = document.getElementById("tzIndicator");
+      if (!el) return;
+      const tz = detectDeviceTimeZone();
+      const offset = getUtcOffsetLabel(tz);
+      el.textContent = `${offset} • ${tz}`;
+    }
+
+    function getDrandRoundForTime(epochMs) {
+      let round = Tlock.roundAt(epochMs, DRAND_CHAIN_INFO);
+      if (Tlock.roundTime(DRAND_CHAIN_INFO, round) < epochMs) round++;
+      return round;
+    }
+
+    function encodeTextBase64(value) {
+      const bytes = new TextEncoder().encode(value);
+      let binary = "";
+      bytes.forEach(byte => { binary += String.fromCharCode(byte); });
+      return btoa(binary);
+    }
+
+    function decodeTextBase64(value) {
+      if (!/^[A-Za-z0-9+/]+={0,2}$/.test(value)) throw new Error("Invalid time-lock payload");
+      const bytes = Uint8Array.from(atob(value), char => char.charCodeAt(0));
+      return new TextDecoder().decode(bytes);
+    }
+
+    const I18N = {
+      tr: {
+        appTitle: "ToNote — Zamana Mühürlenen Şifreli Notlar",
+        metaDesc: "Notunu cihazında şifrele, zaman kilidiyle koru ve kapsuller.txt ile kapsul-yedek-<id>.txt yedeklerini sakla.",
+        brandName: "ToNote",
+        brandSub: "Zamana Mühürlenen Şifreli Notlar",
+        heroBadge: "⏳ Zaman Kapsülü",
+        heroTitleMain: "Notunu Zamana",
+        heroTitleAccent: "Kapsülle Mühürle",
+        heroSubtitle: "Notun cihazında şifrelenir; açma anahtarı seçtiğin zamana denk gelen zaman kilidine bağlanır. Sunucuya açık not veya açık anahtar gönderilmez.",
+        btnGoApp: "🚀 Yeni Not Oluştur",
+        skipToContent: "İçeriğe geç",
+        installApp: "⬇ Uygulamayı yükle",
+        installAppAria: "ToNote uygulamasını yükle",
+        howItWorksSummary: "🕰️ Nasıl Çalışır, Yedekler Ne İfade Eder ve Neden Kesin Saniye Garantisi Yok?",
+        pointLockTitle: "Cihazda şifreleme ve zaman kilidi:",
+        pointLockBody: "Notun cihazında şifrelenir; şifreli not ve kilitli anahtar paketi yedek dosyalarında saklanır. Sen ayrıca şifre veya anahtar girmezsin.",
+        pointClockTitle: "Kesin duvar saati garantisi yoktur:",
+        pointClockBody: "Zamanın zaman kilidi adımlarına eşlenir; kilit ancak ilgili yayın geldiğinde açılır. Ağ veya yayın gecikmesi açılışı erteleyebilir; cihaz saatini ileri almak kilidi açmaz.",
+        pointBackupTitle: "kapsuller.txt (toplu yedek) ve kapsul-yedek-<id>.txt (tekil yedek):",
+        pointBackupBody: "kapsuller.txt cihazdaki tüm kapsüllerin toplu yedeğidir; kapsul-yedek-<id>.txt ise yalnızca seçili tek kapsülün bağımsız yedeğidir. Yedekleri sakla; yedek kaybolur ve tarayıcı verileri silinirse not geri gelmez ve kimse geri getiremez. Başka cihazda açmak için yedek kapsül yüklenir.",
+        pointTitleWarnTitle: "Başlık görünürdür:",
+        pointTitleWarnBody: "Not başlığı şifrelenmez, listede ve aramada görünür. Gizli bilgileri not metnine yaz.",
+        contactBtnTitle: "📬 İletişim ve Destek",
+        contactNoPanelText: "Uygulamada kullanıcı verisi tutan panel veya veritabanı yoktur; iletişim için doğrudan Telegram kullanabilirsin.",
+        contactTelegramLabel: "Telegram:",
+        donationTitle: "💛 ToNote'u Ücretsiz ve Cüzdansız Tut",
+        donationIntro: "Bağış zorunlu değildir; isteyenler uygulamanın ücretsiz ve reklamsız kalmasına katkı verebilir.",
+        evmWalletLabel: "BNB-ETH (EVM) cüzdan adresi:",
+        solWalletLabel: "Solana cüzdan adresi:",
+        btnCopyWallet: "📋 Kopyala",
+        donationCopiedMsg: "Cüzdan adresi kopyalandı. 💛",
+        createTitle: "⏳ Yeni Kapsül Oluştur",
+        lblTitle: "Başlık",
+        titleInfoAria: "Başlık görünürlüğü",
+        titleInfoText: "Başlık şifrelenmez; listede ve aramada görünür. Gizli bilgileri not alanına yaz.",
+        phTitle: "Örn: 2028'deki Kendime Not",
+        lblMessage: "Not",
+        phMessage: "Zaman kilidi açılana kadar kilitli kalacak notunu yaz...",
+        charWord: "karakter",
+        lineWord: "satır",
+        lblUnlockDate: "Açılış Zamanı",
+        dateSummaryPrefix: "Eşlenen yaklaşık zaman:",
+        unlockTimeHint: "Seçtiğin zaman sonraki zaman kilidine eşlenir; kesin duvar saati garantisi değildir. Açılış için zaman kilidi yayını gerekir.",
+        unlockRoundLabel: "Zaman kilidi adımı:",
+        btnSeal: "🔒 Şifrele ve Mühürle",
+        errMissingTitle: "⚠️ Lütfen başlık yaz.",
+        errMissingDate: "⚠️ Lütfen açılış zamanını seç.",
+        errMissingMessage: "⚠️ Lütfen not metnini yaz.",
+        errMissingAll: "⚠️ Lütfen başlık, not metni ve açılış zamanını doldur.",
+        errPastDate: "⚠️ Gelecekte bir zaman seç. Açılış yine de zaman kilidi yayınına bağlıdır.",
+        errFarFutureDate: "⚠️ Açılış tarihi en fazla 100 yıl sonrası olabilir.",
+        timeSyncErr: "⚠️ Zaman kilidi ağına ulaşılamıyor. Bağlantını kontrol edip tekrar dene.",
+        sealedOk: "✅ Kapsül Mühürlendi",
+        step1BackupInfo: "Not cihazında şifrelendi ve anahtar paketi zaman kilidine bağlandı; ayrıca şifre veya anahtar girmezsin. kapsuller.txt cihazdaki tüm kapsüllerin toplu yedeğidir.",
+        step1CriticalDanger: "⛔ YEDEK ZORUNLU: kapsuller.txt (tüm kapsüllerin toplu yedeği) dosyasını indirmezsen ve tarayıcı verileri silinir veya başka cihaza geçersen tüm erişimi kalıcı olarak kaybedersin ve kimse geri getiremez!",
+        step1MustDownloadNotice: "⛔ Önce Kapsülleri İndir ile kapsuller.txt toplu yedeğini indirmelisin! Yedek indirilmeden sonraki adıma geçilemez ve onaylanamaz.",
+        btnDownloadNow: "💾 Kapsülleri İndir",
+        btnNextStep2: "İleri: Özet ve Mühür Kartı →",
+        confirmBannerTitle: "🎉 Mühürleme Özeti",
+        sumStepEncrypt: "Not cihazında şifrelendi ve sunucuya gönderilmedi.",
+        sumStepKeyLocked: "Anahtar paketi zaman kilidine bağlandı; ayrı şifre veya anahtar gerekmez.",
+        sumStepTxtManual: "kapsuller.txt toplu yedeği indirildi (tüm kapsüller dahil).",
+        sumStepTxtPending: "kapsuller.txt toplu yedeği indirilmedi; kayıpta erişim kalıcı olarak kaybolur ve geri getirilemez.",
+        btnPrevStep: "← 1. Adıma Dön (Yedek)",
+        capsuleUnlockTitleLabel: "Hedef Zaman",
+        shareCardBadge: "Mühürlendi",
+        btnShareCard: "✨ Mühür Kartını Paylaş",
+        summarySharedOk: "✅ Paylaşım penceresi açıldı.",
+        summaryCopiedOk: "✅ Mühür kartı metni kopyalandı.",
+        copyManualFallback: "⚠️ Otomatik kopyalanamadı; metni elle kopyala.",
+        btnNewNote: "✍️ Yeni Not",
+        btnGoCapsules: "⏳ Kapsüllerim",
+        listTitle: "⏳ Kapsüllerim",
+        listHelperNote: "• Şifreli not ve o tura kilitlenmiş anahtar paketi kapsuller.txt (tüm kapsüllerin toplu yedeği) ve kapsul-yedek-<id>.txt (tek kapsül yedeği) içinde saklanır; ayrıca şifre/anahtar gerekmez.\n• Açılış için zaman kilidi yayını gerekir; kesin duvar saati garantisi yoktur.\n• Yedekleri sakla; kaybolur ve tarayıcı verileri silinirse not geri gelmez ve kimse geri getiremez.",
+        btnExport: "💾 Kapsülleri İndir",
+        btnImport: "📂 Yedek Kapsül Yükle",
+        btnConfirmImport: "Yüklemeyi onayla",
+        btnCancelImport: "İptal",
+        importPreviewTitle: "Yedek kapsül önizleme (kapsuller.txt veya kapsul-yedek-<id>.txt)",
+        importPreviewMeta: "{valid} geçerli, {invalid} geçersiz kayıt bulundu.",
+        txtImportSummary: "✅ Yüklendi: {added} yeni, {updated} güncellendi.",
+        txtImportDateNote: "{count} zaman güncellendi.",
+        txtImportInvalid: "⚠️ Geçerli kapsül kaydı bulunamadı.",
+        txtImportTooLarge: "⚠️ Dosya çok büyük (en fazla 5 MB).",
+        emptyDbExportWarn: "⚠️ İndirilecek kapsül yok.",
+        filterAll: "Tümü",
+        filterLocked: "Kilitli",
+        filterUnlocked: "Açılmış",
+        phSearchCapsule: "Başlık ile ara...",
+        emptyFiltered: "Eşleşen kapsül bulunamadı.",
+        emptyCapsules: "Henüz kapsül yok.",
+        statusOpen: "🔓 Açıldı",
+        statusLocked: "🔒 Kilitli",
+        openBtn: "🔓 Aç",
+        btnExportSingle: "📄 Kapsül Yedek",
+        btnShareInvite: "📤 Paylaş",
+        btnHideNote: "🙈 Gizle",
+        btnDelete: "🗑️ Sil",
+        deleteConfirmPrompt: "Bu kapsül bu cihazdaki listeden kaldırılsın mı? (kapsul-yedek-<id>.txt veya kapsuller.txt yedeğin varsa Yedek Kapsül Yükle ile tekrar yükleyebilirsin.)",
+        btnConfirmDelete: "Evet, Sil",
+        btnCancelDelete: "Vazgeç",
+        capsuleDeletedMsg: "🗑️ Kapsül listeden kaldırıldı.",
+        shareCopiedMsg: "✅ Paylaşım metni kopyalandı.",
+        singleExportedMsg: "✅ Tekil kapsül yedeği (kapsul-yedek-<id>.txt) indirildi.",
+        sealBrokenBanner: "🔓 Mühür Açıldı",
+        btnSealAnotherAfterOpen: "✍️ Yeni Not Oluştur",
+        lockOpenedText: "Zaman kilidi açıldı",
+        legacyCapsuleNotice: "Bu eski kayıtta zaman kilidi yok; yeni kapsül oluştur.",
+        beaconPending: "⏳ Zaman kilidi henüz açılmadı; açılış yayını bekleniyor.",
+        drandDecryptErr: "⚠️ Kapsül açılamadı. Bağlantıyı ve yedeği (kapsuller.txt veya kapsul-yedek-<id>.txt) kontrol edip tekrar dene.",
+        remPrefix: "⏳",
+        remSuffix: "kaldı",
+        navCreate: "Yeni Not",
+        navList: "Kapsüllerim"
+      },
+      en: {
+        appTitle: "ToNote — Encrypted Notes Sealed in Time",
+        metaDesc: "Encrypt your note on your device, protect it with a time lock, and keep kapsuller.txt and kapsul-yedek-<id>.txt backups.",
+        brandName: "ToNote",
+        brandSub: "Encrypted Notes Sealed in Time",
+        heroBadge: "⏳ Time Capsule",
+        heroTitleMain: "Seal Your Note",
+        heroTitleAccent: "Into Time",
+        heroSubtitle: "Your note is encrypted on your device and its key bundle is bound to a time lock. No plain note or plain key is sent to the server.",
+        btnGoApp: "🚀 Create Note",
+        skipToContent: "Skip to content",
+        installApp: "⬇ Install app",
+        installAppAria: "Install ToNote",
+        howItWorksSummary: "🕰️ How It Works, What Backups Mean & Why Exact Seconds Aren't Guaranteed",
+        pointLockTitle: "Device encryption & time lock:",
+        pointLockBody: "Your note is encrypted on your device and the encrypted note plus locked key bundle are stored in backup files. You do not enter a separate password or key.",
+        pointClockTitle: "No exact clock guarantee:",
+        pointClockBody: "Your time maps to time-lock steps, and unlocking happens only when the lock release arrives. Delays can postpone opening, and changing your device clock will not unlock early.",
+        pointBackupTitle: "kapsuller.txt (all capsules) & kapsul-yedek-<id>.txt (single capsule):",
+        pointBackupBody: "kapsuller.txt backs up all capsules on this device; kapsul-yedek-<id>.txt backs up only that single selected capsule. Keep backups safe; if lost and browser data is cleared, the note is gone forever and nobody can recover it. Load a backup capsule on another device to open it.",
+        pointTitleWarnTitle: "Title is visible:",
+        pointTitleWarnBody: "The note title is not encrypted and shows in lists and search. Put private details in the note body.",
+        contactBtnTitle: "📬 Contact & Support",
+        contactNoPanelText: "There is no user-data panel or database; reach out directly on Telegram.",
+        contactTelegramLabel: "Telegram:",
+        donationTitle: "💛 Keep ToNote Free & Wallet-Free",
+        donationIntro: "Donations are optional; supporters help keep the app free and ad-free.",
+        evmWalletLabel: "BNB-ETH (EVM) wallet address:",
+        solWalletLabel: "Solana wallet address:",
+        btnCopyWallet: "📋 Copy",
+        donationCopiedMsg: "Wallet address copied. 💛",
+        createTitle: "⏳ Create Capsule",
+        lblTitle: "Title",
+        titleInfoAria: "Title visibility",
+        titleInfoText: "The title is not encrypted and shows in lists and search. Put private details in the note field.",
+        phTitle: "Ex: Note to Myself in 2028",
+        lblMessage: "Note",
+        phMessage: "Write the note to keep locked until the time lock opens...",
+        charWord: "chars",
+        lineWord: "lines",
+        lblUnlockDate: "Unlock Time",
+        dateSummaryPrefix: "Mapped approximate time:",
+        unlockTimeHint: "Your chosen time maps to the next time lock; it is not an exact clock guarantee. Opening requires the time-lock release.",
+        unlockRoundLabel: "Time-lock step:",
+        btnSeal: "🔒 Encrypt & Seal",
+        errMissingTitle: "⚠️ Please enter a title.",
+        errMissingDate: "⚠️ Please choose an unlock time.",
+        errMissingMessage: "⚠️ Please write a note.",
+        errMissingAll: "⚠️ Please fill in title, note, and unlock time.",
+        errPastDate: "⚠️ Choose a future time. Opening still depends on the time-lock release.",
+        errFarFutureDate: "⚠️ Unlock date must be within 100 years.",
+        timeSyncErr: "⚠️ Cannot reach the time-lock network. Check your connection and retry.",
+        sealedOk: "✅ Capsule Sealed",
+        step1BackupInfo: "Encrypted on your device and bound to a time lock; no separate password or key is needed. kapsuller.txt is the full backup of all capsules.",
+        step1CriticalDanger: "⛔ BACKUP REQUIRED: If you do not download kapsuller.txt (full backup of all capsules) and browser data is cleared or you switch devices, access is permanently lost and nobody can recover it!",
+        step1MustDownloadNotice: "⛔ Download capsules (kapsuller.txt) first! You cannot proceed or confirm without downloading the backup.",
+        btnDownloadNow: "💾 Download Capsules",
+        btnNextStep2: "Next: Summary & Seal Card →",
+        confirmBannerTitle: "🎉 Seal Summary",
+        sumStepEncrypt: "Encrypted on your device; not sent to the server.",
+        sumStepKeyLocked: "Key bundle bound to the time lock; no separate password or key needed.",
+        sumStepTxtManual: "kapsuller.txt full backup downloaded (all capsules).",
+        sumStepTxtPending: "kapsuller.txt full backup not downloaded; if lost, access is permanently lost and unrecoverable.",
+        btnPrevStep: "← Back to Step 1 (Backup)",
+        capsuleUnlockTitleLabel: "Target Time",
+        shareCardBadge: "Sealed",
+        btnShareCard: "✨ Share Seal Card",
+        summarySharedOk: "✅ Share sheet opened.",
+        summaryCopiedOk: "✅ Seal card text copied.",
+        copyManualFallback: "⚠️ Auto-copy failed; copy the text manually.",
+        btnNewNote: "✍️ New Note",
+        btnGoCapsules: "⏳ Capsules",
+        listTitle: "⏳ My Capsules",
+        listHelperNote: "• Encrypted note and round-locked key bundle live in kapsuller.txt (full backup) and kapsul-yedek-<id>.txt (single-capsule backup); no separate password or key needed.\n• Opening requires the time-lock release; exact clock time is not guaranteed.\n• Keep backups safe; if lost and browser data is cleared, access is permanently lost and nobody can recover it.",
+        btnExport: "💾 Download Capsules",
+        btnImport: "📂 Load Backup Capsule",
+        btnConfirmImport: "Confirm import",
+        btnCancelImport: "Cancel",
+        importPreviewTitle: "Backup capsule preview (kapsuller.txt or kapsul-yedek-<id>.txt)",
+        importPreviewMeta: "{valid} valid and {invalid} invalid records found.",
+        txtImportSummary: "✅ Loaded: {added} added, {updated} updated.",
+        txtImportDateNote: "{count} time(s) updated.",
+        txtImportInvalid: "⚠️ No valid capsule records found.",
+        txtImportTooLarge: "⚠️ File is too large (max 5 MB).",
+        emptyDbExportWarn: "⚠️ No capsules to export.",
+        filterAll: "All",
+        filterLocked: "Locked",
+        filterUnlocked: "Opened",
+        phSearchCapsule: "Search title...",
+        emptyFiltered: "No matching capsules.",
+        emptyCapsules: "No capsules yet.",
+        statusOpen: "🔓 Opened",
+        statusLocked: "🔒 Locked",
+        openBtn: "🔓 Open",
+        btnExportSingle: "📄 Capsule Backup",
+        btnShareInvite: "📤 Share",
+        btnHideNote: "🙈 Hide",
+        btnDelete: "🗑️ Delete",
+        deleteConfirmPrompt: "Remove this capsule from this device's list? (You can reload it via Load Backup Capsule if you kept kapsul-yedek-<id>.txt or kapsuller.txt.)",
+        btnConfirmDelete: "Yes, Delete",
+        btnCancelDelete: "Cancel",
+        capsuleDeletedMsg: "🗑️ Capsule removed from list.",
+        shareCopiedMsg: "✅ Share text copied.",
+        singleExportedMsg: "✅ Single capsule backup (kapsul-yedek-<id>.txt) downloaded.",
+        sealBrokenBanner: "🔓 Seal Opened",
+        btnSealAnotherAfterOpen: "✍️ New Note",
+        lockOpenedText: "Time lock opened",
+        legacyCapsuleNotice: "Older record without time lock; create a new capsule.",
+        beaconPending: "⏳ Time lock has not opened yet; waiting for release.",
+        drandDecryptErr: "⚠️ Could not open capsule. Check connection and backup (kapsuller.txt or kapsul-yedek-<id>.txt), then retry.",
+        remPrefix: "⏳",
+        remSuffix: "left",
+        navCreate: "New Note",
+        navList: "Capsules"
+      },
+      de: {
+        appTitle: "ToNote — Verschlüsselte Notizen in der Zeit",
+        metaDesc: "Notiz auf dem Gerät verschlüsseln, mit Zeitsperre sichern und kapsuller.txt sowie kapsul-yedek-<id>.txt aufbewahren.",
+        brandName: "ToNote",
+        brandSub: "Verschlüsselte Notizen in der Zeit",
+        heroBadge: "⏳ Zeitkapsel",
+        heroTitleMain: "Notiz in der Zeit",
+        heroTitleAccent: "Versiegeln",
+        heroSubtitle: "Deine Notiz wird auf dem Gerät verschlüsselt und ihr Schlüsselpaket an eine Zeitsperre gebunden. Klartext oder Klartextschlüssel gehen nicht an den Server.",
+        btnGoApp: "🚀 Notiz erstellen",
+        skipToContent: "Zum Inhalt springen",
+        installApp: "⬇ App installieren",
+        installAppAria: "ToNote installieren",
+        howItWorksSummary: "🕰️ So funktioniert es, Bedeutung der Backups & keine exakte Sekunde",
+        pointLockTitle: "Geräteverschlüsselung & Zeitsperre:",
+        pointLockBody: "Deine Notiz wird auf dem Gerät verschlüsselt; verschlüsselte Notiz und gesperrtes Schlüsselpaket liegen in den Backups. Ein eigenes Passwort oder ein separater Schlüssel wird nicht benötigt.",
+        pointClockTitle: "Keine exakte Uhrzeitgarantie:",
+        pointClockBody: "Deine Zeit wird Zeitsperr-Schritten zugeordnet; geöffnet wird erst, wenn die Freigabe vorliegt. Verzögerungen sind möglich, und das Verstellen der Geräteuhr öffnet nicht früher.",
+        pointBackupTitle: "kapsuller.txt (alle Kapseln) & kapsul-yedek-<id>.txt (Einzelkapsel):",
+        pointBackupBody: "kapsuller.txt sichert alle Kapseln auf dem Gerät; kapsul-yedek-<id>.txt sichert nur diese einzelne Kapsel. Backups sicher aufbewahren; bei Verlust und gelöschten Browserdaten ist der Zugriff dauerhaft verloren und niemand kann wiederherstellen. Auf einem anderen Gerät eine Backup-Kapsel laden.",
+        pointTitleWarnTitle: "Titel ist sichtbar:",
+        pointTitleWarnBody: "Der Titel ist unverschlüsselt und in Liste sowie Suche sichtbar. Geheimes in den Notiztext schreiben.",
+        contactBtnTitle: "📬 Kontakt & Support",
+        contactNoPanelText: "Es gibt kein Panel oder eine Datenbank für Nutzerdaten; Kontakt direkt über Telegram.",
+        contactTelegramLabel: "Telegram:",
+        donationTitle: "💛 ToNote kostenlos & ohne Wallet halten",
+        donationIntro: "Spenden sind freiwillig; Unterstützer helfen, die App kostenlos und werbefrei zu halten.",
+        evmWalletLabel: "BNB-ETH (EVM) Wallet-Adresse:",
+        solWalletLabel: "Solana Wallet-Adresse:",
+        btnCopyWallet: "📋 Kopieren",
+        donationCopiedMsg: "Wallet-Adresse kopiert. 💛",
+        createTitle: "⏳ Kapsel erstellen",
+        lblTitle: "Titel",
+        titleInfoAria: "Sichtbarkeit des Titels",
+        titleInfoText: "Der Titel ist unverschlüsselt und in Liste sowie Suche sichtbar. Geheimes ins Notizfeld schreiben.",
+        phTitle: "Z. B.: Notiz an mich 2028",
+        lblMessage: "Notiz",
+        phMessage: "Schreibe die Notiz, die bis zum Öffnen der Zeitsperre gesperrt bleibt...",
+        charWord: "Zeichen",
+        lineWord: "Zeilen",
+        lblUnlockDate: "Freischaltzeit",
+        dateSummaryPrefix: "Zugeordnete ungefähre Zeit:",
+        unlockTimeHint: "Die gewählte Zeit wird der nächsten Zeitsperre zugeordnet; keine exakte Uhrzeitgarantie. Zum Öffnen ist die Freigabe nötig.",
+        unlockRoundLabel: "Zeitsperr-Schritt:",
+        btnSeal: "🔒 Verschlüsseln & versiegeln",
+        errMissingTitle: "⚠️ Bitte einen Titel eingeben.",
+        errMissingDate: "⚠️ Bitte eine Freischaltzeit wählen.",
+        errMissingMessage: "⚠️ Bitte eine Notiz schreiben.",
+        errMissingAll: "⚠️ Bitte Titel, Notiz und Freischaltzeit ausfüllen.",
+        errPastDate: "⚠️ Wähle eine zukünftige Zeit. Das Öffnen hängt weiterhin von der Zeitsperre ab.",
+        errFarFutureDate: "⚠️ Freischaltdatum liegt zu weit in der Zukunft (max. 100 Jahre).",
+        timeSyncErr: "⚠️ Zeitsperren-Netzwerk nicht erreichbar. Verbindung prüfen und erneut versuchen.",
+        sealedOk: "✅ Kapsel versiegelt",
+        step1BackupInfo: "Auf dem Gerät verschlüsselt und an eine Zeitsperre gebunden; kein eigenes Passwort oder separater Schlüssel nötig. kapsuller.txt sichert alle Kapseln.",
+        step1CriticalDanger: "⛔ BACKUP PFLICHT: Wenn du kapsuller.txt (Gesamtbackup aller Kapseln) nicht lädst und Browserdaten gelöscht werden oder du das Gerät wechselst, geht der Zugriff dauerhaft verloren und niemand kann es wiederherstellen!",
+        step1MustDownloadNotice: "⛔ Lade zuerst die Kapseln (kapsuller.txt)! Ohne Download des Backups ist kein Weitergehen oder Bestätigen möglich.",
+        btnDownloadNow: "💾 Kapseln herunterladen",
+        btnNextStep2: "Weiter: Übersicht & Siegelkarte →",
+        confirmBannerTitle: "🎉 Versiegelungsübersicht",
+        sumStepEncrypt: "Auf dem Gerät verschlüsselt und nicht an den Server gesendet.",
+        sumStepKeyLocked: "Schlüsselpaket an die Zeitsperre gebunden; kein eigener Schlüssel nötig.",
+        sumStepTxtManual: "kapsuller.txt-Gesamtbackup heruntergeladen (alle Kapseln).",
+        sumStepTxtPending: "kapsuller.txt-Gesamtbackup nicht geladen; bei Verlust ist der Zugriff dauerhaft verloren und nicht wiederherstellbar.",
+        btnPrevStep: "← Zurück zu Schritt 1 (Backup)",
+        capsuleUnlockTitleLabel: "Zielzeit",
+        shareCardBadge: "Versiegelt",
+        btnShareCard: "✨ Siegelkarte teilen",
+        summarySharedOk: "✅ Teilen-Menü geöffnet.",
+        summaryCopiedOk: "✅ Siegelkartentext kopiert.",
+        copyManualFallback: "⚠️ Automatisches Kopieren fehlgeschlagen; manuell kopieren.",
+        btnNewNote: "✍️ Neue Notiz",
+        btnGoCapsules: "⏳ Kapseln",
+        listTitle: "⏳ Meine Kapseln",
+        listHelperNote: "• Verschlüsselte Notiz und gesperrtes Schlüsselpaket stecken in kapsuller.txt (Gesamtbackup) und kapsul-yedek-<id>.txt (Einzelkapsel-Backup); kein eigener Schlüssel nötig.\n• Zum Öffnen ist die Freigabe der Zeitsperre nötig; keine exakte Uhrzeitgarantie.\n• Backups sicher aufbewahren; bei Verlust und gelöschten Browserdaten ist der Zugriff dauerhaft verloren und nicht wiederherstellbar.",
+        btnExport: "💾 Kapseln herunterladen",
+        btnImport: "📂 Backup-Kapsel laden",
+        btnConfirmImport: "Import bestätigen",
+        btnCancelImport: "Abbrechen",
+        importPreviewTitle: "Backup-Kapsel-Vorschau (kapsuller.txt oder kapsul-yedek-<id>.txt)",
+        importPreviewMeta: "{valid} gültige und {invalid} ungültige Einträge gefunden.",
+        txtImportSummary: "✅ Geladen: {added} neu, {updated} aktualisiert.",
+        txtImportDateNote: "{count} Zeit(en) aktualisiert.",
+        txtImportInvalid: "⚠️ Keine gültigen Kapseln gefunden.",
+        txtImportTooLarge: "⚠️ Datei zu groß (max. 5 MB).",
+        emptyDbExportWarn: "⚠️ Keine Kapseln zum Exportieren.",
+        filterAll: "Alle",
+        filterLocked: "Gesperrt",
+        filterUnlocked: "Geöffnet",
+        phSearchCapsule: "Titel suchen...",
+        emptyFiltered: "Keine passenden Kapseln.",
+        emptyCapsules: "Noch keine Kapseln.",
+        statusOpen: "🔓 Geöffnet",
+        statusLocked: "🔒 Gesperrt",
+        openBtn: "🔓 Öffnen",
+        btnExportSingle: "📄 Kapsel-Backup",
+        btnShareInvite: "📤 Teilen",
+        btnHideNote: "🙈 Ausblenden",
+        btnDelete: "🗑️ Löschen",
+        deleteConfirmPrompt: "Diese Kapsel aus der Geräteliste entfernen? (Mit kapsul-yedek-<id>.txt oder kapsuller.txt über Backup-Kapsel laden wiederherstellbar.)",
+        btnConfirmDelete: "Ja, löschen",
+        btnCancelDelete: "Abbrechen",
+        capsuleDeletedMsg: "🗑️ Kapsel entfernt.",
+        shareCopiedMsg: "✅ Text kopiert.",
+        singleExportedMsg: "✅ Einzelkapsel-Backup (kapsul-yedek-<id>.txt) geladen.",
+        sealBrokenBanner: "🔓 Siegel geöffnet",
+        btnSealAnotherAfterOpen: "✍️ Neue Notiz",
+        lockOpenedText: "Zeitsperre geöffnet",
+        legacyCapsuleNotice: "Älterer Eintrag ohne Zeitsperre; neue Kapsel erstellen.",
+        beaconPending: "⏳ Zeitsperre noch nicht geöffnet; warte auf Freigabe.",
+        drandDecryptErr: "⚠️ Kapsel konnte nicht geöffnet werden. Verbindung und Backup (kapsuller.txt oder kapsul-yedek-<id>.txt) prüfen.",
+        remPrefix: "⏳",
+        remSuffix: "verbleibend",
+        navCreate: "Neu",
+        navList: "Kapseln"
+      },
+      ar: {
+        appTitle: "ToNote — ملاحظات مشفرة مختومة في الزمن",
+        metaDesc: "شفّر ملاحظتك على جهازك، واحمِها بقفل زمني، واحتفظ بـ kapsuller.txt و kapsul-yedek-<id>.txt.",
+        brandName: "ToNote",
+        brandSub: "ملاحظات مشفرة مختومة في الزمن",
+        heroBadge: "⏳ كبسولة زمنية",
+        heroTitleMain: "اختم ملاحظتك",
+        heroTitleAccent: "في الزمن",
+        heroSubtitle: "تُشفَّر ملاحظتك على جهازك وتُربط حزمة مفتاحها بقفل زمني؛ لا يُرسل نص واضح أو مفتاح واضح إلى الخادم.",
+        btnGoApp: "🚀 إنشاء ملاحظة",
+        skipToContent: "الانتقال إلى المحتوى",
+        installApp: "⬇ تثبيت التطبيق",
+        installAppAria: "تثبيت ToNote",
+        howItWorksSummary: "🕰️ كيف يعمل، معنى النسخ الاحتياطية ولماذا لا يوجد ضمان لثانية محددة؟",
+        pointLockTitle: "التشفير على الجهاز والقفل الزمني:",
+        pointLockBody: "تُشفَّر ملاحظتك على جهازك وتُحفظ الملاحظة المشفرة وحزمة المفتاح المقفلة في ملفات النسخ الاحتياطي؛ لا تحتاج لإدخال كلمة مرور أو مفتاح منفصل.",
+        pointClockTitle: "لا ضمان لوقت ساعة دقيق:",
+        pointClockBody: "يُربط الوقت بخطوات القفل الزمني ولا يُفتح القفل إلا عند وصول التحرير. قد تؤخر التأخيرات الفتح، وتغيير ساعة الجهاز لا يفتح مبكراً.",
+        pointBackupTitle: "kapsuller.txt (نسخة جماعية) و kapsul-yedek-<id>.txt (نسخة فردية):",
+        pointBackupBody: "kapsuller.txt نسخة احتياطية جماعية لكل الكبسولات على الجهاز؛ بينما kapsul-yedek-<id>.txt نسخة مستقلة لكبسولة واحدة محددة. احتفظ بالنسخ بأمان؛ إذا فُقدت ومُسحت بيانات المتصفح فسيُفقد الوصول نهائياً ولا يمكن لأحد استعادتها. ولفتحها على جهاز آخر يُحمَّل كبسولة احتياطية هناك.",
+        pointTitleWarnTitle: "العنوان ظاهر:",
+        pointTitleWarnBody: "العنوان غير مشفر ويظهر في القائمة والبحث؛ اكتب التفاصيل السرية داخل نص الملاحظة.",
+        contactBtnTitle: "📬 التواصل والدعم",
+        contactNoPanelText: "لا توجد لوحة أو قاعدة بيانات لتخزين بيانات المستخدمين؛ تواصل مباشرة عبر تيليجرام.",
+        contactTelegramLabel: "تيليجرام:",
+        donationTitle: "💛 أبقِ ToNote مجانياً وبلا محفظة",
+        donationIntro: "التبرع اختياري؛ ويساعد الداعمون في إبقاء التطبيق مجانياً وبلا إعلانات.",
+        evmWalletLabel: "عنوان محفظة BNB-ETH (EVM):",
+        solWalletLabel: "عنوان محفظة Solana:",
+        btnCopyWallet: "📋 نسخ",
+        donationCopiedMsg: "تم نسخ عنوان المحفظة. 💛",
+        createTitle: "⏳ إنشاء كبسولة",
+        lblTitle: "العنوان",
+        titleInfoAria: "ظهور العنوان",
+        titleInfoText: "العنوان غير مشفر ويظهر في القائمة والبحث؛ اكتب التفاصيل السرية في حقل الملاحظة.",
+        phTitle: "مثال: رسالة إلى نفسي 2028",
+        lblMessage: "الملاحظة",
+        phMessage: "اكتب الملاحظة التي ستبقى مقفلة حتى يُفتح القفل الزمني...",
+        charWord: "حرف",
+        lineWord: "سطر",
+        lblUnlockDate: "وقت الفتح",
+        dateSummaryPrefix: "الوقت التقريبي المطابق:",
+        unlockTimeHint: "يُربط الوقت المختار بالقفل الزمني التالي وليس ضماناً لوقت ساعة دقيق؛ يتطلب الفتح تحرير القفل الزمني.",
+        unlockRoundLabel: "خطوة القفل الزمني:",
+        btnSeal: "🔒 تشفير وختم",
+        errMissingTitle: "⚠️ يرجى إدخال العنوان.",
+        errMissingDate: "⚠️ يرجى اختيار وقت الفتح.",
+        errMissingMessage: "⚠️ يرجى كتابة الملاحظة.",
+        errMissingAll: "⚠️ يرجى تعبئة العنوان والملاحظة ووقت الفتح.",
+        errPastDate: "⚠️ اختر وقتاً مستقبلياً؛ يعتمد الفتح على تحرير القفل الزمني.",
+        errFarFutureDate: "⚠️ يجب ألا يتجاوز التاريخ 100 عام.",
+        timeSyncErr: "⚠️ تعذر الوصول إلى شبكة القفل الزمني. تحقق من الاتصال وأعد المحاولة.",
+        sealedOk: "✅ تم ختم الكبسولة",
+        step1BackupInfo: "تم التشفير على جهازك وربط حزمة المفتاح بقفل زمني؛ لا حاجة لكلمة مرور أو مفتاح منفصل. kapsuller.txt نسخة جماعية لكل الكبسولات.",
+        step1CriticalDanger: "⛔ النسخة الاحتياطية إلزامية: إذا لم تنزّل kapsuller.txt (النسخة الجماعية لكل الكبسولات) ومُسحت بيانات المتصفح أو انتقلت لجهاز آخر فستفقد الوصول نهائياً ولن يتمكن أحد من استعادتها!",
+        step1MustDownloadNotice: "⛔ نزّل الكبسولات (kapsuller.txt) أولاً! لا يمكن المتابعة أو التأكيد دون تنزيل النسخة الاحتياطية.",
+        btnDownloadNow: "💾 تنزيل الكبسولات",
+        btnNextStep2: "التالي: الملخص وبطاقة الختم ←",
+        confirmBannerTitle: "🎉 ملخص الختم",
+        sumStepEncrypt: "تم التشفير على جهازك ولم يُرسل إلى الخادم.",
+        sumStepKeyLocked: "رُبطت حزمة المفتاح بالقفل الزمني؛ لا يلزم مفتاح منفصل.",
+        sumStepTxtManual: "تم تنزيل النسخة الجماعية kapsuller.txt (جميع الكبسولات).",
+        sumStepTxtPending: "لم تُنزّل النسخة الجماعية kapsuller.txt؛ عند الفقدان يُفقد الوصول نهائياً ولا يمكن استعادتها.",
+        btnPrevStep: "← العودة للخطوة 1 (النسخة)",
+        capsuleUnlockTitleLabel: "الوقت المستهدف",
+        shareCardBadge: "مختومة",
+        btnShareCard: "✨ مشاركة بطاقة الختم",
+        summarySharedOk: "✅ فُتحت نافذة المشاركة.",
+        summaryCopiedOk: "✅ تم نسخ نص البطاقة.",
+        copyManualFallback: "⚠️ تعذر النسخ التلقائي؛ انسخ يدوياً.",
+        btnNewNote: "✍️ ملاحظة جديدة",
+        btnGoCapsules: "⏳ كبسولاتي",
+        listTitle: "⏳ كبسولاتي",
+        listHelperNote: "• توجد الملاحظة المشفرة وحزمة المفتاح المقفلة في kapsuller.txt (نسخة جماعية) و kapsul-yedek-<id>.txt (نسخة فردية)؛ لا يلزم مفتاح منفصل.\n• يتطلب الفتح تحرير القفل الزمني؛ لا يوجد ضمان لوقت ساعة دقيق.\n• احتفظ بالنسخ بأمان؛ عند فقدانها ومسح بيانات المتصفح يُفقد الوصول نهائياً ولا يمكن لأحد استعادتها.",
+        btnExport: "💾 تنزيل الكبسولات",
+        btnImport: "📂 تحميل كبسولة احتياطية",
+        btnConfirmImport: "تأكيد التحميل",
+        btnCancelImport: "إلغاء",
+        importPreviewTitle: "معاينة الكبسولة الاحتياطية (kapsuller.txt أو kapsul-yedek-<id>.txt)",
+        importPreviewMeta: "تم العثور على {valid} سجل صالح و{invalid} غير صالح.",
+        txtImportSummary: "✅ تم التحميل: {added} جديد، {updated} محدّث.",
+        txtImportDateNote: "تم تحديث {count} موعد.",
+        txtImportInvalid: "⚠️ لم يتم العثور على سجلات صالحة.",
+        txtImportTooLarge: "⚠️ الملف كبير جداً (الحد 5 ميجابايت).",
+        emptyDbExportWarn: "⚠️ لا توجد كبسولات لتنزيلها.",
+        filterAll: "الكل",
+        filterLocked: "مقفل",
+        filterUnlocked: "مفتوح",
+        phSearchCapsule: "ابحث بالعنوان...",
+        emptyFiltered: "لا توجد كبسولات مطابقة.",
+        emptyCapsules: "لا توجد كبسولات بعد.",
+        statusOpen: "🔓 مفتوح",
+        statusLocked: "🔒 مقفل",
+        openBtn: "🔓 فتح",
+        btnExportSingle: "📄 نسخة الكبسولة",
+        btnShareInvite: "📤 مشاركة",
+        btnHideNote: "🙈 إخفاء",
+        btnDelete: "🗑️ حذف",
+        deleteConfirmPrompt: "إزالة هذه الكبسولة من قائمة هذا الجهاز؟ (يمكن إعادة تحميلها عبر تحميل كبسولة احتياطية إذا احتفظت بـ kapsul-yedek-<id>.txt أو kapsuller.txt.)",
+        btnConfirmDelete: "نعم، احذف",
+        btnCancelDelete: "تراجع",
+        capsuleDeletedMsg: "🗑️ تمت الإزالة من القائمة.",
+        shareCopiedMsg: "✅ تم نسخ النص.",
+        singleExportedMsg: "✅ تم تنزيل نسخة الكبسولة الفردية (kapsul-yedek-<id>.txt).",
+        sealBrokenBanner: "🔓 فُتح الختم",
+        btnSealAnotherAfterOpen: "✍️ ملاحظة جديدة",
+        lockOpenedText: "فُتح القفل الزمني",
+        legacyCapsuleNotice: "سجل قديم بلا قفل زمني؛ أنشئ كبسولة جديدة.",
+        beaconPending: "⏳ لم يُفتح القفل الزمني بعد؛ بانتظار التحرير.",
+        drandDecryptErr: "⚠️ تعذر فتح الكبسولة. تحقق من الاتصال والنسخة (kapsuller.txt أو kapsul-yedek-<id>.txt) وأعد المحاولة.",
+        remPrefix: "⏳ متبقي",
+        remSuffix: "",
+        navCreate: "ملاحظة جديدة",
+        navList: "كبسولاتي"
+      },
+      ru: {
+        appTitle: "ToNote — Зашифрованные заметки во времени",
+        metaDesc: "Шифруйте заметку на устройстве, защищайте временной блокировкой и храните kapsuller.txt и kapsul-yedek-<id>.txt.",
+        brandName: "ToNote",
+        brandSub: "Зашифрованные заметки во времени",
+        heroBadge: "⏳ Капсула времени",
+        heroTitleMain: "Запечатай заметку",
+        heroTitleAccent: "Во времени",
+        heroSubtitle: "Заметка шифруется на устройстве, а пакет ключа привязывается к временной блокировке. Открытый текст и ключ не отправляются на сервер.",
+        btnGoApp: "🚀 Создать заметку",
+        skipToContent: "Перейти к содержимому",
+        installApp: "⬇ Установить",
+        installAppAria: "Установить ToNote",
+        howItWorksSummary: "🕰️ Как это работает, смысл бэкапов и почему нет гарантии точной секунды",
+        pointLockTitle: "Шифрование на устройстве и временная блокировка:",
+        pointLockBody: "Заметка шифруется на устройстве, а зашифрованная заметка и пакет ключа хранятся в файлах бэкапа. Отдельный пароль или ключ вводить не нужно.",
+        pointClockTitle: "Нет гарантии точного времени на часах:",
+        pointClockBody: "Время сопоставляется с шагами временной блокировки, а открытие происходит только после освобождения блокировки. Возможны задержки, а перевод часов на устройстве не откроет раньше срока.",
+        pointBackupTitle: "kapsuller.txt (все капсулы) и kapsul-yedek-<id>.txt (одна капсула):",
+        pointBackupBody: "kapsuller.txt — общий бэкап всех капсул на устройстве; kapsul-yedek-<id>.txt — отдельный бэкап только выбранной капсулы. Храните копии; при потере и очистке данных браузера доступ теряется навсегда и никто не сможет восстановить. Для открытия на другом устройстве загрузите резервную капсулу.",
+        pointTitleWarnTitle: "Заголовок виден:",
+        pointTitleWarnBody: "Заголовок не шифруется и виден в списке и поиске. Секретные данные пишите в тексте заметки.",
+        contactBtnTitle: "📬 Контакты и поддержка",
+        contactNoPanelText: "Панели или базы данных с данными пользователей нет; пишите напрямую в Telegram.",
+        contactTelegramLabel: "Telegram:",
+        donationTitle: "💛 Поддержите бесплатный ToNote без кошелька",
+        donationIntro: "Пожертвования добровольные; поддержка помогает сохранять приложение бесплатным и без рекламы.",
+        evmWalletLabel: "Адрес кошелька BNB-ETH (EVM):",
+        solWalletLabel: "Адрес кошелька Solana:",
+        btnCopyWallet: "📋 Копировать",
+        donationCopiedMsg: "Адрес кошелька скопирован. 💛",
+        createTitle: "⏳ Создать капсулу",
+        lblTitle: "Заголовок",
+        titleInfoAria: "Видимость заголовка",
+        titleInfoText: "Заголовок не шифруется и виден в списке и поиске. Секретные данные пишите в поле заметки.",
+        phTitle: "Напр.: Заметка себе в 2028",
+        lblMessage: "Заметка",
+        phMessage: "Введите заметку, которая останется закрытой до открытия временной блокировки...",
+        charWord: "симв.",
+        lineWord: "строк",
+        lblUnlockDate: "Время открытия",
+        dateSummaryPrefix: "Примерное время шага:",
+        unlockTimeHint: "Выбранное время сопоставляется со следующей временной блокировкой; точное время на часах не гарантируется.",
+        unlockRoundLabel: "Шаг блокировки:",
+        btnSeal: "🔒 Зашифровать и запечатать",
+        errMissingTitle: "⚠️ Введите заголовок.",
+        errMissingDate: "⚠️ Выберите время открытия.",
+        errMissingMessage: "⚠️ Напишите заметку.",
+        errMissingAll: "⚠️ Заполните заголовок, заметку и время открытия.",
+        errPastDate: "⚠️ Выберите будущее время. Открытие зависит от временной блокировки.",
+        errFarFutureDate: "⚠️ Дата не должна превышать 100 лет вперёд.",
+        timeSyncErr: "⚠️ Нет связи с сетью блокировки. Проверьте подключение и повторите.",
+        sealedOk: "✅ Капсула запечатана",
+        step1BackupInfo: "Зашифровано на устройстве и привязано к временной блокировке; отдельный пароль или ключ не нужен. kapsuller.txt — общий бэкап всех капсул.",
+        step1CriticalDanger: "⛔ БЭКАП ОБЯЗАТЕЛЕН: Если не скачать kapsuller.txt (общий бэкап всех капсул) и очистить данные браузера или сменить устройство, доступ пропадёт навсегда и никто не сможет его вернуть!",
+        step1MustDownloadNotice: "⛔ Сначала скачайте капсулы (kapsuller.txt)! Без скачивания резервной копии перейти дальше или подтвердить нельзя.",
+        btnDownloadNow: "💾 Скачать капсулы",
+        btnNextStep2: "Далее: Итог и карточка →",
+        confirmBannerTitle: "🎉 Итог запечатывания",
+        sumStepEncrypt: "Зашифровано на устройстве и не отправлено на сервер.",
+        sumStepKeyLocked: "Пакет ключа привязан к временной блокировке; отдельный ключ не нужен.",
+        sumStepTxtManual: "Общий бэкап kapsuller.txt скачан (все капсулы).",
+        sumStepTxtPending: "Общий бэкап kapsuller.txt не скачан; при потере доступ пропадёт навсегда и восстановление невозможно.",
+        btnPrevStep: "← Назад к шагу 1 (Бэкап)",
+        capsuleUnlockTitleLabel: "Целевое время",
+        shareCardBadge: "Запечатано",
+        btnShareCard: "✨ Поделиться карточкой",
+        summarySharedOk: "✅ Меню отправки открыто.",
+        summaryCopiedOk: "✅ Текст карточки скопирован.",
+        copyManualFallback: "⚠️ Автокопирование не удалось; скопируйте вручную.",
+        btnNewNote: "✍️ Новая заметка",
+        btnGoCapsules: "⏳ Капсулы",
+        listTitle: "⏳ Мои капсулы",
+        listHelperNote: "• Зашифрованная заметка и пакет ключа лежат в kapsuller.txt (общий бэкап) и kapsul-yedek-<id>.txt (бэкап одной капсулы); отдельный ключ не нужен.\n• Для открытия нужна публикация временной блокировки; точное время не гарантируется.\n• Храните бэкапы; при потере и очистке браузера доступ пропадёт навсегда и никто не сможет восстановить.",
+        btnExport: "💾 Скачать капсулы",
+        btnImport: "📂 Загрузить капсулу-бэкап",
+        btnConfirmImport: "Подтвердить загрузку",
+        btnCancelImport: "Отмена",
+        importPreviewTitle: "Предпросмотр капсулы-бэкапа (kapsuller.txt или kapsul-yedek-<id>.txt)",
+        importPreviewMeta: "Найдено корректных: {valid}; некорректных: {invalid}.",
+        txtImportSummary: "✅ Загружено: добавлено {added}, обновлено {updated}.",
+        txtImportDateNote: "Обновлено дат: {count}.",
+        txtImportInvalid: "⚠️ Корректные записи не найдены.",
+        txtImportTooLarge: "⚠️ Файл слишком большой (макс. 5 МБ).",
+        emptyDbExportWarn: "⚠️ Нет капсул для экспорта.",
+        filterAll: "Все",
+        filterLocked: "Закрыто",
+        filterUnlocked: "Открытые",
+        phSearchCapsule: "Поиск по заголовку...",
+        emptyFiltered: "Нет подходящих капсул.",
+        emptyCapsules: "Капсул пока нет.",
+        statusOpen: "🔓 Открыто",
+        statusLocked: "🔒 Закрыто",
+        openBtn: "🔓 Открыть",
+        btnExportSingle: "📄 Бэкап капсулы",
+        btnShareInvite: "📤 Поделиться",
+        btnHideNote: "🙈 Скрыть",
+        btnDelete: "🗑️ Удалить",
+        deleteConfirmPrompt: "Удалить капсулу из списка на устройстве? (При наличии kapsul-yedek-<id>.txt или kapsuller.txt можно загрузить через Загрузить капсулу-бэкап.)",
+        btnConfirmDelete: "Да, удалить",
+        btnCancelDelete: "Отмена",
+        capsuleDeletedMsg: "🗑️ Капсула удалена из списка.",
+        shareCopiedMsg: "✅ Текст скопирован.",
+        singleExportedMsg: "✅ Бэкап одной капсулы (kapsul-yedek-<id>.txt) скачан.",
+        sealBrokenBanner: "🔓 Печать снята",
+        btnSealAnotherAfterOpen: "✍️ Новая заметка",
+        lockOpenedText: "Временная блокировка открыта",
+        legacyCapsuleNotice: "Старая запись без временной блокировки; создайте новую капсулу.",
+        beaconPending: "⏳ Временная блокировка ещё не открыта; ожидание освобождения.",
+        drandDecryptErr: "⚠️ Не удалось открыть капсулу. Проверьте сеть и бэкап (kapsuller.txt или kapsul-yedek-<id>.txt).",
+        remPrefix: "⏳",
+        remSuffix: "осталось",
+        navCreate: "Создать",
+        navList: "Капсулы"
+      },
+      zh: {
+        appTitle: "ToNote — 封存于时间中的加密便签",
+        metaDesc: "在设备上加密便签，通过时间锁保护，并保存 kapsuller.txt 与 kapsul-yedek-<id>.txt。",
+        brandName: "ToNote",
+        brandSub: "封存于时间中的加密便签",
+        heroBadge: "⏳ 时间胶囊",
+        heroTitleMain: "将便签封存入",
+        heroTitleAccent: "时间胶囊",
+        heroSubtitle: "便签会在你的设备上加密，密钥包绑定到时间锁；便签明文和明文密钥都不会上传到服务器。",
+        btnGoApp: "🚀 新建便签",
+        skipToContent: "跳到主要内容",
+        installApp: "⬇ 安装应用",
+        installAppAria: "安装 ToNote",
+        howItWorksSummary: "🕰️ 工作原理、备份含义与为何不保证精确到秒",
+        pointLockTitle: "本地加密与时间锁：",
+        pointLockBody: "便签会在设备上加密，加密便签与锁定密钥包保存在备份文件中；你无需输入单独的密码或密钥。",
+        pointClockTitle: "不保证精确的钟表时间：",
+        pointClockBody: "所选时间会对应到时间锁步骤，只有时间锁释放后才能解锁。网络或释放延迟可能推迟开启，修改设备时间也无法提前解锁。",
+        pointBackupTitle: "kapsuller.txt（全部胶囊）与 kapsul-yedek-<id>.txt（单条胶囊）：",
+        pointBackupBody: "kapsuller.txt 是设备上全部胶囊的完整备份；kapsul-yedek-<id>.txt 仅是所选单条胶囊的独立备份。请妥善保存备份；若丢失且浏览器数据被清除，访问将永久丢失且无人能恢复。在其他设备上打开只需加载备份胶囊。",
+        pointTitleWarnTitle: "标题可见：",
+        pointTitleWarnBody: "便签标题未加密，会在列表和搜索中显示；敏感内容请写在正文中。",
+        contactBtnTitle: "📬 联系与支持",
+        contactNoPanelText: "没有存储用户数据的后台或数据库，可通过 Telegram 直接联系。",
+        contactTelegramLabel: "Telegram：",
+        donationTitle: "💛 让 ToNote 保持免费与免钱包",
+        donationIntro: "捐赠完全自愿，支持者有助于让应用持续免费且无广告。",
+        evmWalletLabel: "BNB-ETH (EVM) 钱包地址：",
+        solWalletLabel: "Solana 钱包地址：",
+        btnCopyWallet: "📋 复制",
+        donationCopiedMsg: "钱包地址已复制。💛",
+        createTitle: "⏳ 创建胶囊",
+        lblTitle: "标题",
+        titleInfoAria: "标题可见性",
+        titleInfoText: "标题未加密，会在列表和搜索中显示；敏感内容请写在正文中。",
+        phTitle: "例如：写给 2028 年自己的信",
+        lblMessage: "便签",
+        phMessage: "写下在时间锁打开前保持锁定的便签...",
+        charWord: "字符",
+        lineWord: "行",
+        lblUnlockDate: "开启时间",
+        dateSummaryPrefix: "对应的大致时间：",
+        unlockTimeHint: "所选时间会对应到下一个时间锁，并非精确的钟表时间保证；解锁需要时间锁释放。",
+        unlockRoundLabel: "时间锁步骤：",
+        btnSeal: "🔒 加密并封存",
+        errMissingTitle: "⚠️ 请输入标题。",
+        errMissingDate: "⚠️ 请选择开启时间。",
+        errMissingMessage: "⚠️ 请输入便签内容。",
+        errMissingAll: "⚠️ 请填写标题、便签内容和开启时间。",
+        errPastDate: "⚠️ 请选择未来时间；实际开启仍取决于时间锁释放。",
+        errFarFutureDate: "⚠️ 开启日期不得超过 100 年后。",
+        timeSyncErr: "⚠️ 无法连接时间锁网络，请检查网络后重试。",
+        sealedOk: "✅ 胶囊已封存",
+        step1BackupInfo: "已在设备上加密并绑定到时间锁，无需单独的密码或密钥。kapsuller.txt 是全部胶囊的完整备份。",
+        step1CriticalDanger: "⛔ 必须备份：如果不下载 kapsuller.txt（全部胶囊的完整备份）且清除浏览器数据或更换设备，访问将永久丢失且无人能恢复！",
+        step1MustDownloadNotice: "⛔ 请先下载胶囊（kapsuller.txt）！未下载备份前无法进入下一步或确认。",
+        btnDownloadNow: "💾 下载胶囊",
+        btnNextStep2: "下一步：摘要与封印卡片 →",
+        confirmBannerTitle: "🎉 封存摘要",
+        sumStepEncrypt: "已在设备上加密，未上传至服务器。",
+        sumStepKeyLocked: "密钥包已绑定到时间锁，无需单独密钥。",
+        sumStepTxtManual: "已下载完整备份 kapsuller.txt（全部胶囊）。",
+        sumStepTxtPending: "尚未下载完整备份 kapsuller.txt；若丢失将永久无法访问且无人能恢复。",
+        btnPrevStep: "← 返回第 1 步（备份）",
+        capsuleUnlockTitleLabel: "目标时间",
+        shareCardBadge: "已封存",
+        btnShareCard: "✨ 分享封印卡片",
+        summarySharedOk: "✅ 已打开分享菜单。",
+        summaryCopiedOk: "✅ 已复制卡片文案。",
+        copyManualFallback: "⚠️ 自动复制失败，请手动复制。",
+        btnNewNote: "✍️ 新建便签",
+        btnGoCapsules: "⏳ 胶囊",
+        listTitle: "⏳ 我的胶囊",
+        listHelperNote: "• 加密便签与锁定密钥包均在 kapsuller.txt（完整备份）和 kapsul-yedek-<id>.txt（单条胶囊备份）中，无需单独密钥。\n• 解锁需要时间锁释放，不保证精确钟表时间。\n• 请妥善保存备份；若丢失且清除浏览器数据，访问将永久丢失且无人能恢复。",
+        btnExport: "💾 下载胶囊",
+        btnImport: "📂 加载备份胶囊",
+        btnConfirmImport: "确认加载",
+        btnCancelImport: "取消",
+        importPreviewTitle: "备份胶囊预览（kapsuller.txt 或 kapsul-yedek-<id>.txt）",
+        importPreviewMeta: "找到 {valid} 条有效记录和 {invalid} 条无效记录。",
+        txtImportSummary: "✅ 已加载：新增 {added} 条，更新 {updated} 条。",
+        txtImportDateNote: "已更新 {count} 个时间。",
+        txtImportInvalid: "⚠️ 未找到有效胶囊记录。",
+        txtImportTooLarge: "⚠️ 文件过大（最大 5 MB）。",
+        emptyDbExportWarn: "⚠️ 没有可导出的胶囊。",
+        filterAll: "全部",
+        filterLocked: "已锁定",
+        filterUnlocked: "已打开",
+        phSearchCapsule: "按标题搜索...",
+        emptyFiltered: "没有匹配的胶囊。",
+        emptyCapsules: "还没有胶囊。",
+        statusOpen: "🔓 已打开",
+        statusLocked: "🔒 已锁定",
+        openBtn: "🔓 打开",
+        btnExportSingle: "📄 胶囊备份",
+        btnShareInvite: "📤 分享",
+        btnHideNote: "🙈 隐藏",
+        btnDelete: "🗑️ 删除",
+        deleteConfirmPrompt: "要从本机列表中移除该胶囊吗？（若保留了 kapsul-yedek-<id>.txt 或 kapsuller.txt，可通过加载备份胶囊重新加载。）",
+        btnConfirmDelete: "确认删除",
+        btnCancelDelete: "取消",
+        capsuleDeletedMsg: "🗑️ 已从列表中移除。",
+        shareCopiedMsg: "✅ 已复制分享文案。",
+        singleExportedMsg: "✅ 已下载单条胶囊备份（kapsul-yedek-<id>.txt）。",
+        sealBrokenBanner: "🔓 封印已开启",
+        btnSealAnotherAfterOpen: "✍️ 新建便签",
+        lockOpenedText: "时间锁已开启",
+        legacyCapsuleNotice: "旧记录无时间锁，请重新创建胶囊。",
+        beaconPending: "⏳ 时间锁尚未开启，正在等待释放。",
+        drandDecryptErr: "⚠️ 无法打开胶囊，请检查网络和备份（kapsuller.txt 或 kapsul-yedek-<id>.txt）后重试。",
+        remPrefix: "⏳",
+        remSuffix: "剩余",
+        navCreate: "新建便签",
+        navList: "胶囊"
+      }
+    };
+
+    function t(key) {
+      return (I18N[currentLang] && I18N[currentLang][key]) || I18N.tr[key] || key;
+    }
+
+    function formatTemplate(str, params) {
+      return Object.keys(params).reduce(
+        (acc, k) => acc.replace(new RegExp(`\\{${k}\\}`, "g"), params[k]),
+        str
+      );
+    }
+
+    function isValidCipherBase64(b64) {
+      if (typeof b64 !== "string" || b64.length < 36 || b64.length > 200000) return false;
+      if (!/^[A-Za-z0-9+/]+={0,2}$/.test(b64) || b64.length % 4 !== 0) return false;
+      try {
+        const raw = atob(b64);
+        return raw.length >= 29;
+      } catch {
+        return false;
+      }
+    }
+
+    function updateSeoMeta() {
+      const titleText = t("appTitle");
+      const descText = t("metaDesc");
+      document.title = titleText;
+      ["metaDescription", "ogDescription", "twitterDescription"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.setAttribute("content", descText);
+      });
+      ["ogTitle", "twitterTitle"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.setAttribute("content", titleText);
+      });
+    }
+
+    function detectBrowserLanguage() {
+      const saved = localStorage.getItem(LANG_STORAGE_KEY);
+      if (saved && I18N[saved]) return saved;
+      const navLang = (navigator.language || "tr").slice(0, 2).toLowerCase();
+      return I18N[navLang] ? navLang : "tr";
+    }
+
+    function updateMessageCounter() {
+      const ta = document.getElementById("messageInput");
+      const counterEl = document.getElementById("messageCounter");
+      if (!ta || !counterEl) return;
+      const val = ta.value;
+      const chars = val.length;
+      const lines = val.length ? val.split(/\r?\n/).length : 0;
+      counterEl.textContent = `${chars} ${t("charWord")} · ${lines} ${t("lineWord")}`;
+    }
+
+    function handleMessageInput() {
+      clearFormNotice();
+      updateMessageCounter();
+    }
+
+    function updateSelectedDateSummary() {
+      const input = document.getElementById("unlockInput");
+      const summaryEl = document.getElementById("selectedDateSummary");
+      if (!input || !summaryEl) return;
+      if (!input.value) {
+        summaryEl.textContent = "";
+        return;
+      }
+      const ts = new Date(input.value).getTime();
+      if (isNaN(ts)) {
+        summaryEl.textContent = "";
+        return;
+      }
+      summaryEl.textContent = `${t("dateSummaryPrefix")} ${formatDateTimeInDeviceTz(ts, currentLang)}`;
+    }
+
+    function handleUnlockInputChange() {
+      clearFormNotice();
+      updateSelectedDateSummary();
+    }
+
+    function showFormNotice(msg, focusEl) {
+      const el = document.getElementById("createFormNotice");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      if (focusEl) {
+        focusEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        setTimeout(() => focusEl.focus({ preventScroll: true }), 120);
+      }
+    }
+
+    function clearFormNotice() {
+      const el = document.getElementById("createFormNotice");
+      if (!el) return;
+      el.textContent = "";
+      el.classList.add("hidden");
+    }
+
+    function hideStep1BlockNotice() {
+      const el = document.getElementById("step1BlockNotice");
+      if (!el) return;
+      el.textContent = "";
+      el.classList.add("hidden");
+    }
+
+    function showStep1BlockNotice(msg) {
+      const el = document.getElementById("step1BlockNotice");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove("hidden");
+    }
+
+    function hideListBanner() {
+      if (listBannerAutoHideTimer) {
+        clearTimeout(listBannerAutoHideTimer);
+        listBannerAutoHideTimer = null;
+      }
+      const el = document.getElementById("listStatusBanner");
+      if (!el) return;
+      el.innerHTML = "";
+      el.classList.add("hidden");
+    }
+
+    function showListBanner(msg, isWarn = false, autoDismiss = false) {
+      if (listBannerAutoHideTimer) {
+        clearTimeout(listBannerAutoHideTimer);
+        listBannerAutoHideTimer = null;
+      }
+      const el = document.getElementById("listStatusBanner");
+      if (!el) return;
+      el.className = "status-banner " + (isWarn ? "status-banner-warn" : "status-banner-ok");
+      el.innerHTML = `<div>${escapeHtml(msg)}</div>`;
+      el.classList.remove("hidden");
+
+      if (autoDismiss) {
+        listBannerAutoHideTimer = setTimeout(() => {
+          hideListBanner();
+        }, AUTO_DISMISS_MS);
+      }
+    }
+
+    function updateStepHeader() {
+      const textEl = document.getElementById("stepIndicatorText");
+      const barEl = document.getElementById("stepProgressBar");
+      if (!textEl || !barEl) return;
+      textEl.textContent = `${currentSealStep} / 2`;
+      barEl.className = "step-pill step-" + currentSealStep;
+    }
+
+    function syncBottomNavVisibility() {
+      const bottomNav = document.getElementById("bottomNav");
+      const isHome = !document.getElementById("view-home")?.classList.contains("hidden");
+      const isCreate = !document.getElementById("view-create")?.classList.contains("hidden");
+      const isStepsActive = Boolean(document.getElementById("createStepsStage")?.classList.contains("active"));
+      const hideForStep2 = isCreate && isStepsActive && currentSealStep === 2;
+
+      document.body.classList.toggle("step2-active", hideForStep2);
+      if (bottomNav) {
+        bottomNav.classList.toggle("hidden", isHome || hideForStep2);
+      }
+    }
+
+    function renderConfirmationSummary() {
+      if (!latestSealedRecord) return;
+      const listEl = document.getElementById("sealSummaryChecklist");
+      const cardTitleEl = document.getElementById("shareCardTitle");
+      const cardMetaEl = document.getElementById("shareCardMeta");
+      if (!listEl) return;
+
+      const isTxtDownloaded = Boolean(backupDownloadedInFlow);
+      const txtLineText = isTxtDownloaded ? t("sumStepTxtManual") : t("sumStepTxtPending");
+      const txtMarkClass = isTxtDownloaded ? "ok-mark" : "danger-mark";
+      const txtMarkChar = isTxtDownloaded ? "✓" : "!";
+
+      listEl.innerHTML = [
+        `<li><span class="ok-mark">✓</span><span>${escapeHtml(t("sumStepEncrypt"))}</span></li>`,
+        `<li><span class="ok-mark">✓</span><span>${escapeHtml(t("sumStepKeyLocked"))}</span></li>`,
+        `<li><span class="${txtMarkClass}">${txtMarkChar}</span><span>${escapeHtml(txtLineText)}</span></li>`
+      ].join("");
+
+      const unlockFormatted = formatDateTimeInDeviceTz(latestSealedRecord.unlockAt, currentLang);
+      if (cardTitleEl) cardTitleEl.textContent = latestSealedRecord.title;
+      if (cardMetaEl) {
+        cardMetaEl.innerHTML = `
+          <span class="share-card-meta-label">${escapeHtml(t("capsuleUnlockTitleLabel"))}</span>
+          <span>⏳ ${escapeHtml(unlockFormatted)}</span>
+        `;
+      }
+    }
+
+    function goToSealStep(step) {
+      if (step === 2 && !backupDownloadedInFlow) {
+        currentSealStep = 1;
+        document.getElementById("stepPanel1").classList.remove("hidden");
+        document.getElementById("stepPanel2").classList.add("hidden");
+        showStep1BlockNotice(t("step1MustDownloadNotice"));
+        updateStepHeader();
+        syncBottomNavVisibility();
+        return;
+      }
+
+      hideStep1BlockNotice();
+      currentSealStep = step === 2 ? 2 : 1;
+      document.getElementById("stepPanel1").classList.toggle("hidden", currentSealStep !== 1);
+      document.getElementById("stepPanel2").classList.toggle("hidden", currentSealStep !== 2);
+
+      if (currentSealStep === 2) {
+        renderConfirmationSummary();
+      }
+      updateStepHeader();
+      syncBottomNavVisibility();
+    }
+
+    function resetCreateFlow() {
+      latestSealedRecord = null;
+      currentSealStep = 1;
+      backupDownloadedInFlow = false;
+      clearFormNotice();
+      hideStep1BlockNotice();
+      document.getElementById("step1ExportStatus").textContent = "";
+      document.getElementById("summaryShareStatus").textContent = "";
+      document.getElementById("createStepsStage").classList.remove("active");
+      document.getElementById("createFormStage").classList.remove("hidden");
+      updateMessageCounter();
+      updateSelectedDateSummary();
+      syncBottomNavVisibility();
+    }
+
+    function goToCapsulesFromCreate() {
+      resetCreateFlow();
+      switchViewByName("list");
+    }
+
+    function setLanguage(lang) {
+      currentLang = I18N[lang] ? lang : "tr";
+      localStorage.setItem(LANG_STORAGE_KEY, currentLang);
+      document.documentElement.lang = currentLang === "zh" ? "zh-CN" : currentLang;
+      document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
+      document.getElementById("langSelect").value = currentLang;
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        el.textContent = t(el.dataset.i18n);
+      });
+      document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+        el.placeholder = t(el.dataset.i18nPlaceholder);
+      });
+      document.querySelectorAll("[data-i18n-aria]").forEach(el => {
+        el.setAttribute("aria-label", t(el.dataset.i18nAria));
+      });
+
+      updateSeoMeta();
+      updateTimezoneIndicator();
+      updateMessageCounter();
+      updateSelectedDateSummary();
+
+      if (donationToastKey) {
+        const donationStatusEl = document.getElementById("donationCopyStatus");
+        if (donationStatusEl) donationStatusEl.textContent = t(donationToastKey);
+      }
+
+      if (latestSealedRecord) {
+        document.getElementById("sealedUnlockMeta").textContent =
+          `${t("capsuleUnlockTitleLabel")}: ${formatDateTimeInDeviceTz(latestSealedRecord.unlockAt, currentLang)} • ${t("unlockRoundLabel")} ${latestSealedRecord.unlockRound}`;
+        if (currentSealStep === 2) {
+          renderConfirmationSummary();
+        }
+      }
+
+      if (!document.getElementById("view-list").classList.contains("hidden")) {
+        renderCapsules();
+      }
+      if (activePopoverPair) {
+        positionGenericPopover(activePopoverPair.btnId, activePopoverPair.popId);
+      }
+    }
+
+    function triggerTxtImport() {
+      document.getElementById("txtFileInput").click();
+    }
+
+    function getDatabase() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(DB_STORAGE_KEY));
+        if (!Array.isArray(parsed)) return [];
+        return parsed.map(item => {
+          const { unlockKey, ownerToken, ...record } = item;
+          return record;
+        });
+      } catch {
+        return [];
+      }
+    }
+
+    function saveDatabase(records) {
+      const sanitized = records.slice(0, MAX_CAPSULES_COUNT).map(item => {
+        const { unlockKey, ownerToken, ...record } = item;
+        return record;
+      });
+      localStorage.setItem(DB_STORAGE_KEY, JSON.stringify(sanitized));
+    }
+
+    function switchViewByName(viewName) {
+      if (location.hash !== "#" + viewName && viewName === "home") {
+        history.replaceState(null, "", "#" + viewName);
+      }
+      const targetBtn = document.querySelector(`.nav-btn[data-nav="${viewName}"]`);
+      switchView(viewName, targetBtn);
+    }
+
+    function switchView(viewName, btn) {
+      closeAllInfoPopovers();
+      const isHome = viewName === "home";
+      document.body.classList.toggle("home-active", isHome);
+
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+
+      ["home", "create", "list"].forEach(v => {
+        const el = document.getElementById("view-" + v);
+        if (el) el.classList.toggle("hidden", v !== viewName);
+      });
+
+      if (viewName === "create" && !latestSealedRecord) {
+        resetCreateFlow();
+      }
+      if (viewName === "list") {
+        bindCapsuleDelegation();
+        renderCapsules();
+      } else if (tickerInterval) {
+        clearInterval(tickerInterval);
+        tickerInterval = null;
+      }
+
+      syncBottomNavVisibility();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    async function encryptMessage(plainText, unlockRound) {
+      const rawKey = crypto.getRandomValues(new Uint8Array(32));
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const cryptoKey = await crypto.subtle.importKey("raw", rawKey, "AES-GCM", false, ["encrypt"]);
+      const encoded = new TextEncoder().encode(plainText);
+      const encryptedBuffer = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, cryptoKey, encoded);
+
+      const combined = new Uint8Array(iv.length + encryptedBuffer.byteLength);
+      combined.set(iv, 0);
+      combined.set(new Uint8Array(encryptedBuffer), iv.length);
+
+      let binary = "";
+      for (let i = 0; i < combined.length; i++) {
+        binary += String.fromCharCode(combined[i]);
+      }
+      const cipherBase64 = btoa(binary);
+      const lockedKey = await Tlock.timelockEncrypt(unlockRound, Tlock.Buffer.from(rawKey), drandClient);
+      return { cipherBase64, lockedKey };
+    }
+
+    async function decryptMessage(cipherBase64, unlockKeyHex) {
+      const cleanHex = (unlockKeyHex || "").trim();
+      if (!/^[0-9a-fA-F]{64}$/.test(cleanHex)) throw new Error("Invalid key");
+      if (!isValidCipherBase64(cipherBase64)) throw new Error("Invalid payload");
+      const rawKey = new Uint8Array(cleanHex.match(/.{1,2}/g).map(h => parseInt(h, 16)));
+      const combined = Uint8Array.from(atob(cipherBase64), c => c.charCodeAt(0));
+      if (combined.length < 29) throw new Error("Invalid payload");
+      const iv = combined.slice(0, 12);
+      const data = combined.slice(12);
+      const cryptoKey = await crypto.subtle.importKey("raw", rawKey, "AES-GCM", false, ["decrypt"]);
+      const decryptedBuffer = await crypto.subtle.decrypt({ name: "AES-GCM", iv }, cryptoKey, data);
+      return new TextDecoder().decode(decryptedBuffer);
+    }
+
+    async function copyPlainText(text) {
+      try {
+        if (navigator.clipboard && window.isSecureContext && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+      } catch {}
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        const ok = !!document.execCommand("copy");
+        document.body.removeChild(ta);
+        return ok;
+      } catch {
+        return false;
+      }
+    }
+
+    async function copyDonationWallet(chain) {
+      const addr = chain === "sol" ? SOL_DONATION_ADDR : EVM_DONATION_ADDR;
+      const statusEl = document.getElementById("donationCopyStatus");
+      const ok = await copyPlainText(addr);
+      if (!statusEl) return;
+      if (ok) {
+        statusEl.style.color = "var(--success)";
+        donationToastKey = "donationCopiedMsg";
+        statusEl.textContent = t("donationCopiedMsg");
+      } else {
+        statusEl.style.color = "var(--warn)";
+        donationToastKey = "copyManualFallback";
+        statusEl.textContent = t("copyManualFallback");
+      }
+    }
+
+    function handleManualExportInFlow() {
+      const exported = exportTxtDatabase();
+      const statusEl = document.getElementById("step1ExportStatus");
+      if (!exported) {
+        if (statusEl) {
+          statusEl.style.color = "var(--warn)";
+          statusEl.textContent = t("emptyDbExportWarn");
+        }
+        return;
+      }
+      backupDownloadedInFlow = true;
+      hideStep1BlockNotice();
+      if (statusEl) {
+        statusEl.style.color = "var(--success)";
+        statusEl.textContent = t("sumStepTxtManual");
+      }
+    }
+
+    async function shareCompletionSummary() {
+      if (!latestSealedRecord) return;
+      const unlockFormatted = formatDateTimeInDeviceTz(latestSealedRecord.unlockAt, currentLang);
+      const cardText = `⏳ ToNote — ${t("shareCardBadge")}\n📌 "${latestSealedRecord.title}"\n🔓 ${t("capsuleUnlockTitleLabel")}: ${unlockFormatted}\n${SHARE_HOME_URL}`;
+      const statusEl = document.getElementById("summaryShareStatus");
+
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: `ToNote — ${latestSealedRecord.title}`, text: cardText });
+          if (statusEl) {
+            statusEl.style.color = "var(--success)";
+            statusEl.textContent = t("summarySharedOk");
+          }
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+      }
+
+      const ok = await copyPlainText(cardText);
+      if (statusEl) {
+        statusEl.style.color = ok ? "var(--success)" : "var(--warn)";
+        statusEl.textContent = ok ? t("summaryCopiedOk") : t("copyManualFallback");
+      }
+    }
+
+    function exportSingleCapsuleTxt(id) {
+      const item = getDatabase().find(x => x.id === id);
+      if (!item) return;
+
+      const safeTitle = String(item.title || "").replace(/[\r\n]+/g, " ");
+      const lines = [
+        "============================================================",
+        "TONOTE - TEKIL KAPSUL YEDEGI (YALNIZCA BU KAPSUL)",
+        "URL: https://tonote.org",
+        "============================================================",
+        "",
+        "--- KAYIT #1 ---",
+        `ID: ${item.id}`,
+        `BASLIK: ${safeTitle}`,
+        `OLUSTURMA_TS: ${item.createdAt}`,
+        `ACILIS_TS: ${item.unlockAt}`,
+        `ACILIS_TARIHI_UTC: ${new Date(item.unlockAt).toISOString()}`,
+        `ZAMAN_KILIDI_ADIMI: ${item.unlockRound}`,
+        `SIFRELI_NOT: ${item.cipherText}`,
+        `KILITLI_ANAHTAR: ${encodeTextBase64(item.lockedKey)}`,
+        ""
+      ];
+
+      const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `kapsul-yedek-${item.id.toLowerCase()}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showListBanner(t("singleExportedMsg"), false, true);
+    }
+
+    async function shareCapsuleInvite(id) {
+      const item = getDatabase().find(x => x.id === id);
+      if (!item) return;
+
+      const formattedDate = formatDateTimeInDeviceTz(item.unlockAt, currentLang);
+      const shareText = `"${item.title}" • ${t("capsuleUnlockTitleLabel")}: ${formattedDate} — ${SHARE_HOME_URL}`;
+
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: item.title, text: shareText });
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+      }
+
+      const ok = await copyPlainText(shareText);
+      showListBanner(ok ? t("shareCopiedMsg") : t("copyManualFallback"), !ok, ok);
+    }
+
+    async function sealMessage() {
+      const titleInput = document.getElementById("titleInput");
+      const unlockInput = document.getElementById("unlockInput");
+      const messageInput = document.getElementById("messageInput");
+
+      const title = titleInput.value.trim();
+      const unlockStr = unlockInput.value;
+      const body = messageInput.value.trim();
+
+      clearFormNotice();
+
+      const missingCount = [!title, !body, !unlockStr].filter(Boolean).length;
+      if (missingCount >= 2) {
+        showFormNotice(t("errMissingAll"), !title ? titleInput : (!body ? messageInput : unlockInput));
+        return;
+      }
+      if (!title) {
+        showFormNotice(t("errMissingTitle"), titleInput);
+        return;
+      }
+      if (!body) {
+        showFormNotice(t("errMissingMessage"), messageInput);
+        return;
+      }
+      if (!unlockStr) {
+        showFormNotice(t("errMissingDate"), unlockInput);
+        return;
+      }
+
+      const requestedUnlockTime = new Date(unlockStr).getTime();
+      if (isNaN(requestedUnlockTime) || requestedUnlockTime <= Date.now()) {
+        showFormNotice(t("errPastDate"), unlockInput);
+        return;
+      }
+      const maxAllowedMs = Date.now() + MAX_FUTURE_YEARS * 365.25 * 24 * 60 * 60 * 1000;
+      if (requestedUnlockTime > maxAllowedMs) {
+        showFormNotice(t("errFarFutureDate"), unlockInput);
+        return;
+      }
+
+      const unlockRound = getDrandRoundForTime(requestedUnlockTime);
+      const unlockTime = Tlock.roundTime(DRAND_CHAIN_INFO, unlockRound);
+      let latestBeacon;
+      try {
+        latestBeacon = await drandClient.latest();
+      } catch {
+        showFormNotice(t("timeSyncErr"), unlockInput);
+        return;
+      }
+      if (unlockRound <= latestBeacon.round) {
+        showFormNotice(t("errPastDate"), unlockInput);
+        return;
+      }
+
+      let encrypted;
+      try {
+        encrypted = await encryptMessage(body, unlockRound);
+        latestBeacon = await drandClient.latest();
+      } catch {
+        showFormNotice(t("timeSyncErr"), unlockInput);
+        return;
+      }
+      if (unlockRound <= latestBeacon.round) {
+        showFormNotice(t("errPastDate"), unlockInput);
+        return;
+      }
+
+      const id = "KPS-" + Array.from(crypto.getRandomValues(new Uint8Array(8)))
+        .map(byte => byte.toString(16).padStart(2, "0"))
+        .join("")
+        .toUpperCase();
+
+      const record = {
+        id,
+        title,
+        createdAt: Date.now(),
+        unlockAt: unlockTime,
+        unlockRound,
+        cipherText: encrypted.cipherBase64,
+        lockedKey: encrypted.lockedKey
+      };
+
+      latestSealedRecord = record;
+      backupDownloadedInFlow = false;
+
+      const db = getDatabase();
+      db.unshift(record);
+      saveDatabase(db);
+
+      hideStep1BlockNotice();
+      document.getElementById("step1ExportStatus").textContent = "";
+      document.getElementById("summaryShareStatus").textContent = "";
+      document.getElementById("sealedUnlockMeta").textContent =
+        `${t("capsuleUnlockTitleLabel")}: ${formatDateTimeInDeviceTz(unlockTime, currentLang)} • ${t("unlockRoundLabel")} ${unlockRound}`;
+
+      document.getElementById("createFormStage").classList.add("hidden");
+      document.getElementById("createStepsStage").classList.add("active");
+      goToSealStep(1);
+      window.scrollTo({ top: 0, behavior: "instant" });
+
+      titleInput.value = "";
+      messageInput.value = "";
+      updateMessageCounter();
+    }
+
+    function exportTxtDatabase() {
+      const db = getDatabase();
+      if (!db.length) {
+        if (!document.getElementById("view-list").classList.contains("hidden")) {
+          showListBanner(t("emptyDbExportWarn"), true, false);
+        }
+        return false;
+      }
+
+      const lines = [
+        "============================================================",
+        "TONOTE - KAPSULLER TOPLU YEDEGI (TUM KAPSULLER)",
+        "CreatedUTC: " + new Date().toISOString(),
+        "Total: " + db.length,
+        "============================================================",
+        ""
+      ];
+
+      db.forEach((item, index) => {
+        const safeTitle = String(item.title || "").replace(/[\r\n]+/g, " ");
+        lines.push(`--- KAYIT #${index + 1} ---`);
+        lines.push(`ID: ${item.id}`);
+        lines.push(`BASLIK: ${safeTitle}`);
+        lines.push(`OLUSTURMA_TS: ${item.createdAt}`);
+        lines.push(`ACILIS_TS: ${item.unlockAt}`);
+        lines.push(`ACILIS_TARIHI_UTC: ${new Date(item.unlockAt).toISOString()}`);
+        lines.push(`ZAMAN_KILIDI_ADIMI: ${item.unlockRound}`);
+        lines.push(`SIFRELI_NOT: ${item.cipherText}`);
+        lines.push(`KILITLI_ANAHTAR: ${encodeTextBase64(item.lockedKey)}`);
+        lines.push("");
+      });
+
+      const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "kapsuller.txt";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      return true;
+    }
+
+    function isReasonableTimestamp(ms) {
+      return Number.isFinite(ms) && ms >= 1700000000000 && ms <= 4102444800000;
+    }
+
+    function importTxtDatabase(event) {
+      const file = event.target.files[0];
+      event.target.value = "";
+      if (!file) return;
+
+      if (file.size > MAX_IMPORT_BYTES) {
+        showListBanner(t("txtImportTooLarge"), true, false);
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const content = String(e.target.result || "");
+        const blocks = content.split(/--- KAYIT #\d+ ---/).slice(1);
+        if (!blocks.length) {
+          showListBanner(t("txtImportInvalid"), true, false);
+          return;
+        }
+
+        const records = [];
+        let invalid = 0;
+        blocks.forEach(block => {
+          const getField = (...names) => {
+            for (const name of names) {
+              const match = block.match(new RegExp(`^${name}:\\s*(.+)$`, "m"));
+              if (match) return match[1].trim();
+            }
+            return "";
+          };
+
+          const rawId = getField("ID");
+          const id = /^[A-Za-z0-9_-]{3,40}$/.test(rawId) ? rawId : "";
+          const title = getField("BASLIK").slice(0, 160);
+          const rawCreated = Number(getField("OLUSTURMA_TS"));
+          const unlockRound = Number(getField("ZAMAN_KILIDI_ADIMI", "DRAND_TURU"));
+          const cipherText = getField("SIFRELI_NOT", "SIFRELI_VERI");
+          let lockedKey = "";
+          try {
+            lockedKey = decodeTextBase64(getField("KILITLI_ANAHTAR", "KILITLI_ANAHTAR_BASE64"));
+          } catch {
+            lockedKey = "";
+          }
+
+          const unlockAt = Number.isSafeInteger(unlockRound) && unlockRound > 0
+            ? Tlock.roundTime(DRAND_CHAIN_INFO, unlockRound)
+            : NaN;
+          const createdAt = isReasonableTimestamp(rawCreated) ? rawCreated : Date.now();
+          const validBase64 = isValidCipherBase64(cipherText);
+
+          if (id && isReasonableTimestamp(unlockAt) && validBase64 && lockedKey.startsWith("-----BEGIN AGE ENCRYPTED FILE-----")) {
+            records.push({ id, title: title || "Capsule", createdAt, unlockAt, unlockRound, cipherText, lockedKey });
+          } else {
+            invalid++;
+          }
+        });
+
+        if (!records.length) {
+          showListBanner(t("txtImportInvalid"), true, false);
+          return;
+        }
+
+        pendingTxtImport = records;
+        document.getElementById("importPreviewTitle").textContent = t("importPreviewTitle");
+        document.getElementById("importPreviewMeta").textContent =
+          formatTemplate(t("importPreviewMeta"), { valid: records.length, invalid });
+        document.getElementById("importPreview").classList.remove("hidden");
+      };
+      reader.readAsText(file, "utf-8");
+    }
+
+    function cancelTxtImport() {
+      pendingTxtImport = null;
+      document.getElementById("importPreview").classList.add("hidden");
+    }
+
+    function confirmTxtImport() {
+      if (!pendingTxtImport) return;
+      const db = getDatabase();
+      let added = 0;
+      let updated = 0;
+      let dateChangedCount = 0;
+
+      pendingTxtImport.forEach(record => {
+        const existingIndex = db.findIndex(x => x.id === record.id);
+        if (existingIndex === -1) {
+          if (db.length < MAX_CAPSULES_COUNT) {
+            db.push(record);
+            added++;
+          }
+        } else {
+          const prevUnlock = db[existingIndex].unlockAt;
+          const cipherChanged = db[existingIndex].cipherText !== record.cipherText ||
+            db[existingIndex].lockedKey !== record.lockedKey;
+          db[existingIndex].cipherText = record.cipherText;
+          db[existingIndex].lockedKey = record.lockedKey;
+          db[existingIndex].unlockAt = record.unlockAt;
+          db[existingIndex].unlockRound = record.unlockRound;
+          if (record.title) db[existingIndex].title = record.title;
+          if (cipherChanged) delete decryptedCacheMap[record.id];
+          if (prevUnlock !== record.unlockAt) dateChangedCount++;
+          updated++;
+        }
+      });
+
+      pendingTxtImport = null;
+      document.getElementById("importPreview").classList.add("hidden");
+      if (!added && !updated) {
+        showListBanner(t("txtImportInvalid"), true, false);
+        return;
+      }
+
+      saveDatabase(db);
+      renderCapsules();
+      let summaryMsg = formatTemplate(t("txtImportSummary"), { added, updated });
+      if (dateChangedCount > 0) {
+        summaryMsg += ` ${formatTemplate(t("txtImportDateNote"), { count: dateChangedCount })}`;
+      }
+      showListBanner(summaryMsg, false, true);
+    }
+
+    function handleSearchInput() {
+      const val = document.getElementById("capsuleSearchInput")?.value || "";
+      const btn = document.getElementById("clearSearchBtn");
+      if (btn) btn.classList.toggle("hidden", !val.length);
+      renderCapsules();
+    }
+
+    function clearCapsuleSearch() {
+      const input = document.getElementById("capsuleSearchInput");
+      if (input) input.value = "";
+      const btn = document.getElementById("clearSearchBtn");
+      if (btn) btn.classList.add("hidden");
+      renderCapsules();
+    }
+
+    function setCapsuleFilter(filterType, chipEl) {
+      currentFilter = filterType;
+      document.querySelectorAll(".filter-tabs .chip").forEach(c => c.classList.remove("active"));
+      if (chipEl) chipEl.classList.add("active");
+      renderCapsules();
+    }
+
+    function requestDeleteCapsule(id) {
+      deleteConfirmOpenMap[id] = true;
+      renderCapsules();
+    }
+
+    function cancelDeleteCapsule(id) {
+      delete deleteConfirmOpenMap[id];
+      renderCapsules();
+    }
+
+    function confirmDeleteCapsule(id) {
+      delete deleteConfirmOpenMap[id];
+      delete decryptedCacheMap[id];
+      delete cardNoticeMap[id];
+      const db = getDatabase().filter(item => item.id !== id);
+      saveDatabase(db);
+      renderCapsules();
+      showListBanner(t("capsuleDeletedMsg"), false, true);
+    }
+
+    function hideDecryptedNote(id) {
+      delete decryptedCacheMap[id];
+      renderCapsules();
+    }
+
+    function startNewNoteFromUnlocked() {
+      resetCreateFlow();
+      switchViewByName("create");
+    }
+
+    function renderDeleteConfirmHtml(id) {
+      const safeId = escapeHtml(id);
+      return `
+        <div class="delete-confirm-box" id="del-box-${safeId}">
+          <div>${escapeHtml(t("deleteConfirmPrompt"))}</div>
+          <div class="capsule-actions" style="margin-top:8px;">
+            <button type="button" class="btn btn-sm btn-danger-solid" data-action="confirm-delete" data-id="${safeId}">${escapeHtml(t("btnConfirmDelete"))}</button>
+            <button type="button" class="btn btn-sm btn-outline" data-action="cancel-delete" data-id="${safeId}">${escapeHtml(t("btnCancelDelete"))}</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSecondaryActionsHtml(item) {
+      const safeId = escapeHtml(item.id);
+      return `
+        <button type="button" class="btn btn-sm btn-outline" data-action="export-one" data-id="${safeId}">${escapeHtml(t("btnExportSingle"))}</button>
+        <button type="button" class="btn btn-sm btn-outline" data-action="share-one" data-id="${safeId}">${escapeHtml(t("btnShareInvite"))}</button>
+        <button type="button" class="btn btn-sm btn-danger-outline" data-action="ask-delete" data-id="${safeId}">${escapeHtml(t("btnDelete"))}</button>
+      `;
+    }
+
+    function renderCapsuleBodyHtml(item) {
+      const safeId = escapeHtml(item.id);
+      const showDelConfirm = Boolean(deleteConfirmOpenMap[item.id]);
+      const cachedPlain = decryptedCacheMap[item.id];
+      const cardNotice = cardNoticeMap[item.id];
+      const noticeHtml = cardNotice ? `<div class="inline-key-error">${escapeHtml(cardNotice)}</div>` : "";
+
+      if (cachedPlain !== undefined) {
+        return `
+          <div class="decrypted-box">
+            <div class="decrypted-banner">${escapeHtml(t("sealBrokenBanner"))}</div>
+            <div class="decrypted-msg">${escapeHtml(cachedPlain)}</div>
+          </div>
+          <div class="capsule-actions" style="margin-top:8px;">
+            <button type="button" class="btn btn-sm" data-action="new-after-open" data-id="${safeId}">${escapeHtml(t("btnSealAnotherAfterOpen"))}</button>
+            <button type="button" class="btn btn-sm btn-outline" data-action="hide-note" data-id="${safeId}">${escapeHtml(t("btnHideNote"))}</button>
+            ${renderSecondaryActionsHtml(item)}
+          </div>
+          ${noticeHtml}
+          ${showDelConfirm ? renderDeleteConfirmHtml(item.id) : ""}
+        `;
+      }
+
+      if (!item.lockedKey) {
+        return `
+          <div class="capsule-actions">
+            <small style="color:var(--warn);">${escapeHtml(t("legacyCapsuleNotice"))}</small>
+            ${renderSecondaryActionsHtml(item)}
+          </div>
+          ${noticeHtml}
+          ${showDelConfirm ? renderDeleteConfirmHtml(item.id) : ""}
+        `;
+      }
+
+      return `
+        <div class="capsule-actions">
+          <button type="button" class="btn btn-sm" data-action="open" data-id="${safeId}">${escapeHtml(t("openBtn"))}</button>
+          ${renderSecondaryActionsHtml(item)}
+        </div>
+        ${noticeHtml}
+        ${showDelConfirm ? renderDeleteConfirmHtml(item.id) : ""}
+      `;
+    }
+
+    function updateCapsuleStatusBadge(id, isUnlocked) {
+      const badgeEl = document.getElementById("status-badge-" + id);
+      if (!badgeEl) return;
+      badgeEl.className = "badge " + (isUnlocked ? "badge-open" : "badge-locked");
+      badgeEl.textContent = isUnlocked ? t("statusOpen") : t("statusLocked");
+    }
+
+    function ensureTickerRunning() {
+      if (tickerInterval) return;
+      const updateTickers = () => {
+        if (document.hidden || document.getElementById("view-list").classList.contains("hidden")) return;
+        const now = Date.now();
+        currentFilteredList.forEach(item => {
+          const el = document.getElementById("cd-" + item.id);
+          if (!el) return;
+          const diff = Math.floor((item.unlockAt - now) / 1000);
+          if (diff <= 0) {
+            updateCapsuleStatusBadge(item.id, decryptedCacheMap[item.id] !== undefined);
+            el.classList.add("lock-opened");
+            el.textContent = t("lockOpenedText");
+          } else {
+            el.classList.remove("lock-opened");
+            updateCapsuleStatusBadge(item.id, decryptedCacheMap[item.id] !== undefined);
+            const d = Math.floor(diff / 86400);
+            const h = Math.floor((diff % 86400) / 3600);
+            const m = Math.floor((diff % 3600) / 60);
+            const s = diff % 60;
+            el.textContent = `${t("remPrefix")} ${d}d ${h}h ${m}m ${s}s ${t("remSuffix")}`.trim();
+          }
+        });
+      };
+      updateTickers();
+      tickerInterval = setInterval(updateTickers, 1000);
+    }
+
+    function renderCapsules() {
+      const db = getDatabase();
+      const container = document.getElementById("capsulesContainer");
+      const searchVal = (document.getElementById("capsuleSearchInput")?.value || "").trim().toLowerCase();
+      document.getElementById("capsuleCount").textContent = db.length;
+
+      if (!db.length) {
+        currentFilteredList = [];
+        if (tickerInterval) {
+          clearInterval(tickerInterval);
+          tickerInterval = null;
+        }
+        container.innerHTML = `<p style="color:var(--muted); font-size:0.88rem;">${escapeHtml(t("emptyCapsules"))}</p>`;
+        return;
+      }
+
+      const filtered = db.filter(item => {
+        if (searchVal && !(item.title || "").toLowerCase().includes(searchVal)) return false;
+        const isUnlocked = decryptedCacheMap[item.id] !== undefined;
+        if (currentFilter === "locked" && isUnlocked) return false;
+        if (currentFilter === "unlocked" && !isUnlocked) return false;
+        return true;
+      });
+
+      currentFilteredList = filtered;
+
+      if (!filtered.length) {
+        container.innerHTML = `<p style="color:var(--muted); font-size:0.88rem;">${escapeHtml(t("emptyFiltered"))}</p>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => {
+        const safeId = escapeHtml(item.id);
+        const isUnlocked = decryptedCacheMap[item.id] !== undefined;
+        return `
+          <div class="capsule-item" id="item-${safeId}">
+            <div class="capsule-head">
+              <h3>${escapeHtml(item.title)}</h3>
+              <span class="badge ${isUnlocked ? "badge-open" : "badge-locked"}" id="status-badge-${safeId}">
+                ${escapeHtml(isUnlocked ? t("statusOpen") : t("statusLocked"))}
+              </span>
+            </div>
+            <div class="meta">
+              <span class="meta-unlock-label">${escapeHtml(t("capsuleUnlockTitleLabel"))}:</span>
+              <span>${escapeHtml(formatDateTimeInDeviceTz(item.unlockAt, currentLang))}</span>
+            </div>
+            <div class="countdown" id="cd-${safeId}"></div>
+            <div id="body-${safeId}">
+              ${renderCapsuleBodyHtml(item)}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      ensureTickerRunning();
+    }
+
+    async function openCapsuleInList(id) {
+      const item = getDatabase().find(x => x.id === id);
+      if (!item) {
+        renderCapsules();
+        return;
+      }
+      if (!item.lockedKey) {
+        cardNoticeMap[id] = t("legacyCapsuleNotice");
+        renderCapsules();
+        return;
+      }
+
+      let latestBeacon;
+      try {
+        latestBeacon = await drandClient.latest();
+      } catch {
+        cardNoticeMap[id] = t("timeSyncErr");
+        renderCapsules();
+        return;
+      }
+
+      if (!latestBeacon || !Number.isSafeInteger(latestBeacon.round)) {
+        cardNoticeMap[id] = t("timeSyncErr");
+      } else if (latestBeacon.round < item.unlockRound) {
+        cardNoticeMap[id] = formatTemplate(t("beaconPending"), { round: item.unlockRound });
+      } else {
+        try {
+          const key = await Tlock.timelockDecrypt(item.lockedKey, drandClient);
+          decryptedCacheMap[id] = await decryptMessage(item.cipherText, key.toString("hex"));
+          delete cardNoticeMap[id];
+        } catch {
+          cardNoticeMap[id] = t("drandDecryptErr");
+        }
+      }
+      renderCapsules();
+    }
+
+    function bindCapsuleDelegation() {
+      const container = document.getElementById("capsulesContainer");
+      if (!container || container.dataset.bound === "1") return;
+      container.dataset.bound = "1";
+
+      container.addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-action]");
+        if (!btn) return;
+        const action = btn.dataset.action;
+        const id = btn.dataset.id;
+        if (!id) return;
+
+        if (action === "open") openCapsuleInList(id);
+        else if (action === "export-one") exportSingleCapsuleTxt(id);
+        else if (action === "share-one") shareCapsuleInvite(id);
+        else if (action === "ask-delete") requestDeleteCapsule(id);
+        else if (action === "confirm-delete") confirmDeleteCapsule(id);
+        else if (action === "cancel-delete") cancelDeleteCapsule(id);
+        else if (action === "hide-note") hideDecryptedNote(id);
+        else if (action === "new-after-open") startNewNoteFromUnlocked();
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[m]);
+    }
+
+    document.addEventListener("click", (event) => {
+      if (!activePopoverPair) return;
+      const pop = document.getElementById(activePopoverPair.popId);
+      const btn = document.getElementById(activePopoverPair.btnId);
+      if (!pop || !pop.classList.contains("open")) return;
+      if (!pop.contains(event.target) && event.target !== btn) {
+        closeGenericPopover(activePopoverPair.btnId, activePopoverPair.popId);
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeAllInfoPopovers();
+    });
+
+    window.addEventListener("scroll", () => {
+      if (activePopoverPair) positionGenericPopover(activePopoverPair.btnId, activePopoverPair.popId);
+    }, { passive: true });
+
+    window.addEventListener("resize", () => {
+      if (activePopoverPair) positionGenericPopover(activePopoverPair.btnId, activePopoverPair.popId);
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && !document.getElementById("view-list").classList.contains("hidden")) {
+        renderCapsules();
+      }
+    });
+
+    window.addEventListener("beforeinstallprompt", event => {
+      event.preventDefault();
+      deferredInstallPrompt = event;
+      document.getElementById("installAppBtn")?.classList.remove("hidden");
+    });
+
+    document.getElementById("installAppBtn")?.addEventListener("click", async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      document.getElementById("installAppBtn").classList.add("hidden");
+    });
+
+    window.addEventListener("appinstalled", () => {
+      document.getElementById("installAppBtn")?.classList.add("hidden");
+    });
+
+    window.addEventListener("hashchange", () => {
+      if (location.hash === "#home") switchViewByName("home");
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      setLanguage(detectBrowserLanguage());
+      updateMessageCounter();
+      bindCapsuleDelegation();
+      syncBottomNavVisibility();
+
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      }
+
+      updateSelectedDateSummary();
+
+      if (!document.getElementById("view-list").classList.contains("hidden")) {
+        renderCapsules();
+      }
+    });
+  </script>
+</body>
+</html>
