@@ -1,7 +1,7 @@
 {
   "name": "ToNote",
   "short_name": "ToNote",
-  "description": "Zamana mühürlenen şifreli kişisel notlar.",
+  "description": "Notunu cihazında AES-GCM ile şifrele ve AES anahtarını drand beacon turuna kilitle.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
